@@ -5,12 +5,31 @@ import sitemap from '@astrojs/sitemap';
 import { loadPosts, remarkBlogWikilinks } from './scripts/blog-content-rules.mjs';
 
 let postMap;
-function getPost(slug, lang) {
+let latestPostIsoDate;
+function initPosts() {
   if (!postMap) {
     const { posts } = loadPosts();
     postMap = new Map(posts.map((post) => [`${post.slug}.${post.lang}`, post]));
+    let latestMs = 0;
+    for (const post of posts) {
+      if (post.data.draft) continue;
+      const dateVal = post.data.updated || post.data.updatedDate || post.data.date || post.data.pubDate;
+      if (!dateVal) continue;
+      const d = dateVal instanceof Date ? dateVal : new Date(`${dateVal}T00:00:00Z`);
+      if (d.getTime() > latestMs) {
+        latestMs = d.getTime();
+        latestPostIsoDate = d.toISOString();
+      }
+    }
   }
+}
+function getPost(slug, lang) {
+  initPosts();
   return postMap.get(`${slug}.${lang}`);
+}
+function getLatestPostIsoDate() {
+  initPosts();
+  return latestPostIsoDate;
 }
 
 export default defineConfig({
@@ -36,6 +55,15 @@ export default defineConfig({
             if (dateVal) {
               item.lastmod = dateVal instanceof Date ? dateVal.toISOString() : new Date(`${dateVal}T00:00:00Z`).toISOString();
             }
+          }
+        } else {
+          const latest = getLatestPostIsoDate();
+          if (latest) item.lastmod = latest;
+        }
+        if (Array.isArray(item.links)) {
+          const zhLink = item.links.find((l) => l.lang === 'zh-TW');
+          if (zhLink && !item.links.some((l) => l.lang === 'x-default')) {
+            item.links.push({ lang: 'x-default', url: zhLink.url });
           }
         }
         return item;

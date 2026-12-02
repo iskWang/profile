@@ -273,4 +273,83 @@ describe('worker routing', () => {
     expect(response.headers.get('X-Asset')).toBe('preserved');
     expect(await response.text()).toBe('{"linkset":[]}');
   });
+
+  test('301-redirects legacy Astro sitemap paths to /sitemap.xml', async () => {
+    for (const path of ['/sitemap-index.xml', '/sitemap-0.xml']) {
+      const response = await worker.fetch(req(path), makeEnv());
+      expect(response.status).toBe(301);
+      expect(response.headers.get('Location')).toBe('https://joshwang.dev/sitemap.xml');
+    }
+  });
+
+  test('sets Vary: Accept-Language on locale-negotiated 302 redirects', async () => {
+    const rootRes = await worker.fetch(req('/', { 'Accept-Language': 'en-US' }), makeEnv());
+    expect(rootRes.status).toBe(302);
+    expect(rootRes.headers.get('Vary')).toBe('Accept-Language, Accept');
+
+    const blogRes = await worker.fetch(req('/blog', { 'Accept-Language': 'zh-TW' }), makeEnv());
+    expect(blogRes.status).toBe(302);
+    expect(blogRes.headers.get('Vary')).toBe('Accept-Language');
+  });
+
+  test('upgrades Cloudflare Assets 307 trailing-slash redirects to permanent 301', async () => {
+    const env = makeEnv({
+      '/zh-tw/blog/hello-blog/': () => new Response(null, {
+        status: 307,
+        headers: { Location: '/zh-tw/blog/hello-blog' },
+      }),
+    });
+    const response = await worker.fetch(req('/zh-tw/blog/hello-blog/'), env);
+    expect(response.status).toBe(301);
+    expect(response.headers.get('Location')).toBe('/zh-tw/blog/hello-blog');
+    expect(response.headers.get('Vary')).toBe('Accept');
+  });
+
+  test('keeps non-trailing-slash 307s and non-GET 307s unchanged', async () => {
+    const env = makeEnv({
+      '/zh-tw/blog/hello-blog/': () => new Response(null, { status: 307, headers: { Location: 'https://evil.example/x' } }),
+      '/other': () => new Response(null, { status: 307, headers: { Location: '/elsewhere' } }),
+    });
+    expect((await worker.fetch(req('/zh-tw/blog/hello-blog/'), env)).status).toBe(307);
+    expect((await worker.fetch(req('/other'), env)).status).toBe(307);
+    const env3 = makeEnv({
+      '/other/': () => new Response(null, { status: 307, headers: { Location: '/other' } }),
+      '/q': () => new Response(null, { status: 307, headers: { Location: '/q?a=2' } }),
+    });
+    expect((await worker.fetch(req('/other/?a=1'), env3)).status).toBe(307);
+    expect((await worker.fetch(req('/q?a=1'), env3)).status).toBe(307);
+    const post = new Request('https://joshwang.dev/zh-tw/blog/hello-blog/', { method: 'POST' });
+    const env2 = makeEnv({ '/zh-tw/blog/hello-blog/': () => new Response(null, { status: 307, headers: { Location: '/zh-tw/blog/hello-blog' } }) });
+    expect((await worker.fetch(post, env2)).status).toBe(307);
+  });
+
+  test('marks direct Markdown files and llms.txt noindex, never HTML or negotiated Markdown', async () => {
+    const env = makeEnv({
+      '/zh-tw/blog/hello-blog.md': () => new Response('# Hello', { headers: { 'Content-Type': 'text/markdown' } }),
+      '/zh-tw/blog/index.md': () => new Response('# Index', { headers: { 'Content-Type': 'text/markdown' } }),
+      '/llms.txt': () => new Response(LLMS_BODY, { headers: { 'Content-Type': 'text/markdown' } }),
+    });
+
+    const postMd = await worker.fetch(req('/zh-tw/blog/hello-blog.md'), env);
+    expect(postMd.status).toBe(200);
+    expect(postMd.headers.get('X-Robots-Tag')).toBe('noindex');
+
+    const indexMd = await worker.fetch(req('/zh-tw/blog/index.md'), env);
+    expect(indexMd.headers.get('X-Robots-Tag')).toBe('noindex');
+
+    const llms = await worker.fetch(req('/llms.txt'), env);
+    expect(llms.headers.get('X-Robots-Tag')).toBe('noindex');
+  });
+
+  test('does not leak noindex onto HTML or negotiated Markdown at the canonical URL', async () => {
+    const env = makeEnv({
+      '/zh-tw/blog/hello-blog': () => new Response('<html></html>', { headers: { 'Content-Type': 'text/html' } }),
+      '/zh-tw/blog/hello-blog.md': () => new Response('# Hello', { headers: { 'Content-Type': 'text/markdown', 'X-Robots-Tag': 'noindex' } }),
+    });
+    const html = await worker.fetch(req('/zh-tw/blog/hello-blog'), env);
+    expect(html.headers.get('X-Robots-Tag')).toBeNull();
+    const md = await worker.fetch(req('/zh-tw/blog/hello-blog', { Accept: 'text/markdown' }), env);
+    expect(md.headers.get('Content-Type')).toContain('text/markdown');
+    expect(md.headers.get('X-Robots-Tag')).toBeNull();
+  });
 });

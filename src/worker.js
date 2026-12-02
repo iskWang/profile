@@ -64,13 +64,23 @@ export default {
       const legacy = lang === 'zh' ? '/zh-tw' : lang === 'en' ? '/en' : null;
       if (legacy) return Response.redirect(`${url.origin}${legacy}`, 301);
       const target = prefersEnglish(acceptLanguage) ? '/en' : '/zh-tw';
-      return Response.redirect(`${url.origin}${target}`, 302);
+      return new Response(null, {
+        status: 302,
+        headers: { Location: `${url.origin}${target}`, Vary: 'Accept-Language, Accept' },
+      });
     }
 
     if (url.pathname === '/blog' || (url.pathname.startsWith('/blog/') && !url.pathname.startsWith('/blog/assets/'))) {
       const locale = prefersEnglish(acceptLanguage) ? 'en' : 'zh-tw';
       const target = url.pathname.replace(/^\/blog/, `/${locale}/blog`);
-      return Response.redirect(`${url.origin}${target}${url.search}`, 302);
+      return new Response(null, {
+        status: 302,
+        headers: { Location: `${url.origin}${target}${url.search}`, Vary: 'Accept-Language' },
+      });
+    }
+
+    if (url.pathname === '/sitemap-index.xml' || url.pathname === '/sitemap-0.xml') {
+      return Response.redirect(`${url.origin}/sitemap.xml`, 301);
     }
 
     if (url.pathname === '/deck' || url.pathname === '/deck/' || url.pathname === '/deck/index.html') {
@@ -87,6 +97,19 @@ export default {
 
     const negotiatedMarkdown = Boolean(response);
     response ??= await env.ASSETS.fetch(request);
+    // Upgrade Cloudflare Assets' 307 trailing-slash redirects to permanent 301 for SEO consolidation.
+    if (response.status === 307 && (request.method === 'GET' || request.method === 'HEAD')) {
+      const location = response.headers.get('Location');
+      const stripped = new URL(url);
+      stripped.pathname = url.pathname.replace(/\/+$/, '');
+      // Only the trailing-slash strip (query kept) is a permanent move; leave any other 307 alone.
+      if (location && url.pathname !== stripped.pathname && stripped.pathname && new URL(location, url).href === stripped.href) {
+        const redirectHeaders = new Headers(response.headers);
+        // The same slash URL can serve Markdown (200) via negotiation: keep caches from mixing them.
+        if (markdownPath) redirectHeaders.append('Vary', 'Accept');
+        return new Response(null, { status: 301, headers: redirectHeaders });
+      }
+    }
     const headers = new Headers(response.headers);
     // Ensure charset=utf-8 on non-HTML text responses (.md, .txt, .xml, etc.).
     const ct = headers.get('Content-Type') || '';
@@ -95,6 +118,18 @@ export default {
     }
     if (negotiatedMarkdown) {
       headers.set('Content-Type', 'text/markdown; charset=utf-8');
+      // The same URL serves HTML: never let the .md/llms.txt asset noindex leak onto it.
+      headers.delete('X-Robots-Tag');
+    }
+
+    // Keep direct Markdown twins and llms.txt out of search indexes so they don't compete with HTML pages.
+    if (!negotiatedMarkdown && response.ok && (url.pathname.endsWith('.md') || url.pathname === '/llms.txt')) {
+      headers.set('X-Robots-Tag', 'noindex');
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
     }
 
     // Keep negotiated representations out of shared caches; preserve other Vary tokens.
