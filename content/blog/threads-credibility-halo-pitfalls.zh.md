@@ -1,7 +1,7 @@
 ---
 schema: blog-post
 lang: zh
-title: Threads 技術心得踩雷筆記：我以為社群說的是對的
+title: 我以為 Threads 是對的，直到我踩到雷
 date: 2026-11-16
 summary: 滑 Threads 或 LinkedIn 看到講得頭頭是道的技術與管理心得，常讓人誤以為直接照抄就行，但別人穿起來好看的衣服不一定合自己的身，讀得順也不代表背後已經替你踩過坑
 topics:
