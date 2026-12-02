@@ -1,7 +1,7 @@
 ---
 schema: blog-post
 lang: en
-title: "Threads Tech Advice: I Thought It Was Right"
+title: "I Thought Threads Tech Advice Was Right"
 date: 2026-11-16
 summary: Confident tech and management advice on Threads or LinkedIn feels easy to copy, but what fits someone else may not fit you, and smooth prose hides real snags
 topics:

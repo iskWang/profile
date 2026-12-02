@@ -3,7 +3,7 @@ schema: blog-post
 lang: en
 title: Obsidian Remote MCP via Cloudflare Access
 date: 2026-09-22
-summary: I exposed my Mac mini Obsidian vault as a remote MCP via Cloudflare Tunnel and Access—Claude worked, Gemini hit a DCR wall, and here are my security bounds
+summary: I exposed my Mac mini Obsidian vault as a remote MCP via Cloudflare Tunnel and Access—Claude worked, Gemini hit a DCR wall, and here are my security boundaries
 topics:
   - mcp
   - obsidian
