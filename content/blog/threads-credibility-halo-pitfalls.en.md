@@ -1,9 +1,9 @@
 ---
 schema: blog-post
 lang: en
-title: I Thought Threads Was Right Until I Hit a Snag
+title: "I Thought Threads Tech Advice Was Right"
 date: 2026-11-16
-summary: I saw confident social-media advice and thought I could copy it. But what looks good on someone else may not fit me, and a smooth read doesn't mean they've tested the pitfalls for me
+summary: Confident tech and management advice on Threads or LinkedIn feels easy to copy, but what fits someone else may not fit you, and smooth prose hides real snags
 topics:
   - psychology
   - social-media

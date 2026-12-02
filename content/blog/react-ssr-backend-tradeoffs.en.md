@@ -1,10 +1,10 @@
 ---
 schema: blog-post
 lang: en
-title: "SSR or control: how I pick a React framework and a TypeScript backend"
+title: "React SSR & TypeScript Backend: SSR or Control"
 date: 2026-09-22
 updated: 2026-11-27
-summary: Don't blindly default to Next.js or SSR on a new project. Decide whether you actually need SEO first, or you end up carrying framework complexity and security upgrade debt for nothing.
+summary: Don't default to Next.js or SSR on new projects—check if you need SEO first to avoid upgrade debt, plus my quick tradeoffs for React Router, Vite, and Fastify
 topics:
   - react
   - typescript

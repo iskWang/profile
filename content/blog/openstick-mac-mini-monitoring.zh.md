@@ -1,7 +1,7 @@
 ---
 schema: blog-post
 lang: zh
-title: 看完 10 美元 OpenStick 的 Homelab，我最後只給 Mac mini 補了三樣監控
+title: 雖然花超過 10 美元，但我也補上了三項監控給 Mac mini
 date: 2026-11-08
 summary: 看到別人用 10 美元硬體把 homelab 跑得風生水起，原本好奇自己跑在 Mac mini 上的服務是不是該大換血，找了兩個 AI 獨立評估後，結論卻出奇一致：現有服務完全不用換，真正缺的反而是映像更新通知、資源曲線與端點存活檢查
 topics:

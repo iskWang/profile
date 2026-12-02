@@ -3,7 +3,7 @@ schema: blog-post
 lang: zh
 title: 我喜歡叫 AI Agent 跳來跳去，怎麼樣？
 date: 2026-11-27
-summary: 透過 Orca CLI 與 Markdown Skills，把指揮者跟實作者拆開，讓 Antigravity、Claude Code、Codex 都能接手同一套工作流；順手記錄跨工具載入規則的差異、幾款類似工具的做法，以及實戰踩過的坑
+summary: 用 Orca CLI 與 Markdown Skills 把指揮者跟實作者拆開，讓 Antigravity、Claude Code、Codex 都能接手同一套工作流，順手記錄跨工具載入規則的差異、類似工具的做法，以及實戰踩過的坑
 topics:
   - orca
   - ai-coding

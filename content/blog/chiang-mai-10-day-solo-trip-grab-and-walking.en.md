@@ -1,9 +1,9 @@
 ---
 schema: blog-post
 lang: en
-title: "Ten Days in Chiang Mai: Trying Not to Be a Tourist, Only to Spend Everything I Saved on Grab and Walking"
+title: "Chiang Mai 10-Day Solo Trip: Grab and Walking"
 date: 2026-11-16
-summary: Returning to Chiang Mai for a ten-day stay, I thought I would save money compared to Bangkok, only to trade the difference for Grab rides and long walks in the heat
+summary: Back in Chiang Mai for a 10-day solo stay—coffee, coding, and gym routines—I expected to spend less than Bangkok, only to trade savings for Grab and heat
 topics:
   - travel
   - chiang-mai

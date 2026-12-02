@@ -1,9 +1,9 @@
 ---
 schema: blog-post
 lang: en
-title: Connecting local agent memory to Claude and ChatGPT on the web with an MCP gateway
+title: agentmemory MCP Gateway for Claude and ChatGPT
 date: 2026-11-06
-summary: I wanted web Claude and ChatGPT to use terminal agentmemory without a second MCP connection, so I added a gateway behind my Obsidian MCP and allowlisted four memory tools
+summary: I wanted web Claude and ChatGPT to share terminal agentmemory without a second MCP URL, so I put a gateway behind my Obsidian MCP and allowlisted four tools
 topics:
   - mcp
   - agentmemory
