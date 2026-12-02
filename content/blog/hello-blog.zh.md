@@ -1,10 +1,10 @@
 ---
 schema: blog-post
 lang: zh
-title: Hello! 我是 Josh!
+title: Josh Wang 自我介紹：前端全端、AI 工具與生活筆記
 date: 2026-09-12
 updated: 2026-11-03
-summary: 這是一篇不太像履歷的自我介紹，記錄我最近對技術、生活與旅行的一些想法。
+summary: 這是一篇不太像履歷的自我介紹，聊聊我從 2014 年寫到現在的工程背景、家裡的挪威森林貓「好貴」，以及這個部落格想記錄的技術踩坑、AI 工具實驗與旅行筆記
 topics:
   - writing
   - life

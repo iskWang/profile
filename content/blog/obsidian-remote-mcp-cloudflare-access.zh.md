@@ -1,7 +1,7 @@
 ---
 schema: blog-post
 lang: zh
-title: 把家裡的 Obsidian 接上雲端 AI：一次 Cloudflare Access 的踩雷紀錄
+title: Obsidian 遠端 MCP 接 Cloudflare Access：踩雷與安全邊界
 date: 2026-09-22
 summary: 我用 Cloudflare Tunnel 跟 Access 把 Mac mini 上的 Obsidian vault 變成遠端 MCP，Claude 接得上、Gemini 卡在 DCR，這是整個過程跟我劃的安全界線
 topics:

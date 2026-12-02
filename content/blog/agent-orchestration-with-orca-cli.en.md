@@ -1,9 +1,9 @@
 ---
 schema: blog-post
 lang: en
-title: "I Like Making AI Agents Jump Around — Orchestrating Agents with Orca CLI"
+title: "Orca CLI Multi-Agent Setup: Decoupling Workers"
 date: 2026-11-27
-summary: Using the Orca CLI and Markdown skills decouples the coordinator from worker agents across Antigravity, Claude Code, and Codex—plus rule-loading quirks, similar tools, and gotchas
+summary: Using Orca CLI and Markdown skills decouples coordinators from workers across Antigravity, Claude Code, and Codex—plus rule-loading quirks and gotchas
 topics:
   - orca
   - ai-coding

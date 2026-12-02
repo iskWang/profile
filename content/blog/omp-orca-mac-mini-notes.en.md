@@ -1,9 +1,9 @@
 ---
 schema: blog-post
 lang: en
-title: Replacing hand-written handoffs with Oh My Pi and Orca for remote coding
+title: Oh My Pi & Orca Remote Coding Without Handoffs
 date: 2026-10-30
-summary: I used to SSH into my home Mac mini and write handoff notes when switching between Claude Code and Codex; Oh My Pi and Orca keep multi-model work and mobile approvals in one workflow
+summary: I used to SSH into my Mac mini and write handoff notes between Claude Code and Codex. Oh My Pi and Orca keep multi-model work and mobile approvals in one flow
 topics:
   - omp
   - orca

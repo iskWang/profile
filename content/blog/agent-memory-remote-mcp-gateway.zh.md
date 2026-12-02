@@ -1,7 +1,7 @@
 ---
 schema: blog-post
 lang: zh
-title: 把本機 Agent 記憶接上 Claude 與 ChatGPT 網頁：寫一個 MCP 轉接站的踩坑紀錄
+title: agentmemory MCP Gateway：把本機記憶接上 Claude 與 ChatGPT
 date: 2026-11-06
 summary: 想讓網頁版 Claude 跟 ChatGPT 也能讀寫終端機裡的 agentmemory，又不想多管一條 MCP 連線，最後在現有的 Obsidian MCP 後面加一層 gateway 把兩個服務合起來，順便用白名單只留四個記憶工具
 topics:

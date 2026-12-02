@@ -1,10 +1,10 @@
 ---
 schema: blog-post
 lang: zh
-title: 要 SSR 還是要控制權：我怎麼選 React 框架跟 TypeScript 後端
+title: React SSR 與 TypeScript 後端怎麼選：要 Next.js 還是控制權
 date: 2026-09-22
 updated: 2026-11-27
-summary: 開新專案不要無腦上 Next.js 或 SSR，先想清楚自己到底需不需要 SEO，否則只是白白多扛一層框架複雜度跟資安升級債
+summary: 開新專案不要無腦上 Next.js 或 SSR，先想清楚自己到底需不需要 SEO，否則只是白白多扛一層框架複雜度跟資安升級債，順便整理我對 React Router、Vite SPA 與 Fastify 的取捨速記
 topics:
   - react
   - typescript

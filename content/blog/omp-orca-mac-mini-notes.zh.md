@@ -1,9 +1,9 @@
 ---
 schema: blog-post
 lang: zh
-title: 不用再手寫 handoff 文件：我怎麼用 Oh My Pi 跟 Orca 遠端寫程式
+title: Oh My Pi 與 Orca 遠端寫程式：不用再手寫 handoff 交接
 date: 2026-10-30
-summary: 以前用 SSH 連回家裡的 Mac mini，在 Claude Code 跟 Codex 之間換手都要自己生一份交接文件；換成 Oh My Pi 搭配 Orca 後，多模型分工跟手機端的權限確認終於能留在同一個工作流裡
+summary: 以前用 SSH 連回家裡的 Mac mini，在 Claude Code 跟 Codex 之間換手都要自己生一份交接文件，換成 Oh My Pi 搭配 Orca 後，多模型分工跟手機端的權限確認終於能留在同一個工作流裡
 topics:
   - omp
   - orca

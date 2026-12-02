@@ -1,9 +1,9 @@
 ---
 schema: blog-post
 lang: en
-title: I Read About a $10 OpenStick Homelab, Then Added Three Monitoring Tools to My Mac mini
+title: "Mac mini Homelab: Diun, Beszel & Gatus Setup"
 date: 2026-11-08
-summary: "After reading about a $10 homelab, I asked two AI advisors whether my Mac mini setup needed replacing. They agreed: keep it, and add image alerts, resource graphs, and endpoint checks"
+summary: Inspired by a $10 OpenStick homelab, two AI advisors agreed my Mac mini stack didn't need replacing—just image alerts, resource graphs, and endpoint checks
 topics:
   - homelab
   - docker

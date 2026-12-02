@@ -1,10 +1,10 @@
 ---
 schema: blog-post
 lang: en
-title: Hello! I'm Josh!
+title: "About Josh Wang: Full-Stack, AI Tools & Notes"
 date: 2026-09-12
 updated: 2026-11-03
-summary: "A self-introduction that isn't quite a résumé — I'm using this space to collect some recent thoughts on tech, life, and travel."
+summary: "A self-intro that isn't quite a résumé: my engineering path since 2014, my Norwegian Forest cat Hao Gui, and this blog's notes on tech, AI tools, and travel"
 topics:
   - writing
   - life
