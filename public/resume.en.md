@@ -63,8 +63,8 @@ Jul 2014 – Apr 2019
 - Engineered a Fastify, BullMQ, and Redis job queue for retries and status tracking, pairing a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows
 
 ## Selected Writing
-- [Connecting local agent memory to Claude and ChatGPT on the web with an MCP gateway](https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway)
-- [SSR or control: how I pick a React framework and a TypeScript backend](https://joshwang.dev/en/blog/react-ssr-backend-tradeoffs)
+- [agentmemory MCP Gateway for Claude and ChatGPT](https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway)
+- [React SSR & TypeScript Backend: SSR or Control](https://joshwang.dev/en/blog/react-ssr-backend-tradeoffs)
 
 ## Education
 Wenzao Ursuline University of Languages — B.A. Digital Content Application and Management (Sep 2009 – Jun 2013)
@@ -243,11 +243,11 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
   ],
   "writing": [
     {
-      "title": "Connecting local agent memory to Claude and ChatGPT on the web with an MCP gateway",
+      "title": "agentmemory MCP Gateway for Claude and ChatGPT",
       "href": "https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway"
     },
     {
-      "title": "SSR or control: how I pick a React framework and a TypeScript backend",
+      "title": "React SSR & TypeScript Backend: SSR or Control",
       "href": "https://joshwang.dev/en/blog/react-ssr-backend-tradeoffs"
     }
   ],

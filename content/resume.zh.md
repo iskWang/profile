@@ -63,7 +63,7 @@ title: Software Developer
 - 後端以 Fastify、BullMQ 與 Redis 建立非同步任務佇列處理重試與狀態追蹤，結合瀏覽器代理與自動修復機制輸出 Gherkin、Playwright 腳本與 GitHub Actions 設定
 
 ## Selected Writing
-- [把本機 Agent 記憶接上 Claude 與 ChatGPT 網頁：寫一個 MCP 轉接站的踩坑紀錄](https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway)
+- [agentmemory MCP Gateway：把本機記憶接上 Claude 與 ChatGPT](https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway)
 - [要 SSR 還是要控制權：我怎麼選 React 框架跟 TypeScript 後端](https://joshwang.dev/zh-tw/blog/react-ssr-backend-tradeoffs)
 
 ## Education
@@ -243,7 +243,7 @@ title: Software Developer
   ],
   "writing": [
     {
-      "title": "把本機 Agent 記憶接上 Claude 與 ChatGPT 網頁：寫一個 MCP 轉接站的踩坑紀錄",
+      "title": "agentmemory MCP Gateway：把本機記憶接上 Claude 與 ChatGPT",
       "href": "https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway"
     },
     {
