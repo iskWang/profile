@@ -5,6 +5,9 @@
   "vars": {
     "SITE_URL": "https://joshwang.dev"
   },
+  "r2_buckets": [
+    { "binding": "TOKEN_USAGE", "bucket_name": "token-usage" }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header';
+import Footer from '../../components/Footer';
+import TokenUsage from '../../components/TokenUsage.astro';
+const title = 'Token Usage — Josh Wang';
+const desc = "Josh Wang's daily LLM token usage.";
+---
+
+<Layout lang="en">
+  <title slot="head">{title}</title>
+  <meta slot="head" name="description" content={desc} />
+  <link slot="head" rel="canonical" href="https://joshwang.dev/en/usage" />
+  <link slot="head" rel="alternate" hreflang="zh-TW" href="https://joshwang.dev/zh-tw/usage" />
+  <link slot="head" rel="alternate" hreflang="en" href="https://joshwang.dev/en/usage" />
+  <link slot="head" rel="alternate" hreflang="x-default" href="https://joshwang.dev/zh-tw/usage" />
+  <meta slot="head" property="og:type" content="website" />
+  <meta slot="head" property="og:locale" content="en_US" />
+  <meta slot="head" property="og:locale:alternate" content="zh_TW" />
+  <meta slot="head" property="og:url" content="https://joshwang.dev/en/usage" />
+  <meta slot="head" property="og:title" content={title} />
+  <meta slot="head" property="og:description" content={desc} />
+  <Header lang="en" variant="page" current="usage" langHref="/zh-tw/usage" />
+  <main class="px-6 pb-20 pt-32">
+    <div class="mx-auto max-w-5xl">
+      <header class="mb-10 max-w-2xl">
+        <p class="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-teal">Usage</p>
+        <h1 class="text-4xl font-bold tracking-tight md:text-5xl">Token Usage</h1>
+        <p class="mt-4 text-lg text-ink-soft">Daily LLM token usage: models and counts only.</p>
+      </header>
+      <TokenUsage lang="en" />
+      <p class="mt-12 text-xs text-ink-soft">Design inspired by <a href="https://tokscale.ai" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-ink">tokscale.ai</a></p>
+    </div>
+  </main>
+  <Footer />
+</Layout>

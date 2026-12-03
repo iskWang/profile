@@ -39,6 +39,22 @@ export default {
       return Response.redirect(`${env.SITE_URL}${url.pathname}${url.search}`, 301);
     }
 
+    if (url.pathname === '/api/token-usage.json') {
+      const head = request.method === 'HEAD';
+      if (!head && request.method !== 'GET') {
+        return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+      }
+      const bucket = env.TOKEN_USAGE;
+      const object = head ? await bucket?.head('usage.json') : await bucket?.get('usage.json');
+      if (!object) {
+        return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+      }
+      return new Response(head ? null : object.body, { headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+      } });
+    }
+
     const accept = request.headers.get('Accept') || '';
     const isHomepage = url.pathname === '/' || url.pathname === '/zh-tw' || url.pathname === '/en';
     const blog = url.pathname.match(/^\/(zh-tw|en)\/blog(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?\/?$/);
