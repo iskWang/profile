@@ -14,7 +14,7 @@ const ThemeIcons = () => (
   </>
 );
 
-const Header = ({ lang, variant = 'home', langHref, scrollToSection }) => {
+const Header = ({ lang, variant = 'home', current = 'blog', langHref, scrollToSection }) => {
   const [activeSection, setActiveSection] = useState('about');
   const content = CONTENT[lang];
   const sections = [
@@ -71,12 +71,12 @@ const Header = ({ lang, variant = 'home', langHref, scrollToSection }) => {
   }, [variant, sections]);
 
   const home = variant === 'home';
-  const blogLink = (
+  const pageLink = (id, label) => (
     <a
-      href={lang === 'en' ? '/en/blog' : '/zh-tw/blog'}
-      className={`spring-hover whitespace-nowrap inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal rounded px-1 ${home ? 'text-ink-soft hover:text-teal' : 'text-teal font-semibold'}`}
+      href={`/${lang === 'en' ? 'en' : 'zh-tw'}/${id}`}
+      className={`spring-hover whitespace-nowrap inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal rounded px-1 ${home || current !== id ? 'text-ink-soft hover:text-teal' : 'text-teal font-semibold'}`}
     >
-      {lang === 'en' ? 'blog' : '文章'}
+      {label}
       <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
       </svg>
@@ -109,7 +109,9 @@ const Header = ({ lang, variant = 'home', langHref, scrollToSection }) => {
               {index === 0 && (
                 <>
                   <span className="text-line sm:hidden">/</span>
-                  {blogLink}
+                  {pageLink('blog', lang === 'en' ? 'blog' : '文章')}
+                  <span className="text-line sm:hidden">/</span>
+                  {pageLink('usage', lang === 'en' ? 'usage' : '用量')}
                 </>
               )}
             </React.Fragment>
