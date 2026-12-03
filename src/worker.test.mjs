@@ -353,3 +353,44 @@ describe('worker routing', () => {
     expect(md.headers.get('X-Robots-Tag')).toBeNull();
   });
 });
+
+describe('public token usage', () => {
+  const path = '/api/token-usage.json';
+  for (const method of ['GET', 'HEAD']) {
+    test(`${method} serves only usage.json and ignores query parameters`, async () => {
+      const body = '{"schemaVersion":1}';
+      const bucket = {
+        [method === 'HEAD' ? 'head' : 'get']: async (key) =>
+          key === 'usage.json' ? (method === 'HEAD' ? {} : { body }) : null,
+      };
+      const env = { ...makeEnv(), TOKEN_USAGE: bucket };
+      for (const suffix of ['', '?key=private.json']) {
+        const response = await worker.fetch(new Request(req(path + suffix), { method }), env);
+        expect(response.status).toBe(200);
+        expect(response.headers.get('Content-Type')).toBe('application/json; charset=utf-8');
+        expect(response.headers.get('Cache-Control')).toBe('public, max-age=300');
+        expect(await response.text()).toBe(method === 'HEAD' ? '' : body);
+      }
+      expect(env.ASSETS.calls).toEqual([]);
+    });
+  }
+
+  test('a missing bucket or object is temporarily unavailable and not cached', async () => {
+    for (const bucket of [undefined, { get: async () => null, head: async () => null }]) {
+      for (const method of ['GET', 'HEAD']) {
+        const response = await worker.fetch(new Request(req(path), { method }), { TOKEN_USAGE: bucket });
+        expect(response.status).toBe(503);
+        expect(response.headers.get('Cache-Control')).toBe('no-store');
+      }
+    }
+  });
+
+  test('rejects writes and preserves the legacy hostname redirect', async () => {
+    const write = await worker.fetch(new Request(req(path), { method: 'POST' }), makeEnv());
+    expect(write.status).toBe(405);
+    expect(write.headers.get('Allow')).toBe('GET, HEAD');
+    const redirect = await worker.fetch(new Request(`https://profile.joshwang.dev${path}?x=1`), makeEnv());
+    expect(redirect.status).toBe(301);
+    expect(redirect.headers.get('Location')).toBe(`https://joshwang.dev${path}?x=1`);
+  });
+});
