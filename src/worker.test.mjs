@@ -385,6 +385,39 @@ describe('public token usage', () => {
     }
   });
 
+  describe('sitemap usage lastmod', () => {
+    const xml = '<urlset><url><loc>https://joshwang.dev/en/usage</loc><xhtml:link href="x"/></url>'
+      + '<url><loc>https://joshwang.dev/zh-tw/usage</loc></url><url><loc>https://joshwang.dev/zh-tw/usage-old</loc></url></urlset>';
+    const sitemapEnv = (bucket) => ({
+      ...makeEnv(),
+      // Static assets answer a matching conditional request with 304, like Cloudflare Assets.
+      ASSETS: { fetch: async (request) => (request.headers.has('If-None-Match')
+        ? new Response(null, { status: 304, headers: { ETag: '"a"' } })
+        : new Response(xml, { headers: { 'Content-Type': 'application/xml', ETag: '"a"' } })) },
+      TOKEN_USAGE: bucket,
+    });
+
+    test('stamps both usage pages with the R2 upload time, even for a stale conditional request', async () => {
+      const uploaded = new Date('2026-12-03T01:02:03.000Z');
+      const response = await worker.fetch(req('/sitemap.xml', { 'If-None-Match': '"a"' }), sitemapEnv({ head: async (key) => (key === 'usage.json' ? { uploaded } : null) }));
+      expect(response.status).toBe(200);
+      const body = await response.text();
+      expect(response.headers.get('Content-Type')).toBe('application/xml');
+      expect(response.headers.get('ETag')).toBeNull();
+      expect(body).toContain('<loc>https://joshwang.dev/en/usage</loc><lastmod>2026-12-03T01:02:03.000Z</lastmod><xhtml:link');
+      expect(body).toContain('<loc>https://joshwang.dev/zh-tw/usage</loc><lastmod>2026-12-03T01:02:03.000Z</lastmod></url>');
+      expect(body.match(/<lastmod>/g)).toHaveLength(2);
+    });
+
+    test('serves the static sitemap unchanged when usage.json is missing or R2 fails', async () => {
+      for (const bucket of [undefined, { head: async () => null }, { head: async () => { throw new Error('r2 down'); } }]) {
+        const response = await worker.fetch(req('/sitemap.xml'), sitemapEnv(bucket));
+        expect(response.status).toBe(200);
+        expect(await response.text()).toBe(xml);
+      }
+    });
+  });
+
   test('rejects writes and preserves the legacy hostname redirect', async () => {
     const write = await worker.fetch(new Request(req(path), { method: 'POST' }), makeEnv());
     expect(write.status).toBe(405);

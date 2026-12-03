@@ -15,8 +15,10 @@ This is the shared project guide. Root `AGENTS.md` and `CLAUDE.md` are regular t
 - The portfolio and bilingual blog use Astro static pages with React components. Add client hydration only where browser interaction requires it.
 - Locale routes live in `src/pages/zh-tw/` and `src/pages/en/`. Content uses `zh` / `en`; the Chinese URL prefix is `zh-tw`.
 - `src/layouts/Layout.astro` owns the HTML shell and theme scripts; `ArticleLayout.astro` owns article rendering. Homepage sections remain in `src/sections/`.
-- `src/components/Header/Header.jsx` is shared by home and blog pages. Preserve the requested navigation order: About → Blog → Projects → Skills → Experience → Contact.
+- `src/components/Header/Header.jsx` is shared by home, blog, and usage pages. Preserve the requested navigation order: About → Blog → Usage → Projects → Skills → Experience → Contact.
 - Hosting uses Cloudflare Workers Static Assets. `src/worker.js` handles HTTP routing around the generated assets; consult `wrangler.json` for deployment configuration.
+- `/zh-tw/usage` and `/en/usage` (`src/pages/*/usage.astro` + `src/components/TokenUsage.astro`) render token usage in the browser from `/api/token-usage.json`, which `src/worker.js` serves from the R2 binding `TOKEN_USAGE` (`usage.json`).
+- Discovery surfaces must list every public page or API: `astro.config.mjs` sitemap (`lastmod`: post date for posts, newest post for blog index; `src/worker.js` stamps `/usage` with the R2 `usage.json` upload time when serving `/sitemap.xml`), `renderLlmsMarkdown` in `scripts/resume-content.mjs` (`public/llms.txt`), and `public/.well-known/api-catalog` for APIs.
 
 ## Content changes
 
