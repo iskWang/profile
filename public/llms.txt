@@ -15,6 +15,9 @@
 - [English Blog (Markdown)](https://joshwang.dev/en/blog/index.md)
 - [中文 RSS](https://joshwang.dev/zh-tw/blog/rss.xml)
 - [English RSS](https://joshwang.dev/en/blog/rss.xml)
+- [Token 用量](https://joshwang.dev/zh-tw/usage)
+- [Token usage](https://joshwang.dev/en/usage)
+- [Token usage data (JSON)](https://joshwang.dev/api/token-usage.json)
 
 ## English profile
 

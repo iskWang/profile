@@ -111,6 +111,22 @@ export default {
       return env.ASSETS.fetch(request);
     }
 
+    if (url.pathname === '/sitemap.xml' && request.method === 'GET') {
+      // Usage pages change when R2 usage.json is uploaded, not at build time: stamp that date here.
+      // Fetch without conditional headers: a 304 against the static ETag would hide a newer upload.
+      const [asset, usage] = await Promise.all([
+        env.ASSETS.fetch(new Request(url)),
+        Promise.resolve(env.TOKEN_USAGE?.head('usage.json')).catch(() => null),
+      ]);
+      if (!asset.ok || !usage?.uploaded) return asset;
+      const lastmod = `<lastmod>${usage.uploaded.toISOString()}</lastmod>`;
+      const xml = (await asset.text()).replace(/(<loc>[^<]*\/(?:zh-tw|en)\/usage<\/loc>)/g, `$1${lastmod}`);
+      const headers = new Headers(asset.headers);
+      headers.delete('Content-Length');
+      headers.delete('ETag');
+      return new Response(xml, { status: asset.status, headers });
+    }
+
     const negotiatedMarkdown = Boolean(response);
     response ??= await env.ASSETS.fetch(request);
     // Upgrade Cloudflare Assets' 307 trailing-slash redirects to permanent 301 for SEO consolidation.

@@ -105,6 +105,9 @@ export function renderLlmsMarkdown(resumes) {
     `- [English Blog (Markdown)](${site}/en/blog/index.md)`,
     `- [中文 RSS](${site}/zh-tw/blog/rss.xml)`,
     `- [English RSS](${site}/en/blog/rss.xml)`,
+    `- [Token 用量](${site}/zh-tw/usage)`,
+    `- [Token usage](${site}/en/usage)`,
+    `- [Token usage data (JSON)](${site}/api/token-usage.json)`,
   ].join("\n");
   const sections = ["en", "zh"].map((lang) => {
     const resume = resumes[lang];

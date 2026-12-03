@@ -14,6 +14,15 @@
           "type": "text/markdown"
         }
       ]
+    },
+    {
+      "anchor": "https://joshwang.dev/api/token-usage.json",
+      "describedby": [
+        {
+          "href": "https://joshwang.dev/en/usage",
+          "type": "text/html"
+        }
+      ]
     }
   ]
 }
