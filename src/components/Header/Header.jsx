@@ -111,7 +111,7 @@ const Header = ({ lang, variant = 'home', current = 'blog', langHref, scrollToSe
                   <span className="text-line sm:hidden">/</span>
                   {pageLink('blog', lang === 'en' ? 'blog' : '文章')}
                   <span className="text-line sm:hidden">/</span>
-                  {pageLink('usage', lang === 'en' ? 'usage' : '用量')}
+                  {pageLink('usage', 'AI token')}
                 </>
               )}
             </React.Fragment>
