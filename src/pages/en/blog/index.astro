@@ -6,6 +6,7 @@ import Footer from '../../../components/Footer';
 import ShareImage from '../../../components/ShareImage.astro';
 import TitleText from '../../../components/TitleText.astro';
 import { pageTitles, shareImagePath } from '../../../constants/share-cards';
+import { PERSON_AUTHOR } from '../../../constants/schema';
 const title = pageTitles['/en/blog'];
 const image = new URL(shareImagePath('/en/blog', title), Astro.site);
 
@@ -35,7 +36,7 @@ const topics = [...new Set(posts.flatMap((post) => post.data.topics))].sort();
     '@context': 'https://schema.org', '@type': 'Blog', name: 'Josh Wang Blog',
     description: "Josh Wang's blog about writing, tools, and continuous learning.",
     url: 'https://joshwang.dev/en/blog', inLanguage: 'en',
-    author: { '@type': 'Person', name: 'Josh Wang', url: 'https://joshwang.dev' },
+    author: PERSON_AUTHOR,
   }).replace(/</g, '\\u003c')} />
   <link slot="head" rel="alternate" type="application/rss+xml" href="https://joshwang.dev/en/blog/rss.xml" />
   <Header lang="en" variant="page" langHref="/zh-tw/blog" />
