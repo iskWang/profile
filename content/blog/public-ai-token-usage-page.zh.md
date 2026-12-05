@@ -12,7 +12,7 @@ topics:
 origin: original
 ---
 
-最近我在個人網站上加了一個公開的 [AI token 用量頁](/zh-tw/usage)，把平常寫程式用掉的 token 畫成 53 週熱力圖、每日趨勢折線圖，還有各模型的用量分布
+最近我在個人網站上加了一個公開的 [AI token 用量頁](/zh-tw/usage)，把平常寫程式用掉的 token 畫成 53 週熱力圖、各模型的每日趨勢折線圖，還有 token 類別組成
 
 起因其實很單純，我每天都在用不同的 AI 工具寫程式，但自己也搞不太清楚到底花了多少量、主力都落在哪些模型上，乾脆直接做成一個公開頁面順便觀察
 
@@ -23,7 +23,7 @@ origin: original
 最後選了最省事的拆法：資料更新跟網站部署完全分開
 
 ```text
-本機每日排程（彙整與脫敏）
+本機每日排程（彙整與過濾敏感欄位）
         │ 上傳 usage.json
         ▼
 Cloudflare R2（TOKEN_USAGE）
@@ -32,7 +32,7 @@ Cloudflare R2（TOKEN_USAGE）
 GET /api/token-usage.json（Cache-Control: public, max-age=300）
         │ 瀏覽器 fetch
         ▼
-TokenUsage.astro（53 週熱力圖 + Chart.js 趨勢圖 + 模型分布）
+TokenUsage.astro（53 週熱力圖 + Chart.js 模型趨勢圖 + Token 組成）
 ```
 
 這樣網站本身還是純靜態的，只有 `/api/token-usage.json` 這條路由由 Worker 讀 R2 的單檔 `usage.json`，這條 API 只開 `GET` 和 `HEAD`，其他方法回 `405`，如果 R2 缺檔就回 `503` 並加上 `Cache-Control: no-store`，避免邊緣快取把錯誤頁面暫存下來
@@ -59,7 +59,7 @@ const io = (m) => (m.input || 0) + (m.output || 0) + (m.cacheWrite || 0);
 
 改完之後，同一份截至 2026-12-02（115 個活躍日）的資料裡，Claude 從 27M 跳回 533M，全站累計總量變成 806.7M，總算跟實際使用體感對得上
 
-至於模型排行則維持四種欄位加總（包含 `cacheRead`），並在畫面標註清楚計算口徑是「輸入＋輸出＋快取寫」
+至於模型排行則維持四種欄位加總（包含 `cacheRead`），並在畫面標註清楚計算方式是「輸入＋輸出＋快取寫」
 
 ## 讓靜態站的 Sitemap 帶上真實更新時間
 
@@ -95,7 +95,7 @@ if (url.pathname === '/sitemap.xml' && request.method === 'GET') {
 
 ## 目前跑起來的樣子
 
-上線幾天後，我順手把導覽列上的名稱從原本的「用量 / usage」改成更直覺的 `AI token`，後來升級站上的 WebMCP 工具時，也順便把 `/api/token-usage.json` 接成 `get_token_usage`，讓瀏覽器裡的 AI 助手可以直接查摘要，不用自己去爬圖表
+上線隔天，我順手把導覽列上的名稱從原本的「用量 / usage」改成更直覺的 `AI token`，後來升級站上的 WebMCP 工具時，也順便把 `/api/token-usage.json` 接成 `get_token_usage`，讓瀏覽器裡的 AI 助手可以直接查摘要，不用自己去爬圖表
 
 整體來說，靜態站配一支 R2 JSON 的架構維護起來非常輕量，沒有資料庫要顧，也不用為了每天的新數據重跑 CI
 

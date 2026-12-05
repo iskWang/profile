@@ -13,7 +13,7 @@ origin: original
 translation: machine-assisted
 ---
 
-I recently added a public [AI token usage page](/en/usage) to my portfolio site, rendering a 53-week daily heatmap, a stacked trend chart, and a breakdown by model.
+I recently added a public [AI token usage page](/en/usage) to my portfolio site, rendering a 53-week daily heatmap, a per-model stacked trend chart, and a token category mix bar.
 
 The motivation was simple: I use several AI coding tools every day, yet I had no clear picture of how many tokens I was actually burning or which models carried the bulk of the work. Making it a public page was an easy way to keep track. The catch is that my portfolio is a static Astro site hosted on Cloudflare Workers—I did not want to maintain a backend or database for this, nor did I want to rebuild and redeploy the whole site every day just to refresh numbers.
 
@@ -31,7 +31,7 @@ Cloudflare R2 (TOKEN_USAGE)
 GET /api/token-usage.json (Cache-Control: public, max-age=300)
         │ Browser fetch
         ▼
-TokenUsage.astro (53-week heatmap + Chart.js trend + model mix)
+TokenUsage.astro (53-week heatmap + Chart.js model trend + token mix)
 ```
 
 The site stays static, while a small route in `src/worker.js` serves `usage.json` from the `TOKEN_USAGE` R2 binding at `/api/token-usage.json`. It accepts only `GET` and `HEAD` (returning `405` otherwise), and returns `503` with `Cache-Control: no-store` when the object is missing so edge caches never pin a failure response.
