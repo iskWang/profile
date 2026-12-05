@@ -13,7 +13,9 @@ import Contact from '../../../src/sections/Contact/Contact.jsx';
 import { CONTENT } from '../../../src/constants/content.js';
 import ShareImage from '../../components/ShareImage.astro';
 import { pageTitles, shareImagePath } from '../../constants/share-cards';
+import { buildProfilePageJsonLd } from '../../constants/schema';
 const title = pageTitles['/en'];
+const description = 'Software developer with 10+ years of experience across frontend architecture, Node.js backends, CI/CD automation, and AI-assisted developer tooling.';
 const image = new URL(shareImagePath('/en', title), Astro.site);
 const content = CONTENT.en;
 const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft))
@@ -31,9 +33,8 @@ const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'en
   <Fragment slot="head">
     <link rel="preload" as="image" href="/cat-mascot.webp" type="image/webp" fetchpriority="high" />
     <title>{title}</title>
-    <meta name="description" content="Software developer with 10+ years of experience across frontend architecture, Node.js backends, CI/CD automation, and AI-assisted developer tooling." />
+    <meta name="description" content={description} />
     <link rel="canonical" href="https://joshwang.dev/en" />
-    <link rel="describedby" href="https://joshwang.dev/llms.txt" />
     <link rel="alternate" hreflang="zh-TW" href="https://joshwang.dev/zh-tw" />
     <link rel="alternate" hreflang="en" href="https://joshwang.dev/en" />
     <link rel="alternate" hreflang="x-default" href="https://joshwang.dev/zh-tw" />
@@ -48,13 +49,12 @@ const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'en
     <ShareImage url={image} title={title} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content="Software developer with 10+ years of experience across frontend architecture, Node.js backends, CI/CD automation, and AI-assisted developer tooling." />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'ProfilePage',
-      mainEntity: {
-        '@type': 'Person', name: 'Josh Wang', url: 'https://joshwang.dev/en',
-        jobTitle: 'Software Developer', sameAs: ['https://github.com/iskWang'],
-      },
-    }).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(buildProfilePageJsonLd({
+      inLanguage: 'en',
+      url: 'https://joshwang.dev/en',
+      description,
+      skillsData: content.skillsData,
+    })).replace(/</g, '\\u003c')} />
   </Fragment>
   <div class="min-h-screen bg-paper text-ink overflow-x-hidden">
     <FloatingCat style={{ top: '15%', right: '10%' }} className="hidden sm:block" />

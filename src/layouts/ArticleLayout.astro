@@ -6,6 +6,7 @@ import Footer from '../components/Footer/Footer.jsx';
 import ShareImage from '../components/ShareImage.astro';
 import TitleText from '../components/TitleText.astro';
 import { shareImagePath } from '../constants/share-cards';
+import { PERSON_AUTHOR } from '../constants/schema';
 
 interface Props { post: CollectionEntry<'blog'> }
 const { post } = Astro.props;
@@ -77,7 +78,7 @@ const labels = isZh ? {
     url: `https://joshwang.dev/${prefix}/blog/${slug}`,
     mainEntityOfPage: `https://joshwang.dev/${prefix}/blog/${slug}`,
     keywords: post.data.topics,
-    author: { '@type': 'Person', name: 'Josh Wang', url: 'https://joshwang.dev' },
+    author: PERSON_AUTHOR,
     image: image.href,
   }).replace(/</g, '\\u003c')} />
   <Header lang={post.data.lang} variant="page" langHref={langHref} progress />

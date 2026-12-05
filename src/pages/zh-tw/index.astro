@@ -13,7 +13,9 @@ import Contact from '../../../src/sections/Contact/Contact.jsx';
 import { CONTENT } from '../../../src/constants/content.js';
 import ShareImage from '../../components/ShareImage.astro';
 import { pageTitles, shareImagePath } from '../../constants/share-cards';
+import { buildProfilePageJsonLd } from '../../constants/schema';
 const title = pageTitles['/zh-tw'];
+const description = 'Josh Wang，10+ 年經驗的軟體開發者，專注前端架構、Node.js 後端、CI/CD 自動化與 AI 開發工具鏈整合，收錄代表專案、技術部落格與完整履歷。';
 const image = new URL(shareImagePath('/zh-tw', title), Astro.site);
 const content = CONTENT.zh;
 const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'zh' && !data.draft))
@@ -31,9 +33,8 @@ const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'zh
   <Fragment slot="head">
     <link rel="preload" as="image" href="/cat-mascot.webp" type="image/webp" fetchpriority="high" />
     <title>{title}</title>
-    <meta name="description" content="Josh Wang，10+ 年經驗的軟體開發者，專注前端架構、Node.js 後端、CI/CD 自動化與 AI 開發工具鏈整合，收錄代表專案、技術部落格與完整履歷。" />
+    <meta name="description" content={description} />
     <link rel="canonical" href="https://joshwang.dev/zh-tw" />
-    <link rel="describedby" href="https://joshwang.dev/llms.txt" />
     <link rel="alternate" hreflang="zh-TW" href="https://joshwang.dev/zh-tw" />
     <link rel="alternate" hreflang="en" href="https://joshwang.dev/en" />
     <link rel="alternate" hreflang="x-default" href="https://joshwang.dev/zh-tw" />
@@ -48,13 +49,12 @@ const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'zh
     <ShareImage url={image} title={title} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content="10+ 年經驗的軟體開發者，熟悉前端架構、Node.js 後端、CI/CD 自動化與 AI 開發工具鏈整合。" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'ProfilePage',
-      mainEntity: {
-        '@type': 'Person', name: 'Josh Wang', url: 'https://joshwang.dev/zh-tw',
-        jobTitle: 'Software Developer', sameAs: ['https://github.com/iskWang'],
-      },
-    }).replace(/</g, '\\u003c')} />
+    <script type="application/ld+json" set:html={JSON.stringify(buildProfilePageJsonLd({
+      inLanguage: 'zh-TW',
+      url: 'https://joshwang.dev/zh-tw',
+      description,
+      skillsData: content.skillsData,
+    })).replace(/</g, '\\u003c')} />
   </Fragment>
   <div class="min-h-screen bg-paper text-ink overflow-x-hidden">
     <FloatingCat style={{ top: '15%', right: '10%' }} className="hidden sm:block" />
