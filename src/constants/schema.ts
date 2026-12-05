@@ -45,17 +45,20 @@ export function buildProfilePageJsonLd({
   url,
   description,
   skillsData,
+  dateModified = new Date().toISOString().slice(0, 10),
 }: {
   inLanguage: 'zh-TW' | 'en';
   url: string;
   description: string;
   skillsData: Record<string, string[]>;
+  dateModified?: string;
 }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     url,
     inLanguage,
+    dateModified,
     mainEntity: {
       '@type': 'Person',
       '@id': PERSON_ID,

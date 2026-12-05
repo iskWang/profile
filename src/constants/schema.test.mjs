@@ -15,10 +15,12 @@ test('buildProfilePageJsonLd produces unified Person entity with sameAs and know
     url: 'https://joshwang.dev/zh-tw',
     description: 'Software developer profile',
     skillsData: { frontend: ['TypeScript'], devops: ['Cloudflare (Workers', 'Access)'] },
+    dateModified: '2026-12-05',
   });
   expect(doc['@type']).toBe('ProfilePage');
   expect(doc.url).toBe('https://joshwang.dev/zh-tw');
   expect(doc.inLanguage).toBe('zh-TW');
+  expect(doc.dateModified).toBe('2026-12-05');
   expect(doc.mainEntity['@id']).toBe(PERSON_ID);
   expect(doc.mainEntity.url).toBe('https://joshwang.dev');
   expect(doc.mainEntity.homeLocation).toEqual({ '@type': 'Place', name: 'Taipei, Taiwan' });
