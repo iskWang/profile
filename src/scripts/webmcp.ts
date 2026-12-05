@@ -48,6 +48,7 @@ type ModelContext = {
 };
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const LOCALES = ['zh-tw', 'en'] as const;
 const PAGES = ['home', 'blog', 'usage', 'post'] as const;
 const SECTIONS = ['about', 'projects', 'skills', 'experience', 'contact'] as const;
@@ -62,14 +63,23 @@ const isBlogPost = (post: unknown): post is BlogPost => Boolean(
   && 'topics' in post && Array.isArray(post.topics) && post.topics.every((topic: unknown) => typeof topic === 'string')
 );
 
+const isIsoDate = (value: unknown): value is string => (
+  typeof value === 'string' && ISO_DATE_PATTERN.test(value) && Number.isFinite(Date.parse(`${value}T00:00:00Z`))
+);
+
+const isPlainRecord = (value: unknown): value is Record<string, unknown> => (
+  Boolean(value) && typeof value === 'object' && !Array.isArray(value)
+);
+
 const isTokenUsageData = (data: unknown): data is TokenUsageData => Boolean(
-  data && typeof data === 'object'
-  && 'dataThrough' in data && typeof data.dataThrough === 'string'
-  && 'days' in data && Array.isArray(data.days)
+  isPlainRecord(data)
+  && isIsoDate(data.dataThrough)
+  && Array.isArray(data.days)
   && data.days.every((day: unknown) => Boolean(
-    day && typeof day === 'object'
-    && 'date' in day && typeof day.date === 'string'
-    && 'models' in day && day.models && typeof day.models === 'object'
+    isPlainRecord(day)
+    && isIsoDate(day.date)
+    && isPlainRecord(day.models)
+    && Object.values(day.models).every((entry) => isPlainRecord(entry))
   ))
 );
 
@@ -148,15 +158,15 @@ function addUtcDays(dateStr: string, delta: number): string {
   }
 
   let blogIndex: Promise<BlogPost[]> | undefined;
-  const getPosts = (signal?: AbortSignal) => {
+  const getPosts = () => {
     blogIndex ??= (async () => {
-      const response = await fetch('/blog-index.json', { signal });
+      const response = await fetch('/blog-index.json', { signal: controller.signal });
       if (!response.ok) throw new Error(`Blog index request failed: ${response.status}`);
       const data: unknown = await response.json();
       const posts = Array.isArray(data)
         ? data
-        : data && typeof data === 'object' && 'posts' in data
-          ? (data as { posts: unknown }).posts
+        : isPlainRecord(data) && 'posts' in data
+          ? data.posts
           : undefined;
       if (!Array.isArray(posts) || !posts.every(isBlogPost)) throw new Error('Blog index has an invalid format');
       return posts;
@@ -190,11 +200,17 @@ function addUtcDays(dateStr: string, delta: number): string {
         },
       },
       annotations: { readOnlyHint: true },
-      execute: async (input = {}, { signal } = {}) => {
+      execute: async (input = {}) => {
         const parsed = parseInput(searchInput, input);
         if (!parsed.ok) return parsed.result;
         const { query, topic, lang, limit } = parsed.data;
-        const posts = await getPosts(signal);
+        let posts: BlogPost[];
+        try {
+          posts = await getPosts();
+        } catch (error) {
+          const message = error instanceof Error ? error.message : 'Unable to load blog index.';
+          return errorResult(`Failed to load blog posts: ${message}`);
+        }
         const availableTopics = [...new Set(posts.flatMap((post) => post.topics))].sort();
         if (topic && !availableTopics.includes(topic)) {
           return errorResult(`Unknown topic "${topic}". Available topics: ${availableTopics.join(', ')}`);
@@ -225,7 +241,6 @@ function addUtcDays(dateStr: string, delta: number): string {
         required: ['slug'],
         additionalProperties: false,
       },
-      outputSchema: { type: 'string' },
       annotations: { readOnlyHint: true },
       execute: async (input = {}, { signal } = {}) => {
         const parsed = parseInput(getPostInput, input);
@@ -252,7 +267,6 @@ function addUtcDays(dateStr: string, delta: number): string {
         },
         additionalProperties: false,
       },
-      outputSchema: { type: 'string' },
       annotations: { readOnlyHint: true },
       execute: async (input = {}, { signal } = {}) => {
         const parsed = parseInput(profileInput, input);
@@ -304,7 +318,9 @@ function addUtcDays(dateStr: string, delta: number): string {
         }
 
         const cutoff = days ? addUtcDays(data.dataThrough, -(days - 1)) : null;
-        const filteredDays = cutoff ? data.days.filter((day) => day.date >= cutoff) : data.days;
+        const filteredDays = cutoff
+          ? data.days.filter((day) => day.date >= cutoff && day.date <= data.dataThrough)
+          : data.days;
         const byModel: Record<string, { input: number; output: number; cacheRead: number; cacheWrite: number; total: number }> = {};
         const totalsByCategory = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
         let totalTokens = 0;
@@ -387,7 +403,7 @@ function addUtcDays(dateStr: string, delta: number): string {
         const pathname = typeof location !== 'undefined' ? location.pathname : '';
         const isCurrentHome = pathname === `/${targetLang}` || pathname === `/${targetLang}/`;
 
-        if (effectivePage === 'home' && section && isCurrentHome && typeof document.getElementById === 'function') {
+        if (effectivePage === 'home' && section && isCurrentHome && typeof document !== 'undefined' && typeof document.getElementById === 'function') {
           const element = document.getElementById(section);
           if (element) {
             element.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
@@ -447,7 +463,7 @@ function addUtcDays(dateStr: string, delta: number): string {
         const parsed = parseInput(themeInput, input);
         if (!parsed.ok) return parsed.result;
         const { theme } = parsed.data;
-        if (document.documentElement?.dataset) {
+        if (typeof document !== 'undefined' && document.documentElement?.dataset) {
           document.documentElement.dataset.theme = theme;
         }
         try {
@@ -462,7 +478,7 @@ function addUtcDays(dateStr: string, delta: number): string {
     },
   ];
 
-  const topicButtons = typeof document.querySelectorAll === 'function'
+  const topicButtons = typeof document !== 'undefined' && typeof document.querySelectorAll === 'function'
     ? Array.from(document.querySelectorAll<HTMLElement>('[data-topic]'))
     : [];
   const availablePageTopics = topicButtons

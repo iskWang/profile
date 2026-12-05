@@ -79,6 +79,11 @@ test('WebMCP registers global tools, validates inputs with actionable errors, an
       'navigate_site',
       'set_theme',
     ]);
+    assert.equal(tools.get('get_blog_post').outputSchema, undefined);
+    assert.equal(tools.get('get_profile_markdown').outputSchema, undefined);
+    for (const tool of tools.values()) {
+      if (tool.outputSchema) assert.equal(tool.outputSchema.type, 'object');
+    }
 
     // 1. search_blog_posts success + unknown topic guidance + validation error
     const searchRes = await tools.get('search_blog_posts').execute({ lang: 'en', topic: 'writing' });
@@ -96,7 +101,7 @@ test('WebMCP registers global tools, validates inputs with actionable errors, an
     assert.equal(badSearchRes.isError, true);
     assert.match(badSearchRes.content[0].text, /Invalid input/);
 
-    // 2. get_blog_post success + 404 actionable error
+    // 2. get_blog_post success + 404 actionable error + invalid slugs
     const postRes = await tools.get('get_blog_post').execute({ slug: 'hello-world', lang: 'en' });
     assert.equal(postRes.isError, undefined);
     assert.equal(postRes.content[0].text, '# Hello\\nBody text');
@@ -104,6 +109,12 @@ test('WebMCP registers global tools, validates inputs with actionable errors, an
     const missingPostRes = await tools.get('get_blog_post').execute({ slug: 'missing', lang: 'en' });
     assert.equal(missingPostRes.isError, true);
     assert.match(missingPostRes.content[0].text, /search_blog_posts/);
+
+    for (const badSlug of ['../secret', 'UPPERCASE', 'bad/slug', '']) {
+      const badSlugRes = await tools.get('get_blog_post').execute({ slug: badSlug, lang: 'en' });
+      assert.equal(badSlugRes.isError, true);
+      assert.match(badSlugRes.content[0].text, /Invalid input/);
+    }
 
     // 3. get_profile_markdown
     const profileRes = await tools.get('get_profile_markdown').execute({ resource: 'resume-en' });
@@ -228,6 +239,83 @@ test('WebMCP rolls back partial registration on failure and degrades gracefully 
     await import('./src/scripts/webmcp.ts?unsupported');
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(calls, 2);
+  `);
+  expect(result.exitCode).toBe(0);
+});
+
+test('WebMCP supports navigator.modelContext fallback without document and handles fetch/data edge cases', () => {
+  const result = runIsolated(`
+    import assert from 'node:assert/strict';
+
+    const tools = new Map();
+    delete globalThis.document;
+    globalThis.navigator = {
+      modelContext: {
+        registerTool: async (tool) => { tools.set(tool.name, tool); },
+      },
+    };
+
+    let blogMode = 'error-500';
+    let usageMode = 'empty';
+    globalThis.fetch = async (url) => {
+      if (url === '/blog-index.json') {
+        if (blogMode === 'error-500') return new Response('fail', { status: 500 });
+        if (blogMode === 'invalid') return Response.json({ bad: true });
+        return Response.json([{ slug: 'ok', title: 'OK', summary: 'Fine', topics: ['ai'], lang: 'en' }]);
+      }
+      if (url === '/api/token-usage.json') {
+        if (usageMode === 'empty') return Response.json({ dataThrough: '2026-04-10', days: [] });
+        if (usageMode === 'bad-date') return Response.json({ dataThrough: 'not-a-date', days: [] });
+        if (usageMode === 'null-model') return Response.json({ dataThrough: '2026-04-10', days: [{ date: '2026-04-10', models: { m: null } }] });
+        if (usageMode === '503') return new Response('unavailable', { status: 503 });
+      }
+      return new Response('Not found', { status: 404 });
+    };
+
+    await import('./src/scripts/webmcp.ts?navigator-fallback');
+    await new Promise((resolve) => setImmediate(resolve));
+
+    assert.equal(tools.size, 6);
+    assert.equal(tools.has('filter_blog_topics'), false);
+
+    // search_blog_posts HTTP 500 -> invalid format -> recovery
+    const err500 = await tools.get('search_blog_posts').execute({});
+    assert.equal(err500.isError, true);
+    assert.match(err500.content[0].text, /500/);
+
+    blogMode = 'invalid';
+    const errFmt = await tools.get('search_blog_posts').execute({});
+    assert.equal(errFmt.isError, true);
+    assert.match(errFmt.content[0].text, /invalid format/i);
+
+    blogMode = 'ok';
+    const recovered = await tools.get('search_blog_posts').execute({});
+    assert.equal(recovered.isError, undefined);
+    assert.equal(JSON.parse(recovered.content[0].text).total, 1);
+
+    // get_token_usage edge cases: empty days, invalid dataThrough, null model entry, HTTP 503
+    const emptyUsage = JSON.parse((await tools.get('get_token_usage').execute({ days: 7 })).content[0].text);
+    assert.equal(emptyUsage.activeDays, 0);
+    assert.equal(emptyUsage.rangeStart, null);
+    assert.equal(emptyUsage.totalTokens, 0);
+
+    usageMode = 'bad-date';
+    const badDateRes = await tools.get('get_token_usage').execute({ days: 7 });
+    assert.equal(badDateRes.isError, true);
+    assert.match(badDateRes.content[0].text, /invalid format/i);
+
+    usageMode = 'null-model';
+    const nullModelRes = await tools.get('get_token_usage').execute({});
+    assert.equal(nullModelRes.isError, true);
+
+    usageMode = '503';
+    const err503 = await tools.get('get_token_usage').execute({});
+    assert.equal(err503.isError, true);
+    assert.match(err503.content[0].text, /503/);
+
+    // set_theme works safely without document
+    const themeRes = await tools.get('set_theme').execute({ theme: 'dark' });
+    assert.equal(themeRes.isError, undefined);
   `);
   expect(result.exitCode).toBe(0);
 });
