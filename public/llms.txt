@@ -57,8 +57,8 @@ Taipei, Taiwan
 
 ## Recent blog posts
 
-- [把每日 AI Token 用量搬上靜態個人站：從 R2、快取計費差異到 Sitemap](https://joshwang.dev/zh-tw/blog/public-ai-token-usage-page.md) (2026-12-05) — 在 Astro 靜態個人站加上公開的 AI token 用量頁，記錄為什麼用 R2 單檔 JSON、為什麼 Anthropic 的 cacheWrite 會讓跨模型比較失真，以及怎麼在 Worker 裡給 sitemap 寫上真實的 lastmod
-- [Publishing Daily AI Token Usage on a Static Portfolio: R2, Cache Write Accounting, and Sitemap Freshness](https://joshwang.dev/en/blog/public-ai-token-usage-page.md) (2026-12-05) — Building a public AI token usage page on a static Astro portfolio with Cloudflare R2, fixing the Anthropic cacheWrite accounting gap, and stamping real R2 upload times into sitemap.xml.
+- [每天都在用 AI 寫 Code，我到底用了多少 Token？](https://joshwang.dev/zh-tw/blog/public-ai-token-usage-page.md) (2026-12-05) — 我在靜態個人站加上公開的 AI token 用量頁，記錄用 R2 單檔 JSON 避開後端維護的取捨、Anthropic cacheWrite 造成的統計落差，以及動態更新 sitemap lastmod 時踩到的快取坑
+- [How Many AI Tokens Am I Actually Burning Every Day?](https://joshwang.dev/en/blog/public-ai-token-usage-page.md) (2026-12-05) — Adding a public AI token usage page to a static Astro portfolio with a single R2 JSON file, fixing the Anthropic cacheWrite accounting gap, and handling sitemap freshness without stale 304s.
 - [我喜歡叫 AI Agent 跳來跳去，怎麼樣？](https://joshwang.dev/zh-tw/blog/agent-orchestration-with-orca-cli.md) (2026-11-27) — 用 Orca CLI 與 Markdown Skills 把指揮者跟實作者拆開，讓 Antigravity、Claude Code、Codex 都能接手同一套工作流，順手記錄跨工具載入規則的差異、類似工具的做法，以及實戰踩過的坑
 - [Orca CLI Multi-Agent Setup: Decoupling Workers](https://joshwang.dev/en/blog/agent-orchestration-with-orca-cli.md) (2026-11-27) — Using Orca CLI and Markdown skills decouples coordinators from workers across Antigravity, Claude Code, and Codex—plus rule-loading quirks and gotchas
 - [清邁十天獨旅：沒排滿景點，省下的錢全花在 Grab 跟走路](https://joshwang.dev/zh-tw/blog/chiang-mai-10-day-solo-trip-grab-and-walking.md) (2026-11-16) — 再訪清邁獨旅短住十天，這次沒打算跑滿觀光景點，只想找間咖啡廳寫 code、去健身房跟逛街區，原本以為會比曼谷省錢，結果少了捷運後，省下的錢跟體力全變成了 Grab 車資與烈日下的步數
