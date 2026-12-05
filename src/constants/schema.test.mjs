@@ -17,8 +17,10 @@ test('buildProfilePageJsonLd produces unified Person entity with sameAs and know
     skillsData: { frontend: ['TypeScript'], devops: ['Cloudflare (Workers', 'Access)'] },
   });
   expect(doc['@type']).toBe('ProfilePage');
+  expect(doc.url).toBe('https://joshwang.dev/zh-tw');
   expect(doc.inLanguage).toBe('zh-TW');
   expect(doc.mainEntity['@id']).toBe(PERSON_ID);
+  expect(doc.mainEntity.url).toBe('https://joshwang.dev');
   expect(doc.mainEntity.homeLocation).toEqual({ '@type': 'Place', name: 'Taipei, Taiwan' });
   expect(doc.mainEntity.knowsAbout).toEqual(['TypeScript', 'Cloudflare (Workers, Access)']);
   expect(doc.mainEntity.sameAs).toEqual([...PERSON_SAME_AS]);
