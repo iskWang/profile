@@ -15,7 +15,7 @@ import ShareImage from '../../components/ShareImage.astro';
 import { pageTitles, shareImagePath } from '../../constants/share-cards';
 import { buildProfilePageJsonLd } from '../../constants/schema';
 const title = pageTitles['/zh-tw'];
-const description = 'Josh Wang，10+ 年經驗的軟體開發者，專注前端架構、Node.js 後端、CI/CD 自動化與 AI 開發工具鏈整合，收錄代表專案、技術部落格與完整履歷。';
+const description = 'Josh Wang，資深軟體工程師，具備 10+ 年軟體開發經驗。專注後端系統、雲端架構與開發工具，使用 Rails、Node.js 與 Go。';
 const image = new URL(shareImagePath('/zh-tw', title), Astro.site);
 const content = CONTENT.zh;
 const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'zh' && !data.draft))
@@ -45,10 +45,10 @@ const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'zh
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://joshwang.dev/zh-tw" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content="10+ 年經驗的軟體開發者，熟悉前端架構、Node.js 後端、CI/CD 自動化與 AI 開發工具鏈整合。" />
+    <meta property="og:description" content={description} />
     <ShareImage url={image} title={title} />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content="10+ 年經驗的軟體開發者，熟悉前端架構、Node.js 後端、CI/CD 自動化與 AI 開發工具鏈整合。" />
+    <meta name="twitter:description" content={description} />
     <script type="application/ld+json" set:html={JSON.stringify(buildProfilePageJsonLd({
       inLanguage: 'zh-TW',
       url: 'https://joshwang.dev/zh-tw',

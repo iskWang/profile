@@ -15,7 +15,7 @@ import ShareImage from '../../components/ShareImage.astro';
 import { pageTitles, shareImagePath } from '../../constants/share-cards';
 import { buildProfilePageJsonLd } from '../../constants/schema';
 const title = pageTitles['/en'];
-const description = 'Software developer with 10+ years of experience across frontend architecture, Node.js backends, CI/CD automation, and AI-assisted developer tooling.';
+const description = 'Josh Wang, Senior Software Engineer with 10+ years in software development. Backend systems, cloud architecture and developer tools with Rails, Node.js and Go.';
 const image = new URL(shareImagePath('/en', title), Astro.site);
 const content = CONTENT.en;
 const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft))
@@ -45,10 +45,10 @@ const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'en
     <meta property="og:locale:alternate" content="zh_TW" />
     <meta property="og:url" content="https://joshwang.dev/en" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content="Software developer with 10+ years of experience across frontend architecture, Node.js backends, CI/CD automation, and AI-assisted developer tooling." />
+    <meta property="og:description" content={description} />
     <ShareImage url={image} title={title} />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content="Software developer with 10+ years of experience across frontend architecture, Node.js backends, CI/CD automation, and AI-assisted developer tooling." />
+    <meta name="twitter:description" content={description} />
     <script type="application/ld+json" set:html={JSON.stringify(buildProfilePageJsonLd({
       inLanguage: 'en',
       url: 'https://joshwang.dev/en',

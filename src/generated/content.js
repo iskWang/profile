@@ -10,7 +10,7 @@ export const CONTENT = {
     },
     "hero": {
       "name": "Josh Wang",
-      "title": "Software Developer",
+      "title": "Senior Software Engineer",
       "experience": "10+ 年",
       "focus": "",
       "location": "Taipei, Taiwan",
@@ -26,37 +26,37 @@ export const CONTENT = {
       "earlyExperience": "",
       "items": [
         {
-          "company": "Independent",
-          "role": "Full-Stack Engineer",
-          "period": "2023/06 – 至今",
+          "company": "擁樂數據",
+          "role": "資深工程師／經理",
+          "period": "2025/11 – 2026/01",
           "highlights": [
             "簡化團隊開發與上線流程，把原本過度拆分的 5 條開發線整併為 2 條，大幅降低團隊維運負擔，並建立自動化驗收機制提升發版穩定度",
-            "重整 Monorepo 與 CI/CD 流程，緊急修補 CVE-2025-29927 重大安全漏洞，並導入 Claude 搭配 Playwright MCP 自動產生 Gherkin 驗收測試",
-            "擔任技術主力支援高流量找屋網站開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內",
-            "在既有系統導入 Claude Code 與 MCP 輔助開發，快速完成需求整合與 API 串接驗證，同時拆解舊有模組、清理長期累積的架構技術債",
-            "接手既有交易平台專案，在原有系統架構下順利擴充即時股價與五檔行情查詢功能，並強化使用者權限與資料存取安全",
-            "使用 Vue 3、Nuxt 3 與 Pinia 開發，整合 TradingView Widget 與 ECharts 呈現即時行情與互動圖表，同時優化既有框架的資料存取邏輯"
+            "重整 Monorepo 與 CI/CD 流程，緊急修補 CVE-2025-29927 重大安全漏洞，並導入 Claude 搭配 Playwright MCP 自動產生 Gherkin 驗收測試"
           ],
           "subProjects": [
             {
-              "title": "發版流程優化與資安修補 | 數據分析新創 (SaaS)",
+              "title": "發版流程優化與資安修補",
               "highlights": [
                 "簡化團隊開發與上線流程，把原本過度拆分的 5 條開發線整併為 2 條，大幅降低團隊維運負擔，並建立自動化驗收機制提升發版穩定度",
                 "重整 Monorepo 與 CI/CD 流程，緊急修補 CVE-2025-29927 重大安全漏洞，並導入 Claude 搭配 Playwright MCP 自動產生 Gherkin 驗收測試"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "company": "信義房屋",
+          "role": "專案經理（技術職）",
+          "period": "2025/05 – 2025/09",
+          "highlights": [
+            "負責高流量找屋網站的技術決策與開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內",
+            "在既有系統導入 Claude Code 與 MCP 輔助開發，快速完成需求整合與 API 串接驗證，同時拆解舊有模組、清理長期累積的架構技術債"
+          ],
+          "subProjects": [
             {
-              "title": "核心找屋系統開發與翻新 | 知名房產集團",
+              "title": "核心找屋系統開發與翻新",
               "highlights": [
-                "擔任技術主力支援高流量找屋網站開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內",
+                "負責高流量找屋網站的技術決策與開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內",
                 "在既有系統導入 Claude Code 與 MCP 輔助開發，快速完成需求整合與 API 串接驗證，同時拆解舊有模組、清理長期累積的架構技術債"
-              ]
-            },
-            {
-              "title": "即時看盤功能擴充 | 金融交易平台",
-              "highlights": [
-                "接手既有交易平台專案，在原有系統架構下順利擴充即時股價與五檔行情查詢功能，並強化使用者權限與資料存取安全",
-                "使用 Vue 3、Nuxt 3 與 Pinia 開發，整合 TradingView Widget 與 ECharts 呈現即時行情與互動圖表，同時優化既有框架的資料存取邏輯"
               ]
             }
           ]
@@ -202,7 +202,7 @@ export const CONTENT = {
           },
           "highlights": [
             "打造給東南亞旅客的台灣商品與價格指南（持續迭代中），建立商品搜尋與價格新鮮度管理機制，在缺乏可靠價格時引導使用者至店家查詢",
-            "採用 React 前端搭配 Go 搜尋 API，部署於 Cloudflare Workers 與 D1 資料庫，兼顧邊緣低延遲與極低維運成本"
+            "以 Go 實作商品搜尋 API 處理查詢邏輯，搭配 React 前端與 Cloudflare Workers、D1 資料庫，兼顧邊緣低延遲與極低維運成本"
           ]
         },
         {
@@ -210,10 +210,11 @@ export const CONTENT = {
           "url": "https://github.com/iskWang/PickleScout",
           "linkType": "github",
           "tags": [
-            "AI Agent",
-            "E2E Testing",
-            "LLM",
-            "Open Source"
+            "Node.js",
+            "Fastify",
+            "BullMQ",
+            "Redis",
+            "Playwright"
           ],
           "brandImages": {
             "logo": "/picklescout-logo.webp",
@@ -224,6 +225,21 @@ export const CONTENT = {
             "一週內完成並開源的測試輔助工具，讓 AI 先走訪網站自動寫好測試腳本，匯出後日常 CI 執行完全不需再呼叫 AI 模型",
             "後端以 Fastify、BullMQ 與 Redis 建立非同步任務佇列處理重試與狀態追蹤，結合瀏覽器代理與自動修復機制輸出 Gherkin、Playwright 腳本與 GitHub Actions 設定"
           ]
+        },
+        {
+          "title": "MCP Gateway — 整合 Obsidian 與 agentmemory 的遠端 MCP 端點",
+          "url": "https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway",
+          "linkType": "web",
+          "tags": [
+            "MCP",
+            "Cloudflare Access",
+            "Cloudflare Tunnel"
+          ],
+          "brandImages": null,
+          "highlights": [
+            "將 Obsidian 與 agentmemory 接到同一個遠端 MCP 端點，讓網頁版 Claude 也能直接接續終端機的專案記憶",
+            "透過 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項記憶工具"
+          ]
         }
       ]
     },
@@ -233,7 +249,8 @@ export const CONTENT = {
         "React",
         "Next.js",
         "Vue 3",
-        "Nuxt.js",
+        "Nuxt 3",
+        "Pinia",
         "Redux",
         "Tailwind CSS"
       ],
@@ -289,7 +306,7 @@ export const CONTENT = {
     },
     "hero": {
       "name": "Josh Wang",
-      "title": "Software Developer",
+      "title": "Senior Software Engineer",
       "experience": "10+ years",
       "focus": "",
       "location": "Taipei, Taiwan",
@@ -305,37 +322,37 @@ export const CONTENT = {
       "earlyExperience": "",
       "items": [
         {
-          "company": "Independent",
-          "role": "Full-Stack Engineer",
-          "period": "Jun 2023 – Present",
+          "company": "擁樂數據",
+          "role": "Senior Engineer / Manager",
+          "period": "Nov 2025 – Jan 2026",
           "highlights": [
             "Simplified team development and release workflows by consolidating 5 fragmented branches into 2, cutting operational overhead and establishing automated acceptance checks for more reliable releases",
-            "Restructured the Monorepo and CI/CD pipeline, urgently patched the critical CVE-2025-29927 vulnerability, and introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests",
-            "Stepped in as a key technical contributor on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days",
-            "Rolled out a Claude Code and MCP-assisted workflow on the existing codebase for rapid requirement integration and API prototyping while decomposing legacy modules to clean up long-standing technical debt",
-            "Took over an existing trading platform codebase to extend real-time stock quote and order book features while strengthening user permissions and data access security",
-            "Built with Vue 3, Nuxt 3, and Pinia, integrating TradingView Widget and ECharts for live market charts and optimizing data access logic within the existing framework"
+            "Restructured the Monorepo and CI/CD pipeline, urgently patched the critical CVE-2025-29927 vulnerability, and introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests"
           ],
           "subProjects": [
             {
-              "title": "Release Workflow Optimization & Security Patching | Data Analytics SaaS Startup",
+              "title": "Release Workflow Optimization & Security Patching",
               "highlights": [
                 "Simplified team development and release workflows by consolidating 5 fragmented branches into 2, cutting operational overhead and establishing automated acceptance checks for more reliable releases",
                 "Restructured the Monorepo and CI/CD pipeline, urgently patched the critical CVE-2025-29927 vulnerability, and introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "company": "Sinyi Realty (信義房屋)",
+          "role": "Project Manager (technical individual contributor)",
+          "period": "May – Sep 2025",
+          "highlights": [
+            "Owned technical decisions and hands-on development on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days",
+            "Rolled out a Claude Code and MCP-assisted workflow on the existing codebase for rapid requirement integration and API prototyping while decomposing legacy modules to clean up long-standing technical debt"
+          ],
+          "subProjects": [
             {
-              "title": "Core Property Search System Evolution | Major Real Estate Group",
+              "title": "Core Property Search System Evolution",
               "highlights": [
-                "Stepped in as a key technical contributor on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days",
+                "Owned technical decisions and hands-on development on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days",
                 "Rolled out a Claude Code and MCP-assisted workflow on the existing codebase for rapid requirement integration and API prototyping while decomposing legacy modules to clean up long-standing technical debt"
-              ]
-            },
-            {
-              "title": "Real-Time Market Data Module | Financial Trading Platform",
-              "highlights": [
-                "Took over an existing trading platform codebase to extend real-time stock quote and order book features while strengthening user permissions and data access security",
-                "Built with Vue 3, Nuxt 3, and Pinia, integrating TradingView Widget and ECharts for live market charts and optimizing data access logic within the existing framework"
               ]
             }
           ]
@@ -481,7 +498,7 @@ export const CONTENT = {
           },
           "highlights": [
             "Built a Taiwan product and price guide for Southeast Asian travelers (actively iterating), designing product search and price-freshness workflows that direct users to check in-store when reliable pricing is unavailable",
-            "Designed full-stack architecture with a React frontend and Go search API deployed on Cloudflare Workers and D1 for low edge latency and minimal operating cost"
+            "Built the product search API in Go, paired with a React frontend and Cloudflare Workers + D1 to keep edge latency low and operating costs minimal"
           ]
         },
         {
@@ -489,10 +506,11 @@ export const CONTENT = {
           "url": "https://github.com/iskWang/PickleScout",
           "linkType": "github",
           "tags": [
-            "AI Agent",
-            "E2E Testing",
-            "LLM",
-            "Open Source"
+            "Node.js",
+            "Fastify",
+            "BullMQ",
+            "Redis",
+            "Playwright"
           ],
           "brandImages": {
             "logo": "/picklescout-logo.webp",
@@ -503,6 +521,21 @@ export const CONTENT = {
             "Built and open-sourced a test generation tool in one week where an AI agent explores a site to produce test suites, while exported daily CI runs require zero AI model calls",
             "Engineered a Fastify, BullMQ, and Redis job queue for retries and status tracking, pairing a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows"
           ]
+        },
+        {
+          "title": "MCP Gateway — Remote MCP Endpoint for Obsidian & agentmemory",
+          "url": "https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway",
+          "linkType": "web",
+          "tags": [
+            "MCP",
+            "Cloudflare Access",
+            "Cloudflare Tunnel"
+          ],
+          "brandImages": null,
+          "highlights": [
+            "Connected Obsidian and agentmemory behind a single remote MCP endpoint so Claude on the web can pick up project memory from terminal sessions",
+            "Gated access with Cloudflare Access and scoped agentmemory down to 4 memory tools"
+          ]
         }
       ]
     },
@@ -512,7 +545,8 @@ export const CONTENT = {
         "React",
         "Next.js",
         "Vue 3",
-        "Nuxt.js",
+        "Nuxt 3",
+        "Pinia",
         "Redux",
         "Tailwind CSS"
       ],

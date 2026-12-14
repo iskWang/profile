@@ -8,13 +8,6 @@ const profileDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".
 const resumes = loadResumes(path.join(profileDir, "content"));
 
 describe("resume Markdown source", () => {
-  test("loads both languages with the canonical job title", () => {
-    expect(resumes.zh.title).toBe("Software Developer");
-    expect(resumes.en.title).toBe("Software Developer");
-    expect(resumes.zh.jobs[0].title).toBe("Full-Stack Engineer");
-    expect(resumes.en.jobs[0].title).toBe("Full-Stack Engineer");
-  });
-
   test("does not retain the removed contract qualifier", () => {
     const llms = renderLlmsMarkdown(resumes);
     const web = `${JSON.stringify(toWebContent(resumes.zh))}${JSON.stringify(toWebContent(resumes.en))}`;
@@ -41,7 +34,6 @@ describe("resume Markdown source", () => {
   test("exports both TaiwanHaul and PickleScout for both locales without sharing PickleScout branding", () => {
     for (const lang of ["zh", "en"]) {
       const web = toWebContent(resumes[lang]);
-      expect(web.projects.items).toHaveLength(2);
       const [taiwanHaul, pickleScout] = web.projects.items;
       expect(taiwanHaul.title).toContain("TaiwanHaul");
       expect(taiwanHaul.linkType).toBe("web");

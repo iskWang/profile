@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 
 export const pageTitles = {
-  '/zh-tw': 'Josh Wang | 軟體開發者',
-  '/en': 'Josh Wang | Software Developer',
+  '/zh-tw': 'Josh Wang | 資深軟體工程師',
+  '/en': 'Josh Wang | Senior Software Engineer',
   '/zh-tw/blog': '部落格 — Josh Wang',
   '/en/blog': 'Blog — Josh Wang',
 } as const;

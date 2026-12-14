@@ -2,10 +2,12 @@
 schema: resume
 lang: en
 name: Josh Wang
-title: Software Developer
+title: Senior Software Engineer
 ---
 
 # Josh Wang — Resume
+
+Senior Software Engineer | Software developer working across full-stack architecture, cloud operations, and automated developer tooling
 
 ## Summary
 - 10+ years of software development experience across full-stack web systems, Rails / Node.js backends, and AWS / Cloudflare infrastructure, recently applying Go in independent product development
@@ -13,17 +15,17 @@ title: Software Developer
 - Lately focused on developer tooling, test automation, and AI workflows — mostly because tasks that can reliably retry in a queue shouldn't wake humans up after hours
 
 ## Experience
-### Full-Stack Engineer — Independent
-Jun 2023 – Present
-#### Release Workflow Optimization & Security Patching | Data Analytics SaaS Startup
+### Senior Engineer / Manager — 擁樂數據
+Nov 2025 – Jan 2026
+#### Release Workflow Optimization & Security Patching
 - Simplified team development and release workflows by consolidating 5 fragmented branches into 2, cutting operational overhead and establishing automated acceptance checks for more reliable releases
 - Restructured the Monorepo and CI/CD pipeline, urgently patched the critical CVE-2025-29927 vulnerability, and introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests
-#### Core Property Search System Evolution | Major Real Estate Group
-- Stepped in as a key technical contributor on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days
+
+### Project Manager (technical individual contributor) — Sinyi Realty (信義房屋)
+May – Sep 2025
+#### Core Property Search System Evolution
+- Owned technical decisions and hands-on development on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days
 - Rolled out a Claude Code and MCP-assisted workflow on the existing codebase for rapid requirement integration and API prototyping while decomposing legacy modules to clean up long-standing technical debt
-#### Real-Time Market Data Module | Financial Trading Platform
-- Took over an existing trading platform codebase to extend real-time stock quote and order book features while strengthening user permissions and data access security
-- Built with Vue 3, Nuxt 3, and Pinia, integrating TradingView Widget and ECharts for live market charts and optimizing data access logic within the existing framework
 
 ### Front-End Developer (Platform & Architecture) — TeamT5 (Cybersecurity)
 Oct 2021 – Jun 2023
@@ -54,13 +56,20 @@ Jul 2014 – Apr 2019
 - Engineered with React Native, Redux, and Redux-saga, integrating Firebase Push Notification, Code Push, and WebRTC / RTMP streaming
 
 ## Projects
-### TaiwanHaul — Taiwan Shopping & Price Guide for Southeast Asian Travelers
+### [TaiwanHaul — Taiwan Shopping & Price Guide for Southeast Asian Travelers](https://taiwanhaul.com/)
+2026 | Independent Product (WIP)
 - Built a Taiwan product and price guide for Southeast Asian travelers (actively iterating), designing product search and price-freshness workflows that direct users to check in-store when reliable pricing is unavailable
-- Designed full-stack architecture with a React frontend and Go search API deployed on Cloudflare Workers and D1 for low edge latency and minimal operating cost
+- Built the product search API in Go, paired with a React frontend and Cloudflare Workers + D1 to keep edge latency low and operating costs minimal
 
-### PickleScout — AI-Driven E2E Website Test Generator
+### [PickleScout — AI-Driven E2E Website Test Generator](https://github.com/iskWang/PickleScout)
+May 2026 | Open Source Side Project
 - Built and open-sourced a test generation tool in one week where an AI agent explores a site to produce test suites, while exported daily CI runs require zero AI model calls
 - Engineered a Fastify, BullMQ, and Redis job queue for retries and status tracking, pairing a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows
+
+### [MCP Gateway — Remote MCP Endpoint for Obsidian & agentmemory](https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway)
+Nov 2026 | Engineering notes
+- Connected Obsidian and agentmemory behind a single remote MCP endpoint so Claude on the web can pick up project memory from terminal sessions
+- Gated access with Cloudflare Access and scoped agentmemory down to 4 memory tools
 
 ## Selected Writing
 - [agentmemory MCP Gateway for Claude and ChatGPT](https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway)
@@ -71,7 +80,7 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
 
 ## Skills
 - **Backend & Database:** Node.js / Fastify / Go / Ruby on Rails / RESTful API / GraphQL / SQL / PostgreSQL / SQLite / Cloudflare D1 / Redis / BullMQ
-- **Frontend:** TypeScript / React / Next.js / Vue 3 / Nuxt.js / Redux / Tailwind CSS
+- **Frontend:** TypeScript / React / Next.js / Vue 3 / Nuxt 3 / Pinia / Redux / Tailwind CSS
 - **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Access)
 - **AI Workflow:** Claude Code / MCP / Playwright MCP / Agent Workflow
 - **Testing:** Playwright / Jest / Cucumber / RSpec
@@ -82,7 +91,7 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
 ```json
 {
   "name": "Josh Wang",
-  "title": "Software Developer",
+  "title": "Senior Software Engineer",
   "subtitle": "Software developer working across full-stack architecture, cloud operations, and automated developer tooling",
   "heroDescription": "10+ years of software development experience across full-stack architecture, Rails / Node.js / Go backends, and developer tooling — because tasks that can reliably retry in a queue shouldn't wake humans up after hours",
   "location": "Taipei, Taiwan",
@@ -115,29 +124,29 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
   ],
   "jobs": [
     {
-      "title": "Full-Stack Engineer",
-      "company": "Independent",
-      "period": "Jun 2023 – Present",
+      "title": "Senior Engineer / Manager",
+      "company": "擁樂數據",
+      "period": "Nov 2025 – Jan 2026",
       "groups": [
         {
-          "subhead": "Release Workflow Optimization & Security Patching | Data Analytics SaaS Startup",
+          "subhead": "Release Workflow Optimization & Security Patching",
           "bullets": [
             "Simplified team development and release workflows by consolidating 5 fragmented branches into 2, cutting operational overhead and establishing automated acceptance checks for more reliable releases",
             "Restructured the Monorepo and CI/CD pipeline, urgently patched the critical CVE-2025-29927 vulnerability, and introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "Project Manager (technical individual contributor)",
+      "company": "Sinyi Realty (信義房屋)",
+      "period": "May – Sep 2025",
+      "groups": [
         {
-          "subhead": "Core Property Search System Evolution | Major Real Estate Group",
+          "subhead": "Core Property Search System Evolution",
           "bullets": [
-            "Stepped in as a key technical contributor on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days",
+            "Owned technical decisions and hands-on development on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days",
             "Rolled out a Claude Code and MCP-assisted workflow on the existing codebase for rapid requirement integration and API prototyping while decomposing legacy modules to clean up long-standing technical debt"
-          ]
-        },
-        {
-          "subhead": "Real-Time Market Data Module | Financial Trading Platform",
-          "bullets": [
-            "Took over an existing trading platform codebase to extend real-time stock quote and order book features while strengthening user permissions and data access security",
-            "Built with Vue 3, Nuxt 3, and Pinia, integrating TradingView Widget and ECharts for live market charts and optimizing data access logic within the existing framework"
           ]
         }
       ]
@@ -217,6 +226,13 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
     "bullets": [
       "Built and open-sourced a test generation tool in one week where an AI agent explores a site to produce test suites, while exported daily CI runs require zero AI model calls",
       "Engineered a Fastify, BullMQ, and Redis job queue for retries and status tracking, pairing a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows"
+    ],
+    "tags": [
+      "Node.js",
+      "Fastify",
+      "BullMQ",
+      "Redis",
+      "Playwright"
     ]
   },
   "projects": [
@@ -227,7 +243,7 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
       "href": "https://taiwanhaul.com/",
       "bullets": [
         "Built a Taiwan product and price guide for Southeast Asian travelers (actively iterating), designing product search and price-freshness workflows that direct users to check in-store when reliable pricing is unavailable",
-        "Designed full-stack architecture with a React frontend and Go search API deployed on Cloudflare Workers and D1 for low edge latency and minimal operating cost"
+        "Built the product search API in Go, paired with a React frontend and Cloudflare Workers + D1 to keep edge latency low and operating costs minimal"
       ]
     },
     {
@@ -238,6 +254,28 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
       "bullets": [
         "Built and open-sourced a test generation tool in one week where an AI agent explores a site to produce test suites, while exported daily CI runs require zero AI model calls",
         "Engineered a Fastify, BullMQ, and Redis job queue for retries and status tracking, pairing a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows"
+      ],
+      "tags": [
+        "Node.js",
+        "Fastify",
+        "BullMQ",
+        "Redis",
+        "Playwright"
+      ]
+    },
+    {
+      "period": "Nov 2026",
+      "subtitle": "Engineering notes",
+      "href": "https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway",
+      "tags": [
+        "MCP",
+        "Cloudflare Access",
+        "Cloudflare Tunnel"
+      ],
+      "title": "MCP Gateway — Remote MCP Endpoint for Obsidian & agentmemory",
+      "bullets": [
+        "Connected Obsidian and agentmemory behind a single remote MCP endpoint so Claude on the web can pick up project memory from terminal sessions",
+        "Gated access with Cloudflare Access and scoped agentmemory down to 4 memory tools"
       ]
     }
   ],
@@ -263,7 +301,7 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
     },
     {
       "cat": "Frontend",
-      "val": "TypeScript / React / Next.js / Vue 3 / Nuxt.js / Redux / Tailwind CSS"
+      "val": "TypeScript / React / Next.js / Vue 3 / Nuxt 3 / Pinia / Redux / Tailwind CSS"
     },
     {
       "cat": "Architecture & Infra",

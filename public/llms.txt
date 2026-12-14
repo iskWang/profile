@@ -1,6 +1,6 @@
 # Josh Wang — Resume
 
-> Software developer with 10+ years of experience across frontend architecture, backend systems, CI/CD automation, and AI-assisted developer tooling.
+> Senior Software Engineer focused on backend systems, cloud architecture and developer tools.
 
 ## Files and machine-readable resources
 
@@ -21,7 +21,7 @@
 
 ## English profile
 
-**Josh Wang — Software Developer**
+**Josh Wang — Senior Software Engineer**
 
 Taipei, Taiwan
 
@@ -32,14 +32,15 @@ Led architecture for 7+ web systems and 2 mobile apps, hired and led 3–4 perso
 Lately focused on developer tooling, test automation, and AI workflows — mostly because tasks that can reliably retry in a queue shouldn't wake humans up after hours
 
 ### Experience
-- **Full-Stack Engineer** — Independent (Jun 2023 – Present)
+- **Senior Engineer / Manager** — 擁樂數據 (Nov 2025 – Jan 2026)
+- **Project Manager (technical individual contributor)** — Sinyi Realty (信義房屋) (May – Sep 2025)
 - **Front-End Developer (Platform & Architecture)** — TeamT5 (Cybersecurity) (Oct 2021 – Jun 2023)
 - **Front-End Lead** — OEC Group (May 2019 – Oct 2021)
 - **Web / Rails Developer** — Startups (Fullinn, CatFi, myTreat, Ecowork) (Jul 2014 – Apr 2019)
 
 ## 中文個人資料
 
-**Josh Wang — Software Developer**
+**Josh Wang — Senior Software Engineer**
 
 Taipei, Taiwan
 
@@ -50,7 +51,8 @@ Taipei, Taiwan
 近期熱衷於把 AI Workflow、測試自動化與開發工具接進日常流程——畢竟能讓機器穩定重試的事，就不該半夜找人類加班
 
 ### 工作經歷
-- **Full-Stack Engineer** — Independent (2023/06 – 至今)
+- **資深工程師／經理** — 擁樂數據 (2025/11 – 2026/01)
+- **專案經理（技術職）** — 信義房屋 (2025/05 – 2025/09)
 - **Front-End Developer (Platform & Architecture)** — TeamT5 杜浦數位安全 (2021/10 – 2023/06)
 - **Front-End Lead** — 海碩集團 鑫享科技 (OEC Group) (2019/05 – 2021/10)
 - **Web / Rails Developer** — 新創公司（Fullinn、CatFi、myTreat、Ecowork） (2014/07 – 2019/04)

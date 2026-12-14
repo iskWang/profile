@@ -2,10 +2,12 @@
 schema: resume
 lang: zh
 name: Josh Wang
-title: Software Developer
+title: Senior Software Engineer
 ---
 
 # Josh Wang — 履歷
+
+Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化工具鏈的軟體工程師
 
 ## Summary
 - 10+ 年軟體開發經驗，從 Rails、Node.js 後端到 AWS 與 Cloudflare 雲端架構都實際滾過一輪，近期也將 Go 應用於個人產品開發
@@ -13,17 +15,17 @@ title: Software Developer
 - 近期熱衷於把 AI Workflow、測試自動化與開發工具接進日常流程——畢竟能讓機器穩定重試的事，就不該半夜找人類加班
 
 ## Experience
-### Full-Stack Engineer — Independent
-2023/06 – 至今
-#### 發版流程優化與資安修補 | 數據分析新創 (SaaS)
+### 資深工程師／經理 — 擁樂數據
+2025/11 – 2026/01
+#### 發版流程優化與資安修補
 - 簡化團隊開發與上線流程，把原本過度拆分的 5 條開發線整併為 2 條，大幅降低團隊維運負擔，並建立自動化驗收機制提升發版穩定度
 - 重整 Monorepo 與 CI/CD 流程，緊急修補 CVE-2025-29927 重大安全漏洞，並導入 Claude 搭配 Playwright MCP 自動產生 Gherkin 驗收測試
-#### 核心找屋系統開發與翻新 | 知名房產集團
-- 擔任技術主力支援高流量找屋網站開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內
+
+### 專案經理（技術職） — 信義房屋
+2025/05 – 2025/09
+#### 核心找屋系統開發與翻新
+- 負責高流量找屋網站的技術決策與開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內
 - 在既有系統導入 Claude Code 與 MCP 輔助開發，快速完成需求整合與 API 串接驗證，同時拆解舊有模組、清理長期累積的架構技術債
-#### 即時看盤功能擴充 | 金融交易平台
-- 接手既有交易平台專案，在原有系統架構下順利擴充即時股價與五檔行情查詢功能，並強化使用者權限與資料存取安全
-- 使用 Vue 3、Nuxt 3 與 Pinia 開發，整合 TradingView Widget 與 ECharts 呈現即時行情與互動圖表，同時優化既有框架的資料存取邏輯
 
 ### Front-End Developer (Platform & Architecture) — TeamT5 杜浦數位安全
 2021/10 – 2023/06
@@ -54,24 +56,31 @@ title: Software Developer
 - 使用 React Native、Redux 與 Redux-saga 建構 App，串接 Firebase 推播、Code Push 與 WebRTC / RTMP 影音技術
 
 ## Projects
-### TaiwanHaul — 給東南亞旅客的台灣商品與價格指南
+### [TaiwanHaul — 給東南亞旅客的台灣商品與價格指南](https://taiwanhaul.com/)
+2026 | 獨立產品 (WIP)
 - 打造給東南亞旅客的台灣商品與價格指南（持續迭代中），建立商品搜尋與價格新鮮度管理機制，在缺乏可靠價格時引導使用者至店家查詢
-- 採用 React 前端搭配 Go 搜尋 API，部署於 Cloudflare Workers 與 D1 資料庫，兼顧邊緣低延遲與極低維運成本
+- 以 Go 實作商品搜尋 API 處理查詢邏輯，搭配 React 前端與 Cloudflare Workers、D1 資料庫，兼顧邊緣低延遲與極低維運成本
 
-### PickleScout — AI 自動化網站測試產生工具
+### [PickleScout — AI 自動化網站測試產生工具](https://github.com/iskWang/PickleScout)
+2026/05 | 個人開源專案
 - 一週內完成並開源的測試輔助工具，讓 AI 先走訪網站自動寫好測試腳本，匯出後日常 CI 執行完全不需再呼叫 AI 模型
 - 後端以 Fastify、BullMQ 與 Redis 建立非同步任務佇列處理重試與狀態追蹤，結合瀏覽器代理與自動修復機制輸出 Gherkin、Playwright 腳本與 GitHub Actions 設定
+
+### [MCP Gateway — 整合 Obsidian 與 agentmemory 的遠端 MCP 端點](https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway)
+2026/11 | 實作紀錄
+- 將 Obsidian 與 agentmemory 接到同一個遠端 MCP 端點，讓網頁版 Claude 也能直接接續終端機的專案記憶
+- 透過 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項記憶工具
 
 ## Selected Writing
 - [agentmemory MCP Gateway：把本機記憶接上 Claude 與 ChatGPT](https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway)
 - [要 SSR 還是要控制權：我怎麼選 React 框架跟 TypeScript 後端](https://joshwang.dev/zh-tw/blog/react-ssr-backend-tradeoffs)
 
 ## Education
-文藻外語大學　數位內容應用與管理系 —  (2009/09 – 2013/06)
+文藻外語大學　數位內容應用與管理系 (2009/09 – 2013/06)
 
 ## Skills
 - **Backend & Database:** Node.js / Fastify / Go / Ruby on Rails / RESTful API / GraphQL / SQL / PostgreSQL / SQLite / Cloudflare D1 / Redis / BullMQ
-- **Frontend:** TypeScript / React / Next.js / Vue 3 / Nuxt.js / Redux / Tailwind CSS
+- **Frontend:** TypeScript / React / Next.js / Vue 3 / Nuxt 3 / Pinia / Redux / Tailwind CSS
 - **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Access)
 - **AI Workflow:** Claude Code / MCP / Playwright MCP / Agent Workflow
 - **Testing:** Playwright / Jest / Cucumber / RSpec
@@ -82,7 +91,7 @@ title: Software Developer
 ```json
 {
   "name": "Josh Wang",
-  "title": "Software Developer",
+  "title": "Senior Software Engineer",
   "subtitle": "橫跨全端系統架構、雲端維運與自動化工具鏈的軟體工程師",
   "heroDescription": "10+ 年軟體開發經驗，橫跨全端系統架構、Rails / Node.js / Go 後端與自動化工具鏈——畢竟能讓機器穩定重試的事，就不該半夜找人類加班",
   "location": "Taipei, Taiwan",
@@ -115,29 +124,29 @@ title: Software Developer
   ],
   "jobs": [
     {
-      "title": "Full-Stack Engineer",
-      "company": "Independent",
-      "period": "2023/06 – 至今",
+      "title": "資深工程師／經理",
+      "company": "擁樂數據",
+      "period": "2025/11 – 2026/01",
       "groups": [
         {
-          "subhead": "發版流程優化與資安修補 | 數據分析新創 (SaaS)",
+          "subhead": "發版流程優化與資安修補",
           "bullets": [
             "簡化團隊開發與上線流程，把原本過度拆分的 5 條開發線整併為 2 條，大幅降低團隊維運負擔，並建立自動化驗收機制提升發版穩定度",
             "重整 Monorepo 與 CI/CD 流程，緊急修補 CVE-2025-29927 重大安全漏洞，並導入 Claude 搭配 Playwright MCP 自動產生 Gherkin 驗收測試"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "專案經理（技術職）",
+      "company": "信義房屋",
+      "period": "2025/05 – 2025/09",
+      "groups": [
         {
-          "subhead": "核心找屋系統開發與翻新 | 知名房產集團",
+          "subhead": "核心找屋系統開發與翻新",
           "bullets": [
-            "擔任技術主力支援高流量找屋網站開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內",
+            "負責高流量找屋網站的技術決策與開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內",
             "在既有系統導入 Claude Code 與 MCP 輔助開發，快速完成需求整合與 API 串接驗證，同時拆解舊有模組、清理長期累積的架構技術債"
-          ]
-        },
-        {
-          "subhead": "即時看盤功能擴充 | 金融交易平台",
-          "bullets": [
-            "接手既有交易平台專案，在原有系統架構下順利擴充即時股價與五檔行情查詢功能，並強化使用者權限與資料存取安全",
-            "使用 Vue 3、Nuxt 3 與 Pinia 開發，整合 TradingView Widget 與 ECharts 呈現即時行情與互動圖表，同時優化既有框架的資料存取邏輯"
           ]
         }
       ]
@@ -217,6 +226,13 @@ title: Software Developer
     "bullets": [
       "一週內完成並開源的測試輔助工具，讓 AI 先走訪網站自動寫好測試腳本，匯出後日常 CI 執行完全不需再呼叫 AI 模型",
       "後端以 Fastify、BullMQ 與 Redis 建立非同步任務佇列處理重試與狀態追蹤，結合瀏覽器代理與自動修復機制輸出 Gherkin、Playwright 腳本與 GitHub Actions 設定"
+    ],
+    "tags": [
+      "Node.js",
+      "Fastify",
+      "BullMQ",
+      "Redis",
+      "Playwright"
     ]
   },
   "projects": [
@@ -227,7 +243,7 @@ title: Software Developer
       "href": "https://taiwanhaul.com/",
       "bullets": [
         "打造給東南亞旅客的台灣商品與價格指南（持續迭代中），建立商品搜尋與價格新鮮度管理機制，在缺乏可靠價格時引導使用者至店家查詢",
-        "採用 React 前端搭配 Go 搜尋 API，部署於 Cloudflare Workers 與 D1 資料庫，兼顧邊緣低延遲與極低維運成本"
+        "以 Go 實作商品搜尋 API 處理查詢邏輯，搭配 React 前端與 Cloudflare Workers、D1 資料庫，兼顧邊緣低延遲與極低維運成本"
       ]
     },
     {
@@ -238,6 +254,28 @@ title: Software Developer
       "bullets": [
         "一週內完成並開源的測試輔助工具，讓 AI 先走訪網站自動寫好測試腳本，匯出後日常 CI 執行完全不需再呼叫 AI 模型",
         "後端以 Fastify、BullMQ 與 Redis 建立非同步任務佇列處理重試與狀態追蹤，結合瀏覽器代理與自動修復機制輸出 Gherkin、Playwright 腳本與 GitHub Actions 設定"
+      ],
+      "tags": [
+        "Node.js",
+        "Fastify",
+        "BullMQ",
+        "Redis",
+        "Playwright"
+      ]
+    },
+    {
+      "period": "2026/11",
+      "subtitle": "實作紀錄",
+      "href": "https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway",
+      "tags": [
+        "MCP",
+        "Cloudflare Access",
+        "Cloudflare Tunnel"
+      ],
+      "title": "MCP Gateway — 整合 Obsidian 與 agentmemory 的遠端 MCP 端點",
+      "bullets": [
+        "將 Obsidian 與 agentmemory 接到同一個遠端 MCP 端點，讓網頁版 Claude 也能直接接續終端機的專案記憶",
+        "透過 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項記憶工具"
       ]
     }
   ],
@@ -263,7 +301,7 @@ title: Software Developer
     },
     {
       "cat": "Frontend",
-      "val": "TypeScript / React / Next.js / Vue 3 / Nuxt.js / Redux / Tailwind CSS"
+      "val": "TypeScript / React / Next.js / Vue 3 / Nuxt 3 / Pinia / Redux / Tailwind CSS"
     },
     {
       "cat": "Architecture & Infra",

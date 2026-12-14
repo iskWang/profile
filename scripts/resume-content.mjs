@@ -122,7 +122,7 @@ export function renderLlmsMarkdown(resumes) {
     .sort((a, b) => b.data.date.localeCompare(a.data.date))
     .map(post => `- [${post.data.title}](${site}/${post.lang === "zh" ? "zh-tw" : "en"}/blog/${post.slug}.md) (${post.data.date}) — ${post.data.summary}`)
     .join("\n");
-  return `# Josh Wang — Resume\n\n> Software developer with 10+ years of experience across frontend architecture, backend systems, CI/CD automation, and AI-assisted developer tooling.\n\n## Files and machine-readable resources\n\n${links}\n\n${sections}\n\n## Recent blog posts\n\n${recentPosts}\n`;
+  return `# Josh Wang — Resume\n\n> Senior Software Engineer focused on backend systems, cloud architecture and developer tools.\n\n## Files and machine-readable resources\n\n${links}\n\n${sections}\n\n## Recent blog posts\n\n${recentPosts}\n`;
 }
 export function generate({ contentDir, generatedFile, publicDir }) {
   const resumes = loadResumes(contentDir);

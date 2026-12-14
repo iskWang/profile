@@ -64,7 +64,7 @@ export function buildProfilePageJsonLd({
       '@id': PERSON_ID,
       name: 'Josh Wang',
       url: 'https://joshwang.dev',
-      jobTitle: 'Software Developer',
+      jobTitle: 'Senior Software Engineer',
       description,
       homeLocation: {
         '@type': 'Place',
