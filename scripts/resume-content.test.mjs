@@ -34,6 +34,7 @@ describe("resume Markdown source", () => {
   test("exports both TaiwanHaul and PickleScout for both locales without sharing PickleScout branding", () => {
     for (const lang of ["zh", "en"]) {
       const web = toWebContent(resumes[lang]);
+      expect(web.projects.items).toHaveLength(2);
       const [taiwanHaul, pickleScout] = web.projects.items;
       expect(taiwanHaul.title).toContain("TaiwanHaul");
       expect(taiwanHaul.linkType).toBe("web");
@@ -42,6 +43,13 @@ describe("resume Markdown source", () => {
       expect(pickleScout.title).toContain("PickleScout");
       expect(pickleScout.linkType).toBe("github");
       expect(pickleScout.brandImages?.logo).toBe("/picklescout-logo.webp");
+
+      const independentSubProjects = web.experience.items[0].subProjects;
+      expect(independentSubProjects.map((item) => item.url)).toEqual([
+        "https://taiwanhaul.com/",
+        "https://github.com/iskWang/PickleScout",
+        `https://joshwang.dev/${lang === "zh" ? "zh-tw" : "en"}/blog/agent-memory-remote-mcp-gateway`,
+      ]);
     }
   });
 

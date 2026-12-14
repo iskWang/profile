@@ -7,25 +7,41 @@ title: Senior Software Engineer
 
 # Josh Wang — 履歷
 
-Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化工具鏈的軟體工程師
+Senior Software Engineer | 橫跨後端服務、全端系統架構、雲端維運與自動化工具鏈的軟體工程師
 
 ## Summary
-- 10+ 年軟體開發經驗，從 Rails、Node.js 後端到 AWS 與 Cloudflare 雲端架構都實際滾過一輪，近期也將 Go 應用於個人產品開發
-- 主導過 7 個以上 Web 系統與 2 個 Mobile App 架構，曾負責招聘與帶領 3–4 人團隊，習慣在既有系統裡拆解技術債、重整 Monorepo 與 CI/CD 流程
-- 近期熱衷於把 AI Workflow、測試自動化與開發工具接進日常流程——畢竟能讓機器穩定重試的事，就不該半夜找人類加班
+- 10+ 年軟體開發經驗，從 Rails、Node.js（Fastify）後端服務、資料庫設計到 AWS 與 Cloudflare 雲端架構都實際滾過一輪，近期也以 Go 打造獨立產品搜尋 API
+- 主導過 7 個以上 Web 系統與 2 個 Mobile App 架構，曾負責招聘與帶領 3–4 人團隊，習慣重整 Monorepo 與 CI/CD 流程，並在既有系統裡整合 API、資料流與拆解技術債
+- 近期專注把非同步任務佇列、測試自動化與 AI Workflow 接進日常開發——畢竟能讓機器穩定重試的事，就不該半夜找人類加班
 
 ## Experience
+### Senior Software Engineer — Independent（獨立產品與開源工具）
+2026/01 – 至今
+#### [TaiwanHaul — 給東南亞旅客的台灣商品與價格指南（獨立產品，WIP）](https://taiwanhaul.com/)
+- 以 Go 實作商品搜尋 API 處理查詢與排序邏輯，搭配 React 前端讓旅客行前查詢台灣商品與參考價
+- 設計價格新鮮度管理機制，資料過舊或不足時主動引導改向店家確認，避免提供過期報價
+- 部署於 Cloudflare Workers 與 D1 資料庫，兼顧邊緣低延遲與極低獨立維運成本
+#### [PickleScout — AI 自動化網站測試產生工具（個人開源專案，2026/05）](https://github.com/iskWang/PickleScout)
+- 一週內完成並開源，以 Fastify、BullMQ 與 Redis 建立非同步任務佇列，負責失敗重試與執行狀態追蹤
+- 結合瀏覽器代理與自動修復機制走訪網站，自動產出 Gherkin 規格、Playwright 腳本與 GitHub Actions 設定
+- 匯出後日常 CI 即可直接穩定執行，不再依賴或呼叫 AI 模型
+#### [MCP Gateway — 整合 Obsidian 與 agentmemory 的遠端 MCP 端點（2026/11）](https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway)
+- 透過 Cloudflare Tunnel 將本機 Obsidian 與 agentmemory 整併到單一遠端 MCP 端點，讓網頁版 Claude 接續終端機專案記憶
+- 以 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項必要記憶工具，降低暴露面
+
 ### 資深工程師／經理 — 擁樂數據
 2025/11 – 2026/01
 #### 發版流程優化與資安修補
-- 簡化團隊開發與上線流程，把原本過度拆分的 5 條開發線整併為 2 條，大幅降低團隊維運負擔，並建立自動化驗收機制提升發版穩定度
-- 重整 Monorepo 與 CI/CD 流程，緊急修補 CVE-2025-29927 重大安全漏洞，並導入 Claude 搭配 Playwright MCP 自動產生 Gherkin 驗收測試
+- 整併原本過度拆分的 5 條開發線為 2 條，重整 Monorepo 與 CI/CD 流程，降低團隊發版與維運負擔
+- 緊急修補 Next.js 中介層繞過重大資安漏洞（CVE-2025-29927），守住線上服務存取安全
+- 導入 Claude 搭配 Playwright MCP 自動產出 Gherkin 驗收測試，建立自動化驗收機制提升發版穩定度
 
 ### 專案經理（技術職） — 信義房屋
 2025/05 – 2025/09
 #### 核心找屋系統開發與翻新
-- 負責高流量找屋網站的技術決策與開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內
-- 在既有系統導入 Claude Code 與 MCP 輔助開發，快速完成需求整合與 API 串接驗證，同時拆解舊有模組、清理長期累積的架構技術債
+- 負責高流量找屋網站的技術決策與實作，在既有 Google Maps 架構上如期上線「生活圈找屋」500 公尺範圍與多 POI 篩選功能
+- 導入 Claude Code 與 MCP 輔助開發，一天半內完成「AI 一鍵清空」功能雛形並加速 API 串接與需求驗證
+- 運用 AI 工具拆解並重構數十個既有模組，在持續迭代需求的同時清理長期累積的架構技術債
 
 ### Front-End Developer (Platform & Architecture) — TeamT5 杜浦數位安全
 2021/10 – 2023/06
@@ -48,28 +64,19 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
 
 ### Web / Rails Developer — 新創公司（Fullinn、CatFi、myTreat、Ecowork）
 2014/07 – 2019/04
-#### 全端產品與雲端開發流程 | Fullinn、myTreat、Ecowork（AWS 代理商）
-- 從 AWS 代理商（Ecowork）的後端開發起步，獨立建置客服後台與自動化測試流程，並於新創期間主導旅宿建站架構、參與訂房系統開發，首位客戶一週內即登上 Google 搜尋第一頁
-- 橫跨 Ruby on Rails、Next.js、React 與 GraphQL 全端開發，協助 DevOps 建置自動測試與統一上版環境（Cucumber / RSpec），並主導初期 REST API 規格設計加速前後端協作
+#### 全端開發與 API 設計 | Fullinn、myTreat、Ecowork（AWS 代理商）
+- 從 AWS 代理商（Ecowork）的後端開發起步，以 Ruby on Rails 與 Angular.js 進行全端開發，獨立實作客服後台系統
+- 使用 React.js 及 GraphQL 開發 OTA 設定平台及訂單系統，協助既有專案從 Redux 遷移至 Apollo 2.0
+- 主導初期 REST API 格式設計，建構 API 設計流程加速前後端協作
+#### 測試環境與開發流程建置 | Ecowork（AWS 代理商）
+- 研究並實作 Cucumber、RSpec 完成客戶自動化測試報告需求，協助 DevOps 同事建立自動測試環境
+- 導入 Vagrant 與統一上版作業流程，標準化開發環境讓新進同仁可迅速上手
+#### 旅宿建站架構與 SEO 優化 | Fullinn 滿房寶
+- 主導旅宿官網建站系統架構，以 Next.js Server-Side Rendering 打造 SEO 導向建站平台，首位客戶上線一週內即登上 Google 搜尋第一頁
+- 引入 Flow.js 及 ESLint，減少 Code Review 負擔並提升程式碼可靠度
 #### 跨平台手機 App 開發 | Fullinn、CatFi
-- 開發跨平台手機應用程式，整合訊息推播、即時更新與影像串流功能，降低上架與維運成本
-- 使用 React Native、Redux 與 Redux-saga 建構 App，串接 Firebase 推播、Code Push 與 WebRTC / RTMP 影音技術
-
-## Projects
-### [TaiwanHaul — 給東南亞旅客的台灣商品與價格指南](https://taiwanhaul.com/)
-2026 | 獨立產品 (WIP)
-- 打造給東南亞旅客的台灣商品與價格指南（持續迭代中），建立商品搜尋與價格新鮮度管理機制，在缺乏可靠價格時引導使用者至店家查詢
-- 以 Go 實作商品搜尋 API 處理查詢邏輯，搭配 React 前端與 Cloudflare Workers、D1 資料庫，兼顧邊緣低延遲與極低維運成本
-
-### [PickleScout — AI 自動化網站測試產生工具](https://github.com/iskWang/PickleScout)
-2026/05 | 個人開源專案
-- 一週內完成並開源的測試輔助工具，讓 AI 先走訪網站自動寫好測試腳本，匯出後日常 CI 執行完全不需再呼叫 AI 模型
-- 後端以 Fastify、BullMQ 與 Redis 建立非同步任務佇列處理重試與狀態追蹤，結合瀏覽器代理與自動修復機制輸出 Gherkin、Playwright 腳本與 GitHub Actions 設定
-
-### [MCP Gateway — 整合 Obsidian 與 agentmemory 的遠端 MCP 端點](https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway)
-2026/11 | 實作紀錄
-- 將 Obsidian 與 agentmemory 接到同一個遠端 MCP 端點，讓網頁版 Claude 也能直接接續終端機的專案記憶
-- 透過 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項記憶工具
+- 以 React Native、Redux 與 Redux-saga 開發跨平台行動應用程式，負責狀態管理與非同步資料流
+- 整合 Firebase Push Notification 與 Code Push，降低上架與維運成本，並串接 WebRTC / RTMP 即時影像傳輸
 
 ## Selected Writing
 - [agentmemory MCP Gateway：把本機記憶接上 Claude 與 ChatGPT](https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway)
@@ -81,7 +88,7 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
 ## Skills
 - **Backend & Database:** Node.js / Fastify / Go / Ruby on Rails / RESTful API / GraphQL / SQL / PostgreSQL / SQLite / Cloudflare D1 / Redis / BullMQ
 - **Frontend:** TypeScript / React / Next.js / Vue 3 / Nuxt 3 / Pinia / Redux / Tailwind CSS
-- **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Access)
+- **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Tunnel / Access)
 - **AI Workflow:** Claude Code / MCP / Playwright MCP / Agent Workflow
 - **Testing:** Playwright / Jest / Cucumber / RSpec
 - **Mobile:** React Native / TestFlight
@@ -92,12 +99,13 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
 {
   "name": "Josh Wang",
   "title": "Senior Software Engineer",
-  "subtitle": "橫跨全端系統架構、雲端維運與自動化工具鏈的軟體工程師",
-  "heroDescription": "10+ 年軟體開發經驗，橫跨全端系統架構、Rails / Node.js / Go 後端與自動化工具鏈——畢竟能讓機器穩定重試的事，就不該半夜找人類加班",
+  "subtitle": "橫跨後端服務、全端系統架構、雲端維運與自動化工具鏈的軟體工程師",
+  "heroDescription": "10+ 年軟體開發經驗，從 Rails、Node.js 到 Go 後端服務、雲端架構與 AI 自動化工具鏈都實際滾過一輪——畢竟能讓機器穩定重試的事，就不該半夜找人類加班",
   "location": "Taipei, Taiwan",
   "email": "spjay1@gmail.com",
   "site": "joshwang.dev",
   "siteHref": "https://joshwang.dev",
+  "pdfHideProjects": true,
   "sectionLabels": {
     "summary": "個人簡介",
     "achievements": "關鍵成果",
@@ -108,21 +116,54 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
     "skills": "技能"
   },
   "summaryLines": [
-    "10+ 年軟體開發經驗，從 Rails、Node.js 後端到 AWS 與 Cloudflare 雲端架構都實際滾過一輪，近期也將 Go 應用於個人產品開發",
-    "主導過 7 個以上 Web 系統與 2 個 Mobile App 架構，曾負責招聘與帶領 3–4 人團隊，習慣在既有系統裡拆解技術債、重整 Monorepo 與 CI/CD 流程",
-    "近期熱衷於把 AI Workflow、測試自動化與開發工具接進日常流程——畢竟能讓機器穩定重試的事，就不該半夜找人類加班"
+    "10+ 年軟體開發經驗，從 Rails、Node.js（Fastify）後端服務、資料庫設計到 AWS 與 Cloudflare 雲端架構都實際滾過一輪，近期也以 Go 打造獨立產品搜尋 API",
+    "主導過 7 個以上 Web 系統與 2 個 Mobile App 架構，曾負責招聘與帶領 3–4 人團隊，習慣重整 Monorepo 與 CI/CD 流程，並在既有系統裡整合 API、資料流與拆解技術債",
+    "近期專注把非同步任務佇列、測試自動化與 AI Workflow 接進日常開發——畢竟能讓機器穩定重試的事，就不該半夜找人類加班"
   ],
   "achievements": [
     [
-      "降低雲端費用 90%，網頁開啟縮短至 1.6 秒",
-      "支援全球 50+ 國系統，主導團隊招聘與架構落地"
+      "以 Go / Fastify / Cloudflare 獨立打造產品與 AI 測試工具",
+      "降低雲端費用 90%，網頁開啟縮短至 1.6 秒"
     ],
     [
-      "AI 輔助將新功能雛形驗證縮短至 1.5 天內",
-      "獨立打造全端產品與 AI 自動化開發工具"
+      "支援全球 50+ 國系統，主導團隊招聘與架構落地",
+      "導入 AI 工作流，將新功能雛形驗證縮短至 1.5 天內"
     ]
   ],
   "jobs": [
+    {
+      "title": "Senior Software Engineer",
+      "company": "Independent（獨立產品與開源工具）",
+      "period": "2026/01 – 至今",
+      "groups": [
+        {
+          "subhead": "TaiwanHaul — 給東南亞旅客的台灣商品與價格指南（獨立產品，WIP）",
+          "href": "https://taiwanhaul.com/",
+          "bullets": [
+            "以 Go 實作商品搜尋 API 處理查詢與排序邏輯，搭配 React 前端讓旅客行前查詢台灣商品與參考價",
+            "設計價格新鮮度管理機制，資料過舊或不足時主動引導改向店家確認，避免提供過期報價",
+            "部署於 Cloudflare Workers 與 D1 資料庫，兼顧邊緣低延遲與極低獨立維運成本"
+          ]
+        },
+        {
+          "subhead": "PickleScout — AI 自動化網站測試產生工具（個人開源專案，2026/05）",
+          "href": "https://github.com/iskWang/PickleScout",
+          "bullets": [
+            "一週內完成並開源，以 Fastify、BullMQ 與 Redis 建立非同步任務佇列，負責失敗重試與執行狀態追蹤",
+            "結合瀏覽器代理與自動修復機制走訪網站，自動產出 Gherkin 規格、Playwright 腳本與 GitHub Actions 設定",
+            "匯出後日常 CI 即可直接穩定執行，不再依賴或呼叫 AI 模型"
+          ]
+        },
+        {
+          "subhead": "MCP Gateway — 整合 Obsidian 與 agentmemory 的遠端 MCP 端點（2026/11）",
+          "href": "https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway",
+          "bullets": [
+            "透過 Cloudflare Tunnel 將本機 Obsidian 與 agentmemory 整併到單一遠端 MCP 端點，讓網頁版 Claude 接續終端機專案記憶",
+            "以 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項必要記憶工具，降低暴露面"
+          ]
+        }
+      ]
+    },
     {
       "title": "資深工程師／經理",
       "company": "擁樂數據",
@@ -131,8 +172,9 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
         {
           "subhead": "發版流程優化與資安修補",
           "bullets": [
-            "簡化團隊開發與上線流程，把原本過度拆分的 5 條開發線整併為 2 條，大幅降低團隊維運負擔，並建立自動化驗收機制提升發版穩定度",
-            "重整 Monorepo 與 CI/CD 流程，緊急修補 CVE-2025-29927 重大安全漏洞，並導入 Claude 搭配 Playwright MCP 自動產生 Gherkin 驗收測試"
+            "整併原本過度拆分的 5 條開發線為 2 條，重整 Monorepo 與 CI/CD 流程，降低團隊發版與維運負擔",
+            "緊急修補 Next.js 中介層繞過重大資安漏洞（CVE-2025-29927），守住線上服務存取安全",
+            "導入 Claude 搭配 Playwright MCP 自動產出 Gherkin 驗收測試，建立自動化驗收機制提升發版穩定度"
           ]
         }
       ]
@@ -145,8 +187,9 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
         {
           "subhead": "核心找屋系統開發與翻新",
           "bullets": [
-            "負責高流量找屋網站的技術決策與開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內",
-            "在既有系統導入 Claude Code 與 MCP 輔助開發，快速完成需求整合與 API 串接驗證，同時拆解舊有模組、清理長期累積的架構技術債"
+            "負責高流量找屋網站的技術決策與實作，在既有 Google Maps 架構上如期上線「生活圈找屋」500 公尺範圍與多 POI 篩選功能",
+            "導入 Claude Code 與 MCP 輔助開發，一天半內完成「AI 一鍵清空」功能雛形並加速 API 串接與需求驗證",
+            "運用 AI 工具拆解並重構數十個既有模組，在持續迭代需求的同時清理長期累積的架構技術債"
           ]
         }
       ]
@@ -202,17 +245,32 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
       "borderBottom": false,
       "groups": [
         {
-          "subhead": "全端產品與雲端開發流程 | Fullinn、myTreat、Ecowork（AWS 代理商）",
+          "subhead": "全端開發與 API 設計 | Fullinn、myTreat、Ecowork（AWS 代理商）",
           "bullets": [
-            "從 AWS 代理商（Ecowork）的後端開發起步，獨立建置客服後台與自動化測試流程，並於新創期間主導旅宿建站架構、參與訂房系統開發，首位客戶一週內即登上 Google 搜尋第一頁",
-            "橫跨 Ruby on Rails、Next.js、React 與 GraphQL 全端開發，協助 DevOps 建置自動測試與統一上版環境（Cucumber / RSpec），並主導初期 REST API 規格設計加速前後端協作"
+            "從 AWS 代理商（Ecowork）的後端開發起步，以 Ruby on Rails 與 Angular.js 進行全端開發，獨立實作客服後台系統",
+            "使用 React.js 及 GraphQL 開發 OTA 設定平台及訂單系統，協助既有專案從 Redux 遷移至 Apollo 2.0",
+            "主導初期 REST API 格式設計，建構 API 設計流程加速前後端協作"
+          ]
+        },
+        {
+          "subhead": "測試環境與開發流程建置 | Ecowork（AWS 代理商）",
+          "bullets": [
+            "研究並實作 Cucumber、RSpec 完成客戶自動化測試報告需求，協助 DevOps 同事建立自動測試環境",
+            "導入 Vagrant 與統一上版作業流程，標準化開發環境讓新進同仁可迅速上手"
+          ]
+        },
+        {
+          "subhead": "旅宿建站架構與 SEO 優化 | Fullinn 滿房寶",
+          "bullets": [
+            "主導旅宿官網建站系統架構，以 Next.js Server-Side Rendering 打造 SEO 導向建站平台，首位客戶上線一週內即登上 Google 搜尋第一頁",
+            "引入 Flow.js 及 ESLint，減少 Code Review 負擔並提升程式碼可靠度"
           ]
         },
         {
           "subhead": "跨平台手機 App 開發 | Fullinn、CatFi",
           "bullets": [
-            "開發跨平台手機應用程式，整合訊息推播、即時更新與影像串流功能，降低上架與維運成本",
-            "使用 React Native、Redux 與 Redux-saga 建構 App，串接 Firebase 推播、Code Push 與 WebRTC / RTMP 影音技術"
+            "以 React Native、Redux 與 Redux-saga 開發跨平台行動應用程式，負責狀態管理與非同步資料流",
+            "整合 Firebase Push Notification 與 Code Push，降低上架與維運成本，並串接 WebRTC / RTMP 即時影像傳輸"
           ]
         }
       ]
@@ -224,8 +282,8 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
     "subtitle": "個人開源專案",
     "href": "https://github.com/iskWang/PickleScout",
     "bullets": [
-      "一週內完成並開源的測試輔助工具，讓 AI 先走訪網站自動寫好測試腳本，匯出後日常 CI 執行完全不需再呼叫 AI 模型",
-      "後端以 Fastify、BullMQ 與 Redis 建立非同步任務佇列處理重試與狀態追蹤，結合瀏覽器代理與自動修復機制輸出 Gherkin、Playwright 腳本與 GitHub Actions 設定"
+      "一週內完成並開源，以 Fastify、BullMQ 與 Redis 建立非同步任務佇列，負責失敗重試與執行狀態追蹤",
+      "結合瀏覽器代理與自動修復機制走訪網站，自動產出 Gherkin 規格、Playwright 腳本與 GitHub Actions 設定，匯出後日常 CI 不需再呼叫 AI 模型"
     ],
     "tags": [
       "Node.js",
@@ -242,8 +300,8 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
       "subtitle": "獨立產品 (WIP)",
       "href": "https://taiwanhaul.com/",
       "bullets": [
-        "打造給東南亞旅客的台灣商品與價格指南（持續迭代中），建立商品搜尋與價格新鮮度管理機制，在缺乏可靠價格時引導使用者至店家查詢",
-        "以 Go 實作商品搜尋 API 處理查詢邏輯，搭配 React 前端與 Cloudflare Workers、D1 資料庫，兼顧邊緣低延遲與極低維運成本"
+        "以 Go 實作商品搜尋 API 處理查詢與排序邏輯，搭配 React 前端與價格新鮮度管理機制，資料過舊時引導改向店家確認",
+        "部署於 Cloudflare Workers 與 D1 資料庫，兼顧邊緣低延遲與極低獨立維運成本"
       ]
     },
     {
@@ -252,8 +310,8 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
       "subtitle": "個人開源專案",
       "href": "https://github.com/iskWang/PickleScout",
       "bullets": [
-        "一週內完成並開源的測試輔助工具，讓 AI 先走訪網站自動寫好測試腳本，匯出後日常 CI 執行完全不需再呼叫 AI 模型",
-        "後端以 Fastify、BullMQ 與 Redis 建立非同步任務佇列處理重試與狀態追蹤，結合瀏覽器代理與自動修復機制輸出 Gherkin、Playwright 腳本與 GitHub Actions 設定"
+        "一週內完成並開源，以 Fastify、BullMQ 與 Redis 建立非同步任務佇列，負責失敗重試與執行狀態追蹤",
+        "結合瀏覽器代理與自動修復機制走訪網站，自動產出 Gherkin 規格、Playwright 腳本與 GitHub Actions 設定，匯出後日常 CI 不需再呼叫 AI 模型"
       ],
       "tags": [
         "Node.js",
@@ -261,21 +319,6 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
         "BullMQ",
         "Redis",
         "Playwright"
-      ]
-    },
-    {
-      "period": "2026/11",
-      "subtitle": "實作紀錄",
-      "href": "https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway",
-      "tags": [
-        "MCP",
-        "Cloudflare Access",
-        "Cloudflare Tunnel"
-      ],
-      "title": "MCP Gateway — 整合 Obsidian 與 agentmemory 的遠端 MCP 端點",
-      "bullets": [
-        "將 Obsidian 與 agentmemory 接到同一個遠端 MCP 端點，讓網頁版 Claude 也能直接接續終端機的專案記憶",
-        "透過 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項記憶工具"
       ]
     }
   ],
@@ -305,7 +348,7 @@ Senior Software Engineer | 橫跨全端系統架構、雲端維運與自動化�
     },
     {
       "cat": "Architecture & Infra",
-      "val": "Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Access)"
+      "val": "Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Tunnel / Access)"
     },
     {
       "cat": "AI Workflow",

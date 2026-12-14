@@ -15,7 +15,7 @@ import ShareImage from '../../components/ShareImage.astro';
 import { pageTitles, shareImagePath } from '../../constants/share-cards';
 import { buildProfilePageJsonLd } from '../../constants/schema';
 const title = pageTitles['/en'];
-const description = 'Josh Wang, Senior Software Engineer with 10+ years in software development. Backend systems, cloud architecture and developer tools with Rails, Node.js and Go.';
+const description = 'Senior Software Engineer with 10+ years of experience across Rails, Node.js, and Go backend services, cloud architecture, CI/CD automation, and AI developer tooling.';
 const image = new URL(shareImagePath('/en', title), Astro.site);
 const content = CONTENT.en;
 const latestPosts = (await getCollection('blog', ({ data }) => data.lang === 'en' && !data.draft))

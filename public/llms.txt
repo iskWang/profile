@@ -1,6 +1,6 @@
 # Josh Wang — Resume
 
-> Senior Software Engineer focused on backend systems, cloud architecture and developer tools.
+> Senior Software Engineer with 10+ years of experience across Rails, Node.js, and Go backend services, cloud architecture, CI/CD automation, and AI developer tooling.
 
 ## Files and machine-readable resources
 
@@ -25,13 +25,14 @@
 
 Taipei, Taiwan
 
-10+ years of software development experience across full-stack web systems, Rails / Node.js backends, and AWS / Cloudflare infrastructure, recently applying Go in independent product development
+10+ years of software development experience across Rails and Node.js (Fastify) backend services, database design, and AWS / Cloudflare infrastructure, recently building Go search APIs for independent products
 
-Led architecture for 7+ web systems and 2 mobile apps, hired and led 3–4 person teams, and often step in to untangle legacy debt, monorepos, and CI/CD pipelines
+Led architecture for 7+ web systems and 2 mobile apps, hired and led 3–4 person teams, and often step in to untangle legacy debt, integrate data flows, and streamline monorepos and CI/CD pipelines
 
-Lately focused on developer tooling, test automation, and AI workflows — mostly because tasks that can reliably retry in a queue shouldn't wake humans up after hours
+Lately focused on async job queues, test automation, and AI workflows — mostly because tasks that can reliably retry in a queue shouldn't wake humans up after hours
 
 ### Experience
+- **Senior Software Engineer** — Independent (Product & Developer Tooling) (Jan 2026 – Present)
 - **Senior Engineer / Manager** — 擁樂數據 (Nov 2025 – Jan 2026)
 - **Project Manager (technical individual contributor)** — Sinyi Realty (信義房屋) (May – Sep 2025)
 - **Front-End Developer (Platform & Architecture)** — TeamT5 (Cybersecurity) (Oct 2021 – Jun 2023)
@@ -44,13 +45,14 @@ Lately focused on developer tooling, test automation, and AI workflows — mostl
 
 Taipei, Taiwan
 
-10+ 年軟體開發經驗，從 Rails、Node.js 後端到 AWS 與 Cloudflare 雲端架構都實際滾過一輪，近期也將 Go 應用於個人產品開發
+10+ 年軟體開發經驗，從 Rails、Node.js（Fastify）後端服務、資料庫設計到 AWS 與 Cloudflare 雲端架構都實際滾過一輪，近期也以 Go 打造獨立產品搜尋 API
 
-主導過 7 個以上 Web 系統與 2 個 Mobile App 架構，曾負責招聘與帶領 3–4 人團隊，習慣在既有系統裡拆解技術債、重整 Monorepo 與 CI/CD 流程
+主導過 7 個以上 Web 系統與 2 個 Mobile App 架構，曾負責招聘與帶領 3–4 人團隊，習慣重整 Monorepo 與 CI/CD 流程，並在既有系統裡整合 API、資料流與拆解技術債
 
-近期熱衷於把 AI Workflow、測試自動化與開發工具接進日常流程——畢竟能讓機器穩定重試的事，就不該半夜找人類加班
+近期專注把非同步任務佇列、測試自動化與 AI Workflow 接進日常開發——畢竟能讓機器穩定重試的事，就不該半夜找人類加班
 
 ### 工作經歷
+- **Senior Software Engineer** — Independent（獨立產品與開源工具） (2026/01 – 至今)
 - **資深工程師／經理** — 擁樂數據 (2025/11 – 2026/01)
 - **專案經理（技術職）** — 信義房屋 (2025/05 – 2025/09)
 - **Front-End Developer (Platform & Architecture)** — TeamT5 杜浦數位安全 (2021/10 – 2023/06)

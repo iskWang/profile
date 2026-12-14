@@ -17,7 +17,7 @@ const ExperienceCard = ({
     <div className={`relative rounded-lg border bg-paper cursor-default ${cardClasses}`}>
       {isCurrent && (
         <span className="absolute top-4 right-4 rounded-full bg-teal-soft px-3 py-1 text-xs font-mono text-teal">
-          {lang === 'zh' ? '最近一份' : 'Latest'}
+          {lang === 'zh' ? '現在' : 'Current'}
         </span>
       )}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pr-20">

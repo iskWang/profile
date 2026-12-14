@@ -15,7 +15,7 @@ export const CONTENT = {
       "focus": "",
       "location": "Taipei, Taiwan",
       "welcome": "您好，我是 Josh!",
-      "description": "10+ 年軟體開發經驗，橫跨全端系統架構、Rails / Node.js / Go 後端與自動化工具鏈——畢竟能讓機器穩定重試的事，就不該半夜找人類加班",
+      "description": "10+ 年軟體開發經驗，從 Rails、Node.js 到 Go 後端服務、雲端架構與 AI 自動化工具鏈都實際滾過一輪——畢竟能讓機器穩定重試的事，就不該半夜找人類加班",
       "tags": [],
       "resumeBtn": "查看完整履歷 (PDF)",
       "resumeUrl": "/JoshWang_ZH_Resume.pdf"
@@ -26,19 +26,64 @@ export const CONTENT = {
       "earlyExperience": "",
       "items": [
         {
+          "company": "Independent（獨立產品與開源工具）",
+          "role": "Senior Software Engineer",
+          "period": "2026/01 – 至今",
+          "highlights": [
+            "以 Go 實作商品搜尋 API 處理查詢與排序邏輯，搭配 React 前端讓旅客行前查詢台灣商品與參考價",
+            "設計價格新鮮度管理機制，資料過舊或不足時主動引導改向店家確認，避免提供過期報價",
+            "部署於 Cloudflare Workers 與 D1 資料庫，兼顧邊緣低延遲與極低獨立維運成本",
+            "一週內完成並開源，以 Fastify、BullMQ 與 Redis 建立非同步任務佇列，負責失敗重試與執行狀態追蹤",
+            "結合瀏覽器代理與自動修復機制走訪網站，自動產出 Gherkin 規格、Playwright 腳本與 GitHub Actions 設定",
+            "匯出後日常 CI 即可直接穩定執行，不再依賴或呼叫 AI 模型",
+            "透過 Cloudflare Tunnel 將本機 Obsidian 與 agentmemory 整併到單一遠端 MCP 端點，讓網頁版 Claude 接續終端機專案記憶",
+            "以 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項必要記憶工具，降低暴露面"
+          ],
+          "subProjects": [
+            {
+              "title": "TaiwanHaul — 給東南亞旅客的台灣商品與價格指南（獨立產品，WIP）",
+              "url": "https://taiwanhaul.com/",
+              "highlights": [
+                "以 Go 實作商品搜尋 API 處理查詢與排序邏輯，搭配 React 前端讓旅客行前查詢台灣商品與參考價",
+                "設計價格新鮮度管理機制，資料過舊或不足時主動引導改向店家確認，避免提供過期報價",
+                "部署於 Cloudflare Workers 與 D1 資料庫，兼顧邊緣低延遲與極低獨立維運成本"
+              ]
+            },
+            {
+              "title": "PickleScout — AI 自動化網站測試產生工具（個人開源專案，2026/05）",
+              "url": "https://github.com/iskWang/PickleScout",
+              "highlights": [
+                "一週內完成並開源，以 Fastify、BullMQ 與 Redis 建立非同步任務佇列，負責失敗重試與執行狀態追蹤",
+                "結合瀏覽器代理與自動修復機制走訪網站，自動產出 Gherkin 規格、Playwright 腳本與 GitHub Actions 設定",
+                "匯出後日常 CI 即可直接穩定執行，不再依賴或呼叫 AI 模型"
+              ]
+            },
+            {
+              "title": "MCP Gateway — 整合 Obsidian 與 agentmemory 的遠端 MCP 端點（2026/11）",
+              "url": "https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway",
+              "highlights": [
+                "透過 Cloudflare Tunnel 將本機 Obsidian 與 agentmemory 整併到單一遠端 MCP 端點，讓網頁版 Claude 接續終端機專案記憶",
+                "以 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項必要記憶工具，降低暴露面"
+              ]
+            }
+          ]
+        },
+        {
           "company": "擁樂數據",
           "role": "資深工程師／經理",
           "period": "2025/11 – 2026/01",
           "highlights": [
-            "簡化團隊開發與上線流程，把原本過度拆分的 5 條開發線整併為 2 條，大幅降低團隊維運負擔，並建立自動化驗收機制提升發版穩定度",
-            "重整 Monorepo 與 CI/CD 流程，緊急修補 CVE-2025-29927 重大安全漏洞，並導入 Claude 搭配 Playwright MCP 自動產生 Gherkin 驗收測試"
+            "整併原本過度拆分的 5 條開發線為 2 條，重整 Monorepo 與 CI/CD 流程，降低團隊發版與維運負擔",
+            "緊急修補 Next.js 中介層繞過重大資安漏洞（CVE-2025-29927），守住線上服務存取安全",
+            "導入 Claude 搭配 Playwright MCP 自動產出 Gherkin 驗收測試，建立自動化驗收機制提升發版穩定度"
           ],
           "subProjects": [
             {
               "title": "發版流程優化與資安修補",
               "highlights": [
-                "簡化團隊開發與上線流程，把原本過度拆分的 5 條開發線整併為 2 條，大幅降低團隊維運負擔，並建立自動化驗收機制提升發版穩定度",
-                "重整 Monorepo 與 CI/CD 流程，緊急修補 CVE-2025-29927 重大安全漏洞，並導入 Claude 搭配 Playwright MCP 自動產生 Gherkin 驗收測試"
+                "整併原本過度拆分的 5 條開發線為 2 條，重整 Monorepo 與 CI/CD 流程，降低團隊發版與維運負擔",
+                "緊急修補 Next.js 中介層繞過重大資安漏洞（CVE-2025-29927），守住線上服務存取安全",
+                "導入 Claude 搭配 Playwright MCP 自動產出 Gherkin 驗收測試，建立自動化驗收機制提升發版穩定度"
               ]
             }
           ]
@@ -48,15 +93,17 @@ export const CONTENT = {
           "role": "專案經理（技術職）",
           "period": "2025/05 – 2025/09",
           "highlights": [
-            "負責高流量找屋網站的技術決策與開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內",
-            "在既有系統導入 Claude Code 與 MCP 輔助開發，快速完成需求整合與 API 串接驗證，同時拆解舊有模組、清理長期累積的架構技術債"
+            "負責高流量找屋網站的技術決策與實作，在既有 Google Maps 架構上如期上線「生活圈找屋」500 公尺範圍與多 POI 篩選功能",
+            "導入 Claude Code 與 MCP 輔助開發，一天半內完成「AI 一鍵清空」功能雛形並加速 API 串接與需求驗證",
+            "運用 AI 工具拆解並重構數十個既有模組，在持續迭代需求的同時清理長期累積的架構技術債"
           ],
           "subProjects": [
             {
               "title": "核心找屋系統開發與翻新",
               "highlights": [
-                "負責高流量找屋網站的技術決策與開發，如期上線地圖周邊篩選功能，並將新功能雛形驗證時間縮短至 1.5 天內",
-                "在既有系統導入 Claude Code 與 MCP 輔助開發，快速完成需求整合與 API 串接驗證，同時拆解舊有模組、清理長期累積的架構技術債"
+                "負責高流量找屋網站的技術決策與實作，在既有 Google Maps 架構上如期上線「生活圈找屋」500 公尺範圍與多 POI 篩選功能",
+                "導入 Claude Code 與 MCP 輔助開發，一天半內完成「AI 一鍵清空」功能雛形並加速 API 串接與需求驗證",
+                "運用 AI 工具拆解並重構數十個既有模組，在持續迭代需求的同時清理長期累積的架構技術債"
               ]
             }
           ]
@@ -122,24 +169,44 @@ export const CONTENT = {
           "role": "Web / Rails Developer",
           "period": "2014/07 – 2019/04",
           "highlights": [
-            "從 AWS 代理商（Ecowork）的後端開發起步，獨立建置客服後台與自動化測試流程，並於新創期間主導旅宿建站架構、參與訂房系統開發，首位客戶一週內即登上 Google 搜尋第一頁",
-            "橫跨 Ruby on Rails、Next.js、React 與 GraphQL 全端開發，協助 DevOps 建置自動測試與統一上版環境（Cucumber / RSpec），並主導初期 REST API 規格設計加速前後端協作",
-            "開發跨平台手機應用程式，整合訊息推播、即時更新與影像串流功能，降低上架與維運成本",
-            "使用 React Native、Redux 與 Redux-saga 建構 App，串接 Firebase 推播、Code Push 與 WebRTC / RTMP 影音技術"
+            "從 AWS 代理商（Ecowork）的後端開發起步，以 Ruby on Rails 與 Angular.js 進行全端開發，獨立實作客服後台系統",
+            "使用 React.js 及 GraphQL 開發 OTA 設定平台及訂單系統，協助既有專案從 Redux 遷移至 Apollo 2.0",
+            "主導初期 REST API 格式設計，建構 API 設計流程加速前後端協作",
+            "研究並實作 Cucumber、RSpec 完成客戶自動化測試報告需求，協助 DevOps 同事建立自動測試環境",
+            "導入 Vagrant 與統一上版作業流程，標準化開發環境讓新進同仁可迅速上手",
+            "主導旅宿官網建站系統架構，以 Next.js Server-Side Rendering 打造 SEO 導向建站平台，首位客戶上線一週內即登上 Google 搜尋第一頁",
+            "引入 Flow.js 及 ESLint，減少 Code Review 負擔並提升程式碼可靠度",
+            "以 React Native、Redux 與 Redux-saga 開發跨平台行動應用程式，負責狀態管理與非同步資料流",
+            "整合 Firebase Push Notification 與 Code Push，降低上架與維運成本，並串接 WebRTC / RTMP 即時影像傳輸"
           ],
           "subProjects": [
             {
-              "title": "全端產品與雲端開發流程 | Fullinn、myTreat、Ecowork（AWS 代理商）",
+              "title": "全端開發與 API 設計 | Fullinn、myTreat、Ecowork（AWS 代理商）",
               "highlights": [
-                "從 AWS 代理商（Ecowork）的後端開發起步，獨立建置客服後台與自動化測試流程，並於新創期間主導旅宿建站架構、參與訂房系統開發，首位客戶一週內即登上 Google 搜尋第一頁",
-                "橫跨 Ruby on Rails、Next.js、React 與 GraphQL 全端開發，協助 DevOps 建置自動測試與統一上版環境（Cucumber / RSpec），並主導初期 REST API 規格設計加速前後端協作"
+                "從 AWS 代理商（Ecowork）的後端開發起步，以 Ruby on Rails 與 Angular.js 進行全端開發，獨立實作客服後台系統",
+                "使用 React.js 及 GraphQL 開發 OTA 設定平台及訂單系統，協助既有專案從 Redux 遷移至 Apollo 2.0",
+                "主導初期 REST API 格式設計，建構 API 設計流程加速前後端協作"
+              ]
+            },
+            {
+              "title": "測試環境與開發流程建置 | Ecowork（AWS 代理商）",
+              "highlights": [
+                "研究並實作 Cucumber、RSpec 完成客戶自動化測試報告需求，協助 DevOps 同事建立自動測試環境",
+                "導入 Vagrant 與統一上版作業流程，標準化開發環境讓新進同仁可迅速上手"
+              ]
+            },
+            {
+              "title": "旅宿建站架構與 SEO 優化 | Fullinn 滿房寶",
+              "highlights": [
+                "主導旅宿官網建站系統架構，以 Next.js Server-Side Rendering 打造 SEO 導向建站平台，首位客戶上線一週內即登上 Google 搜尋第一頁",
+                "引入 Flow.js 及 ESLint，減少 Code Review 負擔並提升程式碼可靠度"
               ]
             },
             {
               "title": "跨平台手機 App 開發 | Fullinn、CatFi",
               "highlights": [
-                "開發跨平台手機應用程式，整合訊息推播、即時更新與影像串流功能，降低上架與維運成本",
-                "使用 React Native、Redux 與 Redux-saga 建構 App，串接 Firebase 推播、Code Push 與 WebRTC / RTMP 影音技術"
+                "以 React Native、Redux 與 Redux-saga 開發跨平台行動應用程式，負責狀態管理與非同步資料流",
+                "整合 Firebase Push Notification 與 Code Push，降低上架與維運成本，並串接 WebRTC / RTMP 即時影像傳輸"
               ]
             }
           ]
@@ -169,14 +236,14 @@ export const CONTENT = {
       "items": [
         {
           "emoji": "🚀",
-          "title": "降低雲端費用 90%，網頁開啟縮短至 1.6 秒",
-          "description": "支援全球 50+ 國系統，主導團隊招聘與架構落地",
+          "title": "以 Go / Fastify / Cloudflare 獨立打造產品與 AI 測試工具",
+          "description": "降低雲端費用 90%，網頁開啟縮短至 1.6 秒",
           "color": "cyan"
         },
         {
           "emoji": "🤖",
-          "title": "AI 輔助將新功能雛形驗證縮短至 1.5 天內",
-          "description": "獨立打造全端產品與 AI 自動化開發工具",
+          "title": "支援全球 50+ 國系統，主導團隊招聘與架構落地",
+          "description": "導入 AI 工作流，將新功能雛形驗證縮短至 1.5 天內",
           "color": "amber"
         }
       ]
@@ -201,8 +268,8 @@ export const CONTENT = {
             "tagline": "給東南亞旅客的台灣商品與價格指南"
           },
           "highlights": [
-            "打造給東南亞旅客的台灣商品與價格指南（持續迭代中），建立商品搜尋與價格新鮮度管理機制，在缺乏可靠價格時引導使用者至店家查詢",
-            "以 Go 實作商品搜尋 API 處理查詢邏輯，搭配 React 前端與 Cloudflare Workers、D1 資料庫，兼顧邊緣低延遲與極低維運成本"
+            "以 Go 實作商品搜尋 API 處理查詢與排序邏輯，搭配 React 前端與價格新鮮度管理機制，資料過舊時引導改向店家確認",
+            "部署於 Cloudflare Workers 與 D1 資料庫，兼顧邊緣低延遲與極低獨立維運成本"
           ]
         },
         {
@@ -222,23 +289,8 @@ export const CONTENT = {
             "sloganAlt": "PickleScout — Web Scraping & Data Navigation"
           },
           "highlights": [
-            "一週內完成並開源的測試輔助工具，讓 AI 先走訪網站自動寫好測試腳本，匯出後日常 CI 執行完全不需再呼叫 AI 模型",
-            "後端以 Fastify、BullMQ 與 Redis 建立非同步任務佇列處理重試與狀態追蹤，結合瀏覽器代理與自動修復機制輸出 Gherkin、Playwright 腳本與 GitHub Actions 設定"
-          ]
-        },
-        {
-          "title": "MCP Gateway — 整合 Obsidian 與 agentmemory 的遠端 MCP 端點",
-          "url": "https://joshwang.dev/zh-tw/blog/agent-memory-remote-mcp-gateway",
-          "linkType": "web",
-          "tags": [
-            "MCP",
-            "Cloudflare Access",
-            "Cloudflare Tunnel"
-          ],
-          "brandImages": null,
-          "highlights": [
-            "將 Obsidian 與 agentmemory 接到同一個遠端 MCP 端點，讓網頁版 Claude 也能直接接續終端機的專案記憶",
-            "透過 Cloudflare Access 控管連線權限，並將 agentmemory 限縮為只開放 4 項記憶工具"
+            "一週內完成並開源，以 Fastify、BullMQ 與 Redis 建立非同步任務佇列，負責失敗重試與執行狀態追蹤",
+            "結合瀏覽器代理與自動修復機制走訪網站，自動產出 Gherkin 規格、Playwright 腳本與 GitHub Actions 設定，匯出後日常 CI 不需再呼叫 AI 模型"
           ]
         }
       ]
@@ -276,6 +328,7 @@ export const CONTENT = {
         "Docker",
         "AWS",
         "Cloudflare (Workers",
+        "Tunnel",
         "Access)"
       ],
       "ai": [
@@ -311,7 +364,7 @@ export const CONTENT = {
       "focus": "",
       "location": "Taipei, Taiwan",
       "welcome": "Hi, I'm Josh!",
-      "description": "10+ years of software development experience across full-stack architecture, Rails / Node.js / Go backends, and developer tooling — because tasks that can reliably retry in a queue shouldn't wake humans up after hours",
+      "description": "10+ years of software development experience across Rails, Node.js, and Go backend services, cloud architecture, and AI developer tooling — because tasks that can reliably retry in a queue shouldn't wake humans up after hours",
       "tags": [],
       "resumeBtn": "View Full Resume (PDF)",
       "resumeUrl": "/JoshWang_EN_Resume.pdf"
@@ -322,19 +375,64 @@ export const CONTENT = {
       "earlyExperience": "",
       "items": [
         {
+          "company": "Independent (Product & Developer Tooling)",
+          "role": "Senior Software Engineer",
+          "period": "Jan 2026 – Present",
+          "highlights": [
+            "Built the product search and ranking API in Go, paired with a React frontend so travelers can look up Taiwanese products and reference prices before their trip",
+            "Designed price-freshness workflows that direct users to verify in-store when pricing data is stale or insufficient",
+            "Deployed on Cloudflare Workers and D1 to keep edge latency low and independent operating costs minimal",
+            "Built and open-sourced in one week, using Fastify, BullMQ, and Redis to run an async job queue with retries and status tracking",
+            "Paired a browser agent with self-healing logic to explore websites and export Gherkin specs, Playwright tests, and GitHub Actions workflows",
+            "Designed exported test suites to run deterministically in daily CI with zero runtime AI model calls",
+            "Connected local Obsidian vaults and agentmemory behind a single remote MCP endpoint via Cloudflare Tunnel so Claude on the web can continue terminal project memory",
+            "Gated connections with Cloudflare Access and scoped agentmemory down to 4 essential memory tools to minimize exposure"
+          ],
+          "subProjects": [
+            {
+              "title": "TaiwanHaul — Taiwan Shopping & Price Guide for Southeast Asian Travelers (Independent Product, WIP)",
+              "url": "https://taiwanhaul.com/",
+              "highlights": [
+                "Built the product search and ranking API in Go, paired with a React frontend so travelers can look up Taiwanese products and reference prices before their trip",
+                "Designed price-freshness workflows that direct users to verify in-store when pricing data is stale or insufficient",
+                "Deployed on Cloudflare Workers and D1 to keep edge latency low and independent operating costs minimal"
+              ]
+            },
+            {
+              "title": "PickleScout — AI-Driven E2E Website Test Generator (Open Source, May 2026)",
+              "url": "https://github.com/iskWang/PickleScout",
+              "highlights": [
+                "Built and open-sourced in one week, using Fastify, BullMQ, and Redis to run an async job queue with retries and status tracking",
+                "Paired a browser agent with self-healing logic to explore websites and export Gherkin specs, Playwright tests, and GitHub Actions workflows",
+                "Designed exported test suites to run deterministically in daily CI with zero runtime AI model calls"
+              ]
+            },
+            {
+              "title": "MCP Gateway — Remote MCP Endpoint for Obsidian & agentmemory (Nov 2026)",
+              "url": "https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway",
+              "highlights": [
+                "Connected local Obsidian vaults and agentmemory behind a single remote MCP endpoint via Cloudflare Tunnel so Claude on the web can continue terminal project memory",
+                "Gated connections with Cloudflare Access and scoped agentmemory down to 4 essential memory tools to minimize exposure"
+              ]
+            }
+          ]
+        },
+        {
           "company": "擁樂數據",
           "role": "Senior Engineer / Manager",
           "period": "Nov 2025 – Jan 2026",
           "highlights": [
-            "Simplified team development and release workflows by consolidating 5 fragmented branches into 2, cutting operational overhead and establishing automated acceptance checks for more reliable releases",
-            "Restructured the Monorepo and CI/CD pipeline, urgently patched the critical CVE-2025-29927 vulnerability, and introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests"
+            "Consolidated 5 fragmented development branches into 2 and restructured the Monorepo and CI/CD pipeline to cut release and maintenance overhead",
+            "Urgently patched the critical Next.js middleware bypass vulnerability (CVE-2025-29927) to protect production access security",
+            "Introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests, establishing automated acceptance checks for more reliable releases"
           ],
           "subProjects": [
             {
               "title": "Release Workflow Optimization & Security Patching",
               "highlights": [
-                "Simplified team development and release workflows by consolidating 5 fragmented branches into 2, cutting operational overhead and establishing automated acceptance checks for more reliable releases",
-                "Restructured the Monorepo and CI/CD pipeline, urgently patched the critical CVE-2025-29927 vulnerability, and introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests"
+                "Consolidated 5 fragmented development branches into 2 and restructured the Monorepo and CI/CD pipeline to cut release and maintenance overhead",
+                "Urgently patched the critical Next.js middleware bypass vulnerability (CVE-2025-29927) to protect production access security",
+                "Introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests, establishing automated acceptance checks for more reliable releases"
               ]
             }
           ]
@@ -344,15 +442,17 @@ export const CONTENT = {
           "role": "Project Manager (technical individual contributor)",
           "period": "May – Sep 2025",
           "highlights": [
-            "Owned technical decisions and hands-on development on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days",
-            "Rolled out a Claude Code and MCP-assisted workflow on the existing codebase for rapid requirement integration and API prototyping while decomposing legacy modules to clean up long-standing technical debt"
+            "Owned technical decisions and hands-on development on a high-traffic property search platform, shipping 500m neighborhood search and multi-POI filtering on top of Google Maps on schedule",
+            "Introduced Claude Code and MCP-assisted workflows to deliver an \"AI One-Click Clear\" feature prototype in 1.5 days, speeding up API integration and requirement validation",
+            "Used AI tooling to decompose and refactor dozens of legacy modules, clearing long-standing architectural debt while iterating on product requirements"
           ],
           "subProjects": [
             {
               "title": "Core Property Search System Evolution",
               "highlights": [
-                "Owned technical decisions and hands-on development on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days",
-                "Rolled out a Claude Code and MCP-assisted workflow on the existing codebase for rapid requirement integration and API prototyping while decomposing legacy modules to clean up long-standing technical debt"
+                "Owned technical decisions and hands-on development on a high-traffic property search platform, shipping 500m neighborhood search and multi-POI filtering on top of Google Maps on schedule",
+                "Introduced Claude Code and MCP-assisted workflows to deliver an \"AI One-Click Clear\" feature prototype in 1.5 days, speeding up API integration and requirement validation",
+                "Used AI tooling to decompose and refactor dozens of legacy modules, clearing long-standing architectural debt while iterating on product requirements"
               ]
             }
           ]
@@ -418,24 +518,44 @@ export const CONTENT = {
           "role": "Web / Rails Developer",
           "period": "Jul 2014 – Apr 2019",
           "highlights": [
-            "Started in backend development at an AWS partner (Ecowork), independently building a customer service back-office and automated test reporting, and later led hotel website builder architecture and contributed to booking platform delivery at startups where the first client ranked on Google's first page within one week",
-            "Worked across Ruby on Rails, Next.js, React, and GraphQL, helped DevOps set up automated testing and unified deployment workflows (Cucumber / RSpec), and defined REST API conventions to streamline team collaboration",
-            "Built cross-platform mobile applications with push notifications, over-the-air updates, and live video streaming to lower release and operational costs",
-            "Engineered with React Native, Redux, and Redux-saga, integrating Firebase Push Notification, Code Push, and WebRTC / RTMP streaming"
+            "Started in backend development at an AWS partner (Ecowork), delivering full-stack features and a standalone customer service back-office with Ruby on Rails and Angular.js",
+            "Built an OTA configuration platform and booking order system with React.js and GraphQL, migrating existing projects from Redux to Apollo 2.0",
+            "Led initial REST API format design, establishing API conventions to streamline backend and frontend collaboration",
+            "Implemented Cucumber and RSpec to fulfill client automated test report requirements and assisted DevOps in building automated test environments",
+            "Introduced Vagrant and unified deployment workflows to standardize local development environments for faster onboarding",
+            "Led hotel website builder architecture with Next.js SSR for SEO, where the first client ranked on Google's first page within one week of launch",
+            "Introduced Flow.js and ESLint to reduce code review overhead and improve code reliability",
+            "Built cross-platform mobile apps with React Native, Redux, and Redux-saga to manage state and async data flows",
+            "Integrated Firebase Push Notification and Code Push to lower release and operational costs, and connected WebRTC / RTMP live video streaming"
           ],
           "subProjects": [
             {
-              "title": "Full-Stack Products & Cloud Dev Workflow | Fullinn, myTreat, Ecowork (AWS Partner)",
+              "title": "Full-Stack Development & API Design | Fullinn, myTreat, Ecowork (AWS Partner)",
               "highlights": [
-                "Started in backend development at an AWS partner (Ecowork), independently building a customer service back-office and automated test reporting, and later led hotel website builder architecture and contributed to booking platform delivery at startups where the first client ranked on Google's first page within one week",
-                "Worked across Ruby on Rails, Next.js, React, and GraphQL, helped DevOps set up automated testing and unified deployment workflows (Cucumber / RSpec), and defined REST API conventions to streamline team collaboration"
+                "Started in backend development at an AWS partner (Ecowork), delivering full-stack features and a standalone customer service back-office with Ruby on Rails and Angular.js",
+                "Built an OTA configuration platform and booking order system with React.js and GraphQL, migrating existing projects from Redux to Apollo 2.0",
+                "Led initial REST API format design, establishing API conventions to streamline backend and frontend collaboration"
+              ]
+            },
+            {
+              "title": "Testing & Dev Workflow | Ecowork (AWS Partner)",
+              "highlights": [
+                "Implemented Cucumber and RSpec to fulfill client automated test report requirements and assisted DevOps in building automated test environments",
+                "Introduced Vagrant and unified deployment workflows to standardize local development environments for faster onboarding"
+              ]
+            },
+            {
+              "title": "Website Builder Architecture & SEO | Fullinn",
+              "highlights": [
+                "Led hotel website builder architecture with Next.js SSR for SEO, where the first client ranked on Google's first page within one week of launch",
+                "Introduced Flow.js and ESLint to reduce code review overhead and improve code reliability"
               ]
             },
             {
               "title": "Cross-Platform Mobile Apps | Fullinn, CatFi",
               "highlights": [
-                "Built cross-platform mobile applications with push notifications, over-the-air updates, and live video streaming to lower release and operational costs",
-                "Engineered with React Native, Redux, and Redux-saga, integrating Firebase Push Notification, Code Push, and WebRTC / RTMP streaming"
+                "Built cross-platform mobile apps with React Native, Redux, and Redux-saga to manage state and async data flows",
+                "Integrated Firebase Push Notification and Code Push to lower release and operational costs, and connected WebRTC / RTMP live video streaming"
               ]
             }
           ]
@@ -465,14 +585,14 @@ export const CONTENT = {
       "items": [
         {
           "emoji": "🚀",
-          "title": "Cut cloud costs by 90% and page load time to 1.6s",
-          "description": "Supported systems across 50+ countries while hiring and leading teams",
+          "title": "Built independent products & AI test tools with Go, Fastify, and Cloudflare",
+          "description": "Cut cloud costs by 90% and page load time to 1.6s",
           "color": "cyan"
         },
         {
           "emoji": "🤖",
-          "title": "Cut AI-assisted feature prototype validation to 1.5 days",
-          "description": "Built full-stack products and AI-assisted developer tooling independently",
+          "title": "Supported systems across 50+ countries while hiring and leading teams",
+          "description": "Cut AI-assisted feature prototype validation to 1.5 days",
           "color": "amber"
         }
       ]
@@ -497,8 +617,8 @@ export const CONTENT = {
             "tagline": "Taiwan Shopping & Price Guide"
           },
           "highlights": [
-            "Built a Taiwan product and price guide for Southeast Asian travelers (actively iterating), designing product search and price-freshness workflows that direct users to check in-store when reliable pricing is unavailable",
-            "Built the product search API in Go, paired with a React frontend and Cloudflare Workers + D1 to keep edge latency low and operating costs minimal"
+            "Built the product search and ranking API in Go with a React frontend and price-freshness workflows that direct users to verify in-store when pricing is stale",
+            "Deployed on Cloudflare Workers and D1 to keep edge latency low and independent operating costs minimal"
           ]
         },
         {
@@ -518,23 +638,8 @@ export const CONTENT = {
             "sloganAlt": "PickleScout — Web Scraping & Data Navigation"
           },
           "highlights": [
-            "Built and open-sourced a test generation tool in one week where an AI agent explores a site to produce test suites, while exported daily CI runs require zero AI model calls",
-            "Engineered a Fastify, BullMQ, and Redis job queue for retries and status tracking, pairing a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows"
-          ]
-        },
-        {
-          "title": "MCP Gateway — Remote MCP Endpoint for Obsidian & agentmemory",
-          "url": "https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway",
-          "linkType": "web",
-          "tags": [
-            "MCP",
-            "Cloudflare Access",
-            "Cloudflare Tunnel"
-          ],
-          "brandImages": null,
-          "highlights": [
-            "Connected Obsidian and agentmemory behind a single remote MCP endpoint so Claude on the web can pick up project memory from terminal sessions",
-            "Gated access with Cloudflare Access and scoped agentmemory down to 4 memory tools"
+            "Built and open-sourced in one week, using Fastify, BullMQ, and Redis to run an async job queue with retries and status tracking",
+            "Paired a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows that run in daily CI with zero runtime AI calls"
           ]
         }
       ]
@@ -572,6 +677,7 @@ export const CONTENT = {
         "Docker",
         "AWS",
         "Cloudflare (Workers",
+        "Tunnel",
         "Access)"
       ],
       "ai": [

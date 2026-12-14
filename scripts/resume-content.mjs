@@ -83,7 +83,7 @@ export function toWebContent(resume) {
   return {
     nav: { about: labels.about, experience: labels.experience, projects: labels.projects, skills: labels.skills, contact: labels.contact },
     hero: { name: data.name, title: data.title, experience: data.summaryLines[0]?.match(/\d+\+ years|\d+\+ 年/)?.[0] ?? "", focus: "", location: data.location, welcome: isZh ? `您好，我是 ${data.name.split(" ")[0]}!` : `Hi, I'm ${data.name.split(" ")[0]}!`, description: data.heroDescription ?? data.summaryLines.join(" "), tags: [], resumeBtn: isZh ? "查看完整履歷 (PDF)" : "View Full Resume (PDF)", resumeUrl: isZh ? "/JoshWang_ZH_Resume.pdf" : "/JoshWang_EN_Resume.pdf" },
-    experience: { title: labels.experienceTitle, subtitle: "// Recent positions", earlyExperience: "", items: data.jobs.map(job => ({ company: job.company, role: job.title, period: job.period, highlights: job.groups.flatMap(group => group.bullets), subProjects: job.groups.map(group => ({ title: group.subhead ?? "", highlights: group.bullets })) })) },
+    experience: { title: labels.experienceTitle, subtitle: "// Recent positions", earlyExperience: "", items: data.jobs.map(job => ({ company: job.company, role: job.title, period: job.period, highlights: job.groups.flatMap(group => group.bullets), subProjects: job.groups.map(group => ({ title: group.subhead ?? "", ...(group.href ? { url: group.href } : {}), highlights: group.bullets })) })) },
     skills: { title: labels.skillsTitle, subtitle: "// Tech stack overview", categories: { frontend: "Frontend", backend: "Back-End", ai: "AI Workflow", mobile: "Mobile", testing: "Architecture & Infra", testing_extra: "Testing" } },
     contact: { title: labels.contactTitle, subtitle: "// Feel free to contact me 🐱", quote: isZh ? "樂於參與討論分享觀點，通常不是會議中最安靜的那位" : "Passionate about sharing perspectives; rarely the quietest one in the room.", downloadBtn: isZh ? "下載完整履歷" : "Download Full Resume" },
     highlights: { title: labels.highlightsTitle, items: data.achievements.flatMap(([left, right], i) => [{ emoji: ["🚀", "🤖", "⚙️", "🔐"][i], title: left, description: right, color: ["cyan", "amber", "emerald", "cyan"][i] }]) },
@@ -122,7 +122,7 @@ export function renderLlmsMarkdown(resumes) {
     .sort((a, b) => b.data.date.localeCompare(a.data.date))
     .map(post => `- [${post.data.title}](${site}/${post.lang === "zh" ? "zh-tw" : "en"}/blog/${post.slug}.md) (${post.data.date}) — ${post.data.summary}`)
     .join("\n");
-  return `# Josh Wang — Resume\n\n> Senior Software Engineer focused on backend systems, cloud architecture and developer tools.\n\n## Files and machine-readable resources\n\n${links}\n\n${sections}\n\n## Recent blog posts\n\n${recentPosts}\n`;
+  return `# Josh Wang — Resume\n\n> Senior Software Engineer with 10+ years of experience across Rails, Node.js, and Go backend services, cloud architecture, CI/CD automation, and AI developer tooling.\n\n## Files and machine-readable resources\n\n${links}\n\n${sections}\n\n## Recent blog posts\n\n${recentPosts}\n`;
 }
 export function generate({ contentDir, generatedFile, publicDir }) {
   const resumes = loadResumes(contentDir);

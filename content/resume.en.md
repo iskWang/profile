@@ -7,25 +7,41 @@ title: Senior Software Engineer
 
 # Josh Wang — Resume
 
-Senior Software Engineer | Software developer working across full-stack architecture, cloud operations, and automated developer tooling
+Senior Software Engineer | Software engineer working across backend services, full-stack architecture, cloud operations, and automated developer tooling
 
 ## Summary
-- 10+ years of software development experience across full-stack web systems, Rails / Node.js backends, and AWS / Cloudflare infrastructure, recently applying Go in independent product development
-- Led architecture for 7+ web systems and 2 mobile apps, hired and led 3–4 person teams, and often step in to untangle legacy debt, monorepos, and CI/CD pipelines
-- Lately focused on developer tooling, test automation, and AI workflows — mostly because tasks that can reliably retry in a queue shouldn't wake humans up after hours
+- 10+ years of software development experience across Rails and Node.js (Fastify) backend services, database design, and AWS / Cloudflare infrastructure, recently building Go search APIs for independent products
+- Led architecture for 7+ web systems and 2 mobile apps, hired and led 3–4 person teams, and often step in to untangle legacy debt, integrate data flows, and streamline monorepos and CI/CD pipelines
+- Lately focused on async job queues, test automation, and AI workflows — mostly because tasks that can reliably retry in a queue shouldn't wake humans up after hours
 
 ## Experience
+### Senior Software Engineer — Independent (Product & Developer Tooling)
+Jan 2026 – Present
+#### [TaiwanHaul — Taiwan Shopping & Price Guide for Southeast Asian Travelers (Independent Product, WIP)](https://taiwanhaul.com/)
+- Built the product search and ranking API in Go, paired with a React frontend so travelers can look up Taiwanese products and reference prices before their trip
+- Designed price-freshness workflows that direct users to verify in-store when pricing data is stale or insufficient
+- Deployed on Cloudflare Workers and D1 to keep edge latency low and independent operating costs minimal
+#### [PickleScout — AI-Driven E2E Website Test Generator (Open Source, May 2026)](https://github.com/iskWang/PickleScout)
+- Built and open-sourced in one week, using Fastify, BullMQ, and Redis to run an async job queue with retries and status tracking
+- Paired a browser agent with self-healing logic to explore websites and export Gherkin specs, Playwright tests, and GitHub Actions workflows
+- Designed exported test suites to run deterministically in daily CI with zero runtime AI model calls
+#### [MCP Gateway — Remote MCP Endpoint for Obsidian & agentmemory (Nov 2026)](https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway)
+- Connected local Obsidian vaults and agentmemory behind a single remote MCP endpoint via Cloudflare Tunnel so Claude on the web can continue terminal project memory
+- Gated connections with Cloudflare Access and scoped agentmemory down to 4 essential memory tools to minimize exposure
+
 ### Senior Engineer / Manager — 擁樂數據
 Nov 2025 – Jan 2026
 #### Release Workflow Optimization & Security Patching
-- Simplified team development and release workflows by consolidating 5 fragmented branches into 2, cutting operational overhead and establishing automated acceptance checks for more reliable releases
-- Restructured the Monorepo and CI/CD pipeline, urgently patched the critical CVE-2025-29927 vulnerability, and introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests
+- Consolidated 5 fragmented development branches into 2 and restructured the Monorepo and CI/CD pipeline to cut release and maintenance overhead
+- Urgently patched the critical Next.js middleware bypass vulnerability (CVE-2025-29927) to protect production access security
+- Introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests, establishing automated acceptance checks for more reliable releases
 
 ### Project Manager (technical individual contributor) — Sinyi Realty (信義房屋)
 May – Sep 2025
 #### Core Property Search System Evolution
-- Owned technical decisions and hands-on development on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days
-- Rolled out a Claude Code and MCP-assisted workflow on the existing codebase for rapid requirement integration and API prototyping while decomposing legacy modules to clean up long-standing technical debt
+- Owned technical decisions and hands-on development on a high-traffic property search platform, shipping 500m neighborhood search and multi-POI filtering on top of Google Maps on schedule
+- Introduced Claude Code and MCP-assisted workflows to deliver an "AI One-Click Clear" feature prototype in 1.5 days, speeding up API integration and requirement validation
+- Used AI tooling to decompose and refactor dozens of legacy modules, clearing long-standing architectural debt while iterating on product requirements
 
 ### Front-End Developer (Platform & Architecture) — TeamT5 (Cybersecurity)
 Oct 2021 – Jun 2023
@@ -48,28 +64,19 @@ May 2019 – Oct 2021
 
 ### Web / Rails Developer — Startups (Fullinn, CatFi, myTreat, Ecowork)
 Jul 2014 – Apr 2019
-#### Full-Stack Products & Cloud Dev Workflow | Fullinn, myTreat, Ecowork (AWS Partner)
-- Started in backend development at an AWS partner (Ecowork), independently building a customer service back-office and automated test reporting, and later led hotel website builder architecture and contributed to booking platform delivery at startups where the first client ranked on Google's first page within one week
-- Worked across Ruby on Rails, Next.js, React, and GraphQL, helped DevOps set up automated testing and unified deployment workflows (Cucumber / RSpec), and defined REST API conventions to streamline team collaboration
+#### Full-Stack Development & API Design | Fullinn, myTreat, Ecowork (AWS Partner)
+- Started in backend development at an AWS partner (Ecowork), delivering full-stack features and a standalone customer service back-office with Ruby on Rails and Angular.js
+- Built an OTA configuration platform and booking order system with React.js and GraphQL, migrating existing projects from Redux to Apollo 2.0
+- Led initial REST API format design, establishing API conventions to streamline backend and frontend collaboration
+#### Testing & Dev Workflow | Ecowork (AWS Partner)
+- Implemented Cucumber and RSpec to fulfill client automated test report requirements and assisted DevOps in building automated test environments
+- Introduced Vagrant and unified deployment workflows to standardize local development environments for faster onboarding
+#### Website Builder Architecture & SEO | Fullinn
+- Led hotel website builder architecture with Next.js SSR for SEO, where the first client ranked on Google's first page within one week of launch
+- Introduced Flow.js and ESLint to reduce code review overhead and improve code reliability
 #### Cross-Platform Mobile Apps | Fullinn, CatFi
-- Built cross-platform mobile applications with push notifications, over-the-air updates, and live video streaming to lower release and operational costs
-- Engineered with React Native, Redux, and Redux-saga, integrating Firebase Push Notification, Code Push, and WebRTC / RTMP streaming
-
-## Projects
-### [TaiwanHaul — Taiwan Shopping & Price Guide for Southeast Asian Travelers](https://taiwanhaul.com/)
-2026 | Independent Product (WIP)
-- Built a Taiwan product and price guide for Southeast Asian travelers (actively iterating), designing product search and price-freshness workflows that direct users to check in-store when reliable pricing is unavailable
-- Built the product search API in Go, paired with a React frontend and Cloudflare Workers + D1 to keep edge latency low and operating costs minimal
-
-### [PickleScout — AI-Driven E2E Website Test Generator](https://github.com/iskWang/PickleScout)
-May 2026 | Open Source Side Project
-- Built and open-sourced a test generation tool in one week where an AI agent explores a site to produce test suites, while exported daily CI runs require zero AI model calls
-- Engineered a Fastify, BullMQ, and Redis job queue for retries and status tracking, pairing a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows
-
-### [MCP Gateway — Remote MCP Endpoint for Obsidian & agentmemory](https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway)
-Nov 2026 | Engineering notes
-- Connected Obsidian and agentmemory behind a single remote MCP endpoint so Claude on the web can pick up project memory from terminal sessions
-- Gated access with Cloudflare Access and scoped agentmemory down to 4 memory tools
+- Built cross-platform mobile apps with React Native, Redux, and Redux-saga to manage state and async data flows
+- Integrated Firebase Push Notification and Code Push to lower release and operational costs, and connected WebRTC / RTMP live video streaming
 
 ## Selected Writing
 - [agentmemory MCP Gateway for Claude and ChatGPT](https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway)
@@ -81,7 +88,7 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
 ## Skills
 - **Backend & Database:** Node.js / Fastify / Go / Ruby on Rails / RESTful API / GraphQL / SQL / PostgreSQL / SQLite / Cloudflare D1 / Redis / BullMQ
 - **Frontend:** TypeScript / React / Next.js / Vue 3 / Nuxt 3 / Pinia / Redux / Tailwind CSS
-- **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Access)
+- **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Tunnel / Access)
 - **AI Workflow:** Claude Code / MCP / Playwright MCP / Agent Workflow
 - **Testing:** Playwright / Jest / Cucumber / RSpec
 - **Mobile:** React Native / TestFlight
@@ -92,12 +99,13 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
 {
   "name": "Josh Wang",
   "title": "Senior Software Engineer",
-  "subtitle": "Software developer working across full-stack architecture, cloud operations, and automated developer tooling",
-  "heroDescription": "10+ years of software development experience across full-stack architecture, Rails / Node.js / Go backends, and developer tooling — because tasks that can reliably retry in a queue shouldn't wake humans up after hours",
+  "subtitle": "Software engineer working across backend services, full-stack architecture, cloud operations, and automated developer tooling",
+  "heroDescription": "10+ years of software development experience across Rails, Node.js, and Go backend services, cloud architecture, and AI developer tooling — because tasks that can reliably retry in a queue shouldn't wake humans up after hours",
   "location": "Taipei, Taiwan",
   "email": "spjay1@gmail.com",
   "site": "joshwang.dev",
   "siteHref": "https://joshwang.dev",
+  "pdfHideProjects": true,
   "sectionLabels": {
     "summary": "Summary",
     "achievements": "Key Achievements",
@@ -108,21 +116,54 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
     "skills": "Skills"
   },
   "summaryLines": [
-    "10+ years of software development experience across full-stack web systems, Rails / Node.js backends, and AWS / Cloudflare infrastructure, recently applying Go in independent product development",
-    "Led architecture for 7+ web systems and 2 mobile apps, hired and led 3–4 person teams, and often step in to untangle legacy debt, monorepos, and CI/CD pipelines",
-    "Lately focused on developer tooling, test automation, and AI workflows — mostly because tasks that can reliably retry in a queue shouldn't wake humans up after hours"
+    "10+ years of software development experience across Rails and Node.js (Fastify) backend services, database design, and AWS / Cloudflare infrastructure, recently building Go search APIs for independent products",
+    "Led architecture for 7+ web systems and 2 mobile apps, hired and led 3–4 person teams, and often step in to untangle legacy debt, integrate data flows, and streamline monorepos and CI/CD pipelines",
+    "Lately focused on async job queues, test automation, and AI workflows — mostly because tasks that can reliably retry in a queue shouldn't wake humans up after hours"
   ],
   "achievements": [
     [
-      "Cut cloud costs by 90% and page load time to 1.6s",
-      "Supported systems across 50+ countries while hiring and leading teams"
+      "Built independent products & AI test tools with Go, Fastify, and Cloudflare",
+      "Cut cloud costs by 90% and page load time to 1.6s"
     ],
     [
-      "Cut AI-assisted feature prototype validation to 1.5 days",
-      "Built full-stack products and AI-assisted developer tooling independently"
+      "Supported systems across 50+ countries while hiring and leading teams",
+      "Cut AI-assisted feature prototype validation to 1.5 days"
     ]
   ],
   "jobs": [
+    {
+      "title": "Senior Software Engineer",
+      "company": "Independent (Product & Developer Tooling)",
+      "period": "Jan 2026 – Present",
+      "groups": [
+        {
+          "subhead": "TaiwanHaul — Taiwan Shopping & Price Guide for Southeast Asian Travelers (Independent Product, WIP)",
+          "href": "https://taiwanhaul.com/",
+          "bullets": [
+            "Built the product search and ranking API in Go, paired with a React frontend so travelers can look up Taiwanese products and reference prices before their trip",
+            "Designed price-freshness workflows that direct users to verify in-store when pricing data is stale or insufficient",
+            "Deployed on Cloudflare Workers and D1 to keep edge latency low and independent operating costs minimal"
+          ]
+        },
+        {
+          "subhead": "PickleScout — AI-Driven E2E Website Test Generator (Open Source, May 2026)",
+          "href": "https://github.com/iskWang/PickleScout",
+          "bullets": [
+            "Built and open-sourced in one week, using Fastify, BullMQ, and Redis to run an async job queue with retries and status tracking",
+            "Paired a browser agent with self-healing logic to explore websites and export Gherkin specs, Playwright tests, and GitHub Actions workflows",
+            "Designed exported test suites to run deterministically in daily CI with zero runtime AI model calls"
+          ]
+        },
+        {
+          "subhead": "MCP Gateway — Remote MCP Endpoint for Obsidian & agentmemory (Nov 2026)",
+          "href": "https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway",
+          "bullets": [
+            "Connected local Obsidian vaults and agentmemory behind a single remote MCP endpoint via Cloudflare Tunnel so Claude on the web can continue terminal project memory",
+            "Gated connections with Cloudflare Access and scoped agentmemory down to 4 essential memory tools to minimize exposure"
+          ]
+        }
+      ]
+    },
     {
       "title": "Senior Engineer / Manager",
       "company": "擁樂數據",
@@ -131,8 +172,9 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
         {
           "subhead": "Release Workflow Optimization & Security Patching",
           "bullets": [
-            "Simplified team development and release workflows by consolidating 5 fragmented branches into 2, cutting operational overhead and establishing automated acceptance checks for more reliable releases",
-            "Restructured the Monorepo and CI/CD pipeline, urgently patched the critical CVE-2025-29927 vulnerability, and introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests"
+            "Consolidated 5 fragmented development branches into 2 and restructured the Monorepo and CI/CD pipeline to cut release and maintenance overhead",
+            "Urgently patched the critical Next.js middleware bypass vulnerability (CVE-2025-29927) to protect production access security",
+            "Introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests, establishing automated acceptance checks for more reliable releases"
           ]
         }
       ]
@@ -145,8 +187,9 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
         {
           "subhead": "Core Property Search System Evolution",
           "bullets": [
-            "Owned technical decisions and hands-on development on a high-traffic property search platform, delivering complex map POI filtering on schedule and shortening new-feature prototype validation to 1.5 days",
-            "Rolled out a Claude Code and MCP-assisted workflow on the existing codebase for rapid requirement integration and API prototyping while decomposing legacy modules to clean up long-standing technical debt"
+            "Owned technical decisions and hands-on development on a high-traffic property search platform, shipping 500m neighborhood search and multi-POI filtering on top of Google Maps on schedule",
+            "Introduced Claude Code and MCP-assisted workflows to deliver an \"AI One-Click Clear\" feature prototype in 1.5 days, speeding up API integration and requirement validation",
+            "Used AI tooling to decompose and refactor dozens of legacy modules, clearing long-standing architectural debt while iterating on product requirements"
           ]
         }
       ]
@@ -202,17 +245,32 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
       "borderBottom": false,
       "groups": [
         {
-          "subhead": "Full-Stack Products & Cloud Dev Workflow | Fullinn, myTreat, Ecowork (AWS Partner)",
+          "subhead": "Full-Stack Development & API Design | Fullinn, myTreat, Ecowork (AWS Partner)",
           "bullets": [
-            "Started in backend development at an AWS partner (Ecowork), independently building a customer service back-office and automated test reporting, and later led hotel website builder architecture and contributed to booking platform delivery at startups where the first client ranked on Google's first page within one week",
-            "Worked across Ruby on Rails, Next.js, React, and GraphQL, helped DevOps set up automated testing and unified deployment workflows (Cucumber / RSpec), and defined REST API conventions to streamline team collaboration"
+            "Started in backend development at an AWS partner (Ecowork), delivering full-stack features and a standalone customer service back-office with Ruby on Rails and Angular.js",
+            "Built an OTA configuration platform and booking order system with React.js and GraphQL, migrating existing projects from Redux to Apollo 2.0",
+            "Led initial REST API format design, establishing API conventions to streamline backend and frontend collaboration"
+          ]
+        },
+        {
+          "subhead": "Testing & Dev Workflow | Ecowork (AWS Partner)",
+          "bullets": [
+            "Implemented Cucumber and RSpec to fulfill client automated test report requirements and assisted DevOps in building automated test environments",
+            "Introduced Vagrant and unified deployment workflows to standardize local development environments for faster onboarding"
+          ]
+        },
+        {
+          "subhead": "Website Builder Architecture & SEO | Fullinn",
+          "bullets": [
+            "Led hotel website builder architecture with Next.js SSR for SEO, where the first client ranked on Google's first page within one week of launch",
+            "Introduced Flow.js and ESLint to reduce code review overhead and improve code reliability"
           ]
         },
         {
           "subhead": "Cross-Platform Mobile Apps | Fullinn, CatFi",
           "bullets": [
-            "Built cross-platform mobile applications with push notifications, over-the-air updates, and live video streaming to lower release and operational costs",
-            "Engineered with React Native, Redux, and Redux-saga, integrating Firebase Push Notification, Code Push, and WebRTC / RTMP streaming"
+            "Built cross-platform mobile apps with React Native, Redux, and Redux-saga to manage state and async data flows",
+            "Integrated Firebase Push Notification and Code Push to lower release and operational costs, and connected WebRTC / RTMP live video streaming"
           ]
         }
       ]
@@ -224,8 +282,8 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
     "subtitle": "Open Source Side Project",
     "href": "https://github.com/iskWang/PickleScout",
     "bullets": [
-      "Built and open-sourced a test generation tool in one week where an AI agent explores a site to produce test suites, while exported daily CI runs require zero AI model calls",
-      "Engineered a Fastify, BullMQ, and Redis job queue for retries and status tracking, pairing a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows"
+      "Built and open-sourced in one week, using Fastify, BullMQ, and Redis to run an async job queue with retries and status tracking",
+      "Paired a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows that run in daily CI with zero runtime AI calls"
     ],
     "tags": [
       "Node.js",
@@ -242,8 +300,8 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
       "subtitle": "Independent Product (WIP)",
       "href": "https://taiwanhaul.com/",
       "bullets": [
-        "Built a Taiwan product and price guide for Southeast Asian travelers (actively iterating), designing product search and price-freshness workflows that direct users to check in-store when reliable pricing is unavailable",
-        "Built the product search API in Go, paired with a React frontend and Cloudflare Workers + D1 to keep edge latency low and operating costs minimal"
+        "Built the product search and ranking API in Go with a React frontend and price-freshness workflows that direct users to verify in-store when pricing is stale",
+        "Deployed on Cloudflare Workers and D1 to keep edge latency low and independent operating costs minimal"
       ]
     },
     {
@@ -252,8 +310,8 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
       "subtitle": "Open Source Side Project",
       "href": "https://github.com/iskWang/PickleScout",
       "bullets": [
-        "Built and open-sourced a test generation tool in one week where an AI agent explores a site to produce test suites, while exported daily CI runs require zero AI model calls",
-        "Engineered a Fastify, BullMQ, and Redis job queue for retries and status tracking, pairing a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows"
+        "Built and open-sourced in one week, using Fastify, BullMQ, and Redis to run an async job queue with retries and status tracking",
+        "Paired a browser agent with self-healing logic to export Gherkin specs, Playwright tests, and GitHub Actions workflows that run in daily CI with zero runtime AI calls"
       ],
       "tags": [
         "Node.js",
@@ -261,21 +319,6 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
         "BullMQ",
         "Redis",
         "Playwright"
-      ]
-    },
-    {
-      "period": "Nov 2026",
-      "subtitle": "Engineering notes",
-      "href": "https://joshwang.dev/en/blog/agent-memory-remote-mcp-gateway",
-      "tags": [
-        "MCP",
-        "Cloudflare Access",
-        "Cloudflare Tunnel"
-      ],
-      "title": "MCP Gateway — Remote MCP Endpoint for Obsidian & agentmemory",
-      "bullets": [
-        "Connected Obsidian and agentmemory behind a single remote MCP endpoint so Claude on the web can pick up project memory from terminal sessions",
-        "Gated access with Cloudflare Access and scoped agentmemory down to 4 memory tools"
       ]
     }
   ],
@@ -305,7 +348,7 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
     },
     {
       "cat": "Architecture & Infra",
-      "val": "Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Access)"
+      "val": "Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Tunnel / Access)"
     },
     {
       "cat": "AI Workflow",
