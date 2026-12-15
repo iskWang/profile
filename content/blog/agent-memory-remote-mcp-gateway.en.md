@@ -3,7 +3,8 @@ schema: blog-post
 lang: en
 title: agentmemory MCP Gateway for Claude and ChatGPT
 date: 2026-11-06
-summary: I wanted web Claude and ChatGPT to share terminal agentmemory without a second MCP URL, so I put a gateway behind my Obsidian MCP and allowlisted four tools
+updated: 2026-12-15
+summary: I wanted web Claude and ChatGPT to share terminal agentmemory without a second URL, so I kept my public URL and put a gateway in front to route to Obsidian and 4 allowlisted memory tools
 topics:
   - mcp
   - agentmemory
@@ -18,113 +19,143 @@ vault_path: 30_Resources/AI/Agent 工作流/omp 記憶共用到 Claude 與 ChatG
 
 ## Unifying memory across all my agents
 
-The goal here is pretty simple: I wanted one shared memory across all the AI agents I use, accessible from different platforms whether I'm on my home computer, laptop, or phone, with Cloudflare Tunnel and Cloudflare Access in front as basic security so external traffic never connects directly to my machine
+The goal here is pretty simple: unify the AI memory I use every day so it works across my desktop, laptop, and phone, with Cloudflare Tunnel and Cloudflare Access acting as the front door so external traffic never connects straight to my machine
 
-On my Mac mini at home, my terminal coding agents (Oh My Pi / omp, Claude Code, and Codex) already share one local memory store ([agentmemory](https://github.com/rohitg00/agentmemory)). Once a snag or project convention gets saved there, other tools can look it up later
+Here is where things started and what annoyed me:
 
-Once I'm away from my desk and using Claude.ai or ChatGPT on my phone or laptop to talk through an architecture problem, though, none of that history comes with me and I end up explaining the background all over again
+- **Already shared on my Mac mini**: My terminal AI tools (omp, Claude Code, Codex) already share one local [agentmemory](https://github.com/rohitg00/agentmemory) store. Once a snag or project habit is saved, any other tool can look it up later
+- **Cut off away from my desk**: The moment I switch to Claude.ai or ChatGPT on my phone or laptop, none of that history comes with me and I have to re-explain the background from scratch
+- **A working pattern to reuse**: In [[obsidian-remote-mcp-cloudflare-access|Putting my home Obsidian vault behind Cloudflare Access as a remote MCP]], I already exposed my Obsidian notes to web AI this way, so I wanted to do the same for shared memory
 
-In [[obsidian-remote-mcp-cloudflare-access|Putting my home Obsidian vault behind Cloudflare Access as a remote MCP]], I already used Cloudflare Tunnel and Cloudflare Access to connect my home Obsidian vault to web AI. This time I wanted to use a similar approach to bring that shared agent memory across platforms too
+## Which memory to share, and why I couldn't just expose it
 
-## Which memory system to share, and why I couldn't just open a port
+Checking my local setup, omp actually uses two memory systems:
 
-Looking at my local setup, omp actually has two separate memory systems:
+1. **Mnemopi**: omp's built-in memory (in `~/.omp/agent/config.yml`), strictly for the terminal with no external interface
+2. **agentmemory**: A standalone local memory service (v0.9.28) with a local interface, and the place where my AI tools actually share memory
 
-1. **Mnemopi**: omp's built-in memory (configured in `~/.omp/agent/config.yml`), used only inside the CLI with no standard external interface
-2. **agentmemory**: a standalone local service (v0.9.28) with a REST API, which is where the coding agents actually share memory
+`agentmemory` was clearly the one to expose, though three blockers showed up right away:
 
-So `agentmemory` was the obvious target, though exposing it to web clients immediately ran into three problems:
+- **Wrong transport**: The official tool only talks locally inside the machine (`stdio`), which web Claude and ChatGPT can't reach
+- **No password at all**: The local endpoint (`127.0.0.1:3113`) has no auth, so exposing it straight through a tunnel leaves the door wide open
+- **Too many risky tools**: On my machine it exposed 58 tools—including full data export, memory deletion, cross-machine sync, and system edits. Dumping all 58 into web AI wastes prompt space and risks an accidental delete
 
-- The official `@agentmemory/mcp` package only speaks local stdio, which web Claude and ChatGPT can't reach
-- The REST API on `127.0.0.1:3113` has no password or token check, so opening it directly through a tunnel wasn't an option
-- `agentmemory` ships with 58 tools by default, including high-risk ones like full data export, memory deletion, cross-machine sync (`mesh_sync`), webhook triggers, and slot edits. Passing all 58 to a web LLM would bloat every prompt with tool schemas, and a stray delete call would be a headache
+## Tradeoffs: one entry point with a gateway in front
 
-## Combining both services behind one MCP URL
+I considered three ways to handle this:
 
-I thought through three options for connectivity and access control:
+- **Give agentmemory its own remote URL**: Simplest technically, but both Claude and ChatGPT would need two connections and a second login setup, which gets tedious on a phone (and Claude Free only allows one custom connector anyway)
+- **Export memories into Obsidian notes on a schedule**: Avoids a second connection, but it's read-only—conclusions from web chats can't be saved back, and I'd lose semantic search
+- **Keep my existing public URL and route through a gateway (`mcp-gateway`)**: This is what I picked. Externally it's still one URL, with a small gateway I wrote handling routing, backend translation, and filtering
 
-- **Give agentmemory its own remote MCP URL**
-  Technically the simplest path, but then both Claude and ChatGPT would need two custom connectors—one for Obsidian and one for agentmemory. On a phone screen, managing a second OAuth flow and endpoint gets tedious fast
-- **Periodically export memories into Obsidian notes and read them via the existing notes MCP**
-  Avoids a second connection, but it's read-only. Anything useful from a web chat couldn't be written back in real time, and I'd lose agentmemory's semantic search
-- **Put a gateway behind the existing Obsidian MCP URL and merge both services**
-  This is what I went with. Externally there's still just the original MCP URL, backed by a small gateway I wrote (`mcp-gateway`) that handles routing and tool filtering
+This setup doesn't require Obsidian—running `agentmemory` by itself behind the gateway works fine too. I only merged them because my Obsidian setup was already running and I didn't want to manage a second URL
 
-Side note: this doesn't actually require Obsidian—running agentmemory on its own behind the gateway works fine too. I only kept them together because my existing Obsidian MCP was already set up and I was too lazy to change it
-
-The resulting setup looks like this:
+The final path looks like this:
 
 ```text
 Claude / ChatGPT
-   │ HTTPS + OAuth (Cloudflare Access Managed OAuth; only my email is allowed)
+   │ Encrypted HTTPS + login check (Cloudflare Access, my email only)
    ▼
 cloudflared tunnel: mcp.example.com
    ▼
-mcp-gateway 127.0.0.1:3012 (re-validates Cloudflare Access JWT and email)
+mcp-gateway 127.0.0.1:3012 (re-checks Access pass & email, maps MCP calls to local backends)
    ├─ Obsidian MCP 127.0.0.1:3010 → 12 note tools, forwarded as-is
-   └─ agentmemory 127.0.0.1:3113 → allowlist: exposes only 4 tools
+   └─ agentmemory (local backend, e.g. 127.0.0.1:3113 here) → allowlist: exposes only 4 tools
         memory_smart_search, memory_recall, memory_lesson_recall (read)
         memory_save (write)
 ```
 
-The gateway doesn't do much, just three things:
+The gateway keeps things simple and only does three jobs:
 
-1. Combines Obsidian note tools and memory tools into one external MCP tools list
-2. Enforces an allowlist at the gateway layer: out of `agentmemory`'s 58 tools, only 4 are exposed (3 read, 1 write). Tools like `export`, `governance_delete`, and `mesh_sync` are omitted from the list and rejected by the gateway even if a client calls them directly, so they never reach the backend
-3. Even with Cloudflare Access sitting in front, `mcp-gateway` decodes the Cloudflare Access JWT on every request to verify the email is mine
+1. **Merges the tool list**: Combines Obsidian (12 tools) and memory (4 tools) into one list for web AI
+2. **Enforces a strict allowlist**: Out of `agentmemory`'s 58 tools, only 4 are allowed (3 read, 1 write). Delete, export, and cross-machine sync are hidden from the list and blocked at the gateway even if called directly
+3. **Checks identity twice**: Even with Cloudflare Access in front, the gateway verifies the Cloudflare Access pass (JWT) again on every request to confirm the email is mine
 
-## A few details from wiring it up and testing
+### Snags and quirks from wiring it up
 
-### One upstream going down can't take the other with it
+A few lessons from testing it live:
 
-Because the gateway sits in front of both Obsidian and agentmemory, writing tests surfaced an easy-to-miss case: if the Obsidian container happens to be restarting or briefly down when the gateway fetches its tool list, that failure can't blow up the whole response and hide the agentmemory tools along with it
+- **One backend going down can't drag down the other**: Both services need independent health/tool checks. If Obsidian restarts or briefly drops, `agentmemory` tools still have to work
+- **Return useful errors without leaking secrets**: My first version turned every backend error into "operation failed", leaving the AI unable to tell a broken connection from a typo in a filename. Mapping common errors to clear public messages (while keeping unknown errors generic) lets the AI self-correct safely
+- **Web clients can't delete notes (left as-is)**: Obsidian asks for a second confirmation before deleting a note, and my gateway doesn't forward that step, so deletes fail from the web. I rarely delete notes from my phone anyway, so I left it alone—though that's not a real safety lock (write tools can still overwrite or blank a note), so daily backups remain the real safety net
+- **Platform support didn't quite match the docs**:
+  - **Claude**: Free, Pro, and Max all support remote MCP (Free is capped at 1 custom connector). Connections come from Anthropic's cloud, so enable Managed OAuth in Cloudflare Access so login flows work automatically (don't add a domain-wide Bypass just to get connected)
+  - **ChatGPT**: When writing this post, my own **Plus** account could already create Obsidian notes over my older Obsidian connector—which didn't match the plan limits in the docs at the time, so always test live yourself (I haven't tested ChatGPT through the new gateway yet)
+  - **Gemini**: Failed during OAuth dynamic client registration (DCR) in an earlier test for unknown reasons; I didn't retest it this time
+- **Saved as "fact", returned as "decision"**: Saving a `fact` memory came back labeled `decision` in search results. I confirmed the gateway didn't touch that field and search still worked, so I didn't chase it further
 
-Each upstream probe needs to stay independent so one side going down doesn't break the other
+## Acceptance tests, current state, and takeaways
 
-### Don't wrap upstream errors into a generic failure
+Before switching live traffic, I simulated Cloudflare Access locally with self-signed test certs:
 
-In the first version of the gateway, any upstream tool error got wrapped into a generic `Tool operation failed.` message. During review I realized that leaves the web AI guessing—if Claude tries to read a note that doesn't exist and only gets "operation failed", it can't tell whether the connection broke or the filename is wrong. Forwarding the upstream error message directly (such as note not found) lets the model adjust on its own
+- **Access checks**: Missing passes, forged passes, or wrong emails all returned `401`; wrong hostnames returned `403`
+- **Allowlist & isolation**: The tool list stayed at 16 tools (12 Obsidian + 4 memory), direct calls to hidden delete tools were blocked, and simulating an Obsidian outage left memory tools working
+- **Local round-trip**: Saved and read back a random test string through the gateway, then cleaned it up
+- **Live cutover**: Pointed the Cloudflare Tunnel to the gateway port and reconnected in claude.ai (rolling back just means pointing back to the old port). Asked Claude to remember a test string (`memory_save`), searched for it (`memory_smart_search` returned it first), then deleted the test entry locally
 
-### Web clients can't delete notes, and I left it that way
+Current state and accepted risks:
 
-My existing Obsidian MCP marks note deletion as destructive and asks the client for confirmation (elicitation). Since my gateway doesn't forward that elicitation flow, deleting a note through the gateway failed in local testing
+- **Working**: Terminal AI tools and web Claude now share the same Obsidian notes and `agentmemory` (omp's built-in Mnemopi auto-recall stays terminal-only)
+- **Not tested yet**: Mobile apps and ChatGPT through this new gateway
+- **Accepted tradeoff**: Web AI can search all memories, which inevitably contain local paths or internal URLs. The allowlist blocks unapproved risky tools, not reading—and approved write tools can still overwrite content. I evaluated that and accepted it
 
-I briefly thought about implementing it, then realized I rarely need to delete local notes while chatting with AI from my phone or browser, so I left it alone. That isn't a real safety net, though: `obsidian_write_note` and `obsidian_replace_in_note` can still overwrite or clear a note. The actual fallback is the daily vault snapshot
+I originally built this gateway just to avoid managing a second URL, but in practice the biggest win is having a filter layer in front to block risky tools and extra noise before they ever reach web AI
 
-### Web client support didn't quite match the docs
+## How to let your Agent build this
 
-Here is where the web platforms stood when I checked them:
+If you want to set this up on your own machine (either `agentmemory` alone or merged with an existing local MCP), **you don't need to edit the parameters yourself**—just paste the entire block below into Claude Code, Codex, or omp
 
-- **Claude on the web**: Free, Pro, and Max all allow custom remote MCP connectors. Connections come directly from Anthropic's cloud, so Cloudflare Access needs to allow OAuth discovery and callbacks
-- **ChatGPT on the web**: OpenAI's docs say full custom MCP permissions are limited to Business, Enterprise, and Edu, with Pro read-only. When I tested with my own **Plus** account, it could already create notes through the Obsidian MCP. The documented limits didn't match live behavior, so testing it directly was the only reliable check
-- **Gemini**: In an earlier test, Gemini Apps failed dynamic client registration (DCR) against this server for an unknown reason, and I didn't retest it this time
+Values like `mcp.example.com`, `3012`, `3113`, and `you@example.com` **are examples only**. The prompt tells the Agent to inspect your machine first and ask you to define your own values before writing any code. It also links official Cloudflare docs so the Agent can guide you with least privilege instead of asking for over-privileged API keys
 
-### Saved as fact, returned as decision
+```markdown
+Please build a local MCP gateway on this machine (supporting Streamable HTTP for web clients) that puts my local agentmemory (and optionally other local MCP servers) behind a single entry point, and help me connect it to Cloudflare Tunnel and Cloudflare Access for Claude.ai / ChatGPT.
 
-While testing reads and writes, I noticed a small quirk: saving a memory tagged as `fact` with `memory_save` came back tagged as `decision` when queried via `memory_smart_search`
+### Step 1: Inspect locally, then ask me to define parameters (values below are examples—do not copy them literally)
+Before writing code, inspect my current local `agentmemory`, existing MCP servers, and `cloudflared` setup (never print tokens or secrets into chat or logs), then ask me to confirm:
+- Which local port the gateway should use (must bind to `127.0.0.1` only; example port: `3012`)
+- Which local port and interface `agentmemory` is running on (example: `127.0.0.1:3113` on my setup, though depending on version/config it may use another port or local REST API / stdio MCP—inspect the actual interface first and verify it listens on loopback only, not LAN)
+- Whether to merge any other local MCP server (example: `127.0.0.1:3010`, or none to expose `agentmemory` only); if merging, list its tools first so I can approve which ones to expose
+- Remind me and confirm the data scope: allowing the 4 memory tools lets web AI search all visible memories and write to shared memory
+- Full public MCP URL and path (example: `https://mcp.example.com/mcp`)
+- Cloudflare Access details: Team Domain (example: `your-team.cloudflareaccess.com`), allowed personal email (example: `you@example.com`), and the **Application Audience (AUD) Tag** (not the API Application ID; if creating a new Access app, mark as TBD until the Access app is created)
 
-I didn't dig into why. The gateway forwards the payload unchanged without touching that field, and it didn't affect search results
+### Step 2: Help configure Cloudflare (strict least privilege—no over-privileged API keys)
+Follow these official Cloudflare docs to set up the public Tunnel, Access gate, and Managed OAuth:
+- Cloudflare Tunnel (public services): https://developers.cloudflare.com/tunnel/
+- Cloudflare Access Managed OAuth: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/
+- Validating Access JWTs: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/
+- Create a scoped API token: https://developers.cloudflare.com/fundamentals/api/get-started/create-token/
+- API token permissions reference: https://developers.cloudflare.com/fundamentals/api/reference/permissions/
 
-## Test results and current state
+Rules for Cloudflare setup:
+- **Never** ask for a Global API Key or an account-wide full-permission API token.
+- **Default to guiding me through the Cloudflare Dashboard UI** (create/update Tunnel, create Access app, allow only my email, enable Managed OAuth) so no API token is needed at all.
+- If I ask you to use the API / CLI instead, list only the exact minimum permissions for the resources you will actually modify (skip write permissions for existing Tunnels, DNS records, or policies you aren't changing; note that `Cloudflare Tunnel` and `Access: Apps and Policies` are account-level permissions—scoping to a single zone only restricts `DNS` permissions; if only enabling Managed OAuth on an existing Access app, prefer the narrower `Access: Apps Write`, reading the existing app config first and preserving all existing fields on update).
+- Keep all API tokens and `cloudflared` tunnel tokens private on my machine via local env vars or config files—**never ask me to paste them into chat, never write them into source code (including uncommitted files) or git, and never print them in command output or logs**; only check whether the env var is set. Give one-off management API tokens a short expiration and remind me to revoke them once setup is done (manage running tunnel credentials separately).
+- **Access policy rule**: Protect the actual MCP endpoint with Managed OAuth. Unauthenticated non-browser requests must receive `401` with `WWW-Authenticate` and be able to fetch discovery metadata from `/.well-known/oauth-authorization-server`. **Never** add a domain-wide or MCP-path Bypass rule just to make discovery work.
 
-Before switching live traffic, I ran an acceptance test suite using self-signed test certs to simulate Cloudflare Access:
+### Step 3: Gateway functionality and security requirements
+1. **Loopback only**: Bind the gateway strictly to `127.0.0.1`, and ensure the public Tunnel route for this MCP hostname / path points only to the gateway once switched (leave other services on the same Tunnel untouched)—never expose backend services directly.
+2. **Strict allowlist & single mapping**:
+   - For `agentmemory`, expose only 4 tools: `memory_smart_search`, `memory_recall`, `memory_lesson_recall` (read), and `memory_save` (write). Hide all other tools (delete, export, mesh sync, etc.) from `tools/list` and reject direct `tools/call` attempts at the gateway.
+   - If merging another local MCP, use one unified "approved public tool name → target backend & tool" map for both `tools/list` and `tools/call`, rejecting name collisions and any unapproved tool.
+3. **Double auth & origin checks**:
+   - Validate Cloudflare Access's `Cf-Access-Jwt-Assertion` header: fetch public keys from the configured Team Domain's `/cdn-cgi/access/certs`, select by `kid` (restrict to `RS256` and support key rotation), verify `iss`, `aud` (AUD Tag), required unexpired `exp`, and `nbf` when present, and only then check the verified `email`. Return `401` on any failure, and never trust test signing keys in production config.
+   - Check both `Host` and `Origin`: return `403` for a mismatched `Host` or an untrusted `Origin` (while still allowing legitimate non-browser clients that omit `Origin`).
+4. **Failure isolation**: Probe and connect to each backend independently so one restarting or going down never breaks tool listing or calls for the other.
+5. **Safe error reporting**: Map common backend business errors (such as note not found or invalid arguments) to fixed public error messages so the model can self-correct, and return a generic failure for unknown errors—never forward raw backend errors (which might contain auth headers, secrets, request parameters, note contents, or stack traces).
+6. **Keep a rollback path**: If I already have a Cloudflare Tunnel pointing to an older MCP server, keep the old config as a rollback option and wait for my approval after local tests pass before switching live traffic.
 
-- Requests with missing certs, forged certs, or the wrong email all returned 401; wrong `Host` headers returned 403
-- The tool list stayed at 16 tools (12 Obsidian + 4 memory)
-- Calling a hidden memory deletion tool directly was blocked
-- Simulating an Obsidian outage still returned the memory tools normally
+### Step 4: Acceptance tests (write and run automated tests)
+- **Local auth & origin tests** (using self-signed test certs): missing pass, forged signature, wrong `iss`, another app's `aud` from the same team, missing `exp`, expired token, future `nbf`, unknown `kid`, and wrong email all return `401`; simulate key rotation and verify a newly valid `kid` succeeds; wrong `Host` or "valid `Host` + untrusted `Origin`" return `403`; verify production config rejects test keys.
+- **Pre-cutover listener & planned route check**: Verify the gateway and any TCP backend services listen on loopback only (not LAN; for pure stdio backends, verify they open no listening socket), and present the planned Tunnel route change scoped only to this MCP hostname / path—**wait for my approval before applying the switch**.
+- **Allowlist, isolation & error redaction**: Confirm `tools/list` shows only approved tools and direct calls to hidden delete/export tools are blocked; if multiple backends exist, simulate one going offline and verify the other still works; simulate an unknown backend error containing a sensitive string and verify it is not leaked.
+- **Local round-trip & exact cleanup**: Save a random test string via `memory_save`, record the returned entry ID, read it back via `memory_smart_search`, then delete that exact ID locally (**do not** add delete tools back to the public allowlist for cleanup).
+- **Post-cutover edge check (negative + positive)**: After I approve switching traffic, verify the Tunnel route for this MCP hostname / path points only to the new gateway; send an unauthenticated request to the public MCP URL and confirm Cloudflare edge returns `401` with `WWW-Authenticate` (not a `302` redirect to an HTML login page) and `/.well-known/oauth-authorization-server` works; then have me log in from the target client (Claude.ai / ChatGPT) and list tools—for read-only verification, create a fresh random test memory locally (recording its ID) and confirm `memory_smart_search` returns that string; for full read/write verification, have the client run `memory_save` first and then search it back; in both cases delete that exact ID locally afterward and record each client's result separately before calling it done.
 
-Next I ran a local round-trip through the gateway, writing and reading back random test strings for both a memory and a note, then deleting them
-
-Once local checks passed, I pointed the Cloudflare Tunnel at the gateway's port and reconnected on claude.ai. If anything broke, pointing the tunnel back to the original Obsidian MCP port was all it would take to roll back
-
-In a claude.ai chat, I asked Claude to save a test string and it called `memory_save`, then asked it to search for a keyword and `memory_smart_search` returned that entry as the first result. Afterward I deleted the test entry locally
-
-Terminal coding agents and Claude on the web now see the same Obsidian vault and the same agentmemory (Mnemopi for omp's automatic recall still lives only in the terminal). I haven't tested the new gateway from the mobile apps or ChatGPT yet
-
-One thing I have to keep in mind is that web AI can search all memories, which inevitably contain local paths and internal URLs. I thought about it and accepted that tradeoff; an allowlist stops dangerous actions, not reading
-
-I originally wrote the gateway just to avoid managing a second MCP URL, though once it was running, the more useful part turned out to be having a filtering layer in front to strip out tools the web shouldn't touch and noise I don't need
+### Workflow
+Finish Step 1 (local inspection and parameter confirmation) first, share a short implementation plan and planned file paths, and wait for my go-ahead before writing code.
+```
 
 ## References
 
