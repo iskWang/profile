@@ -15,16 +15,55 @@ test('buildProfilePageJsonLd produces unified Person entity with sameAs and know
     url: 'https://joshwang.dev/zh-tw',
     description: 'Software developer profile',
     skillsData: { frontend: ['TypeScript'], devops: ['Cloudflare (Workers', 'Access)'] },
-    dateModified: '2026-12-05',
+    dateModified: '2026-12-05T08:30:00+08:00',
   });
   expect(doc['@type']).toBe('ProfilePage');
   expect(doc.url).toBe('https://joshwang.dev/zh-tw');
   expect(doc.inLanguage).toBe('zh-TW');
-  expect(doc.dateModified).toBe('2026-12-05');
+  expect(doc.dateModified).toBe('2026-12-05T08:30:00+08:00');
   expect(doc.mainEntity['@id']).toBe(PERSON_ID);
   expect(doc.mainEntity.url).toBe('https://joshwang.dev');
   expect(doc.mainEntity.homeLocation).toEqual({ '@type': 'Place', name: 'Taipei, Taiwan' });
   expect(doc.mainEntity.knowsAbout).toEqual(['TypeScript', 'Cloudflare (Workers, Access)']);
   expect(doc.mainEntity.sameAs).toEqual([...PERSON_SAME_AS]);
   expect(PERSON_AUTHOR['@id']).toBe(PERSON_ID);
+});
+
+test('buildProfilePageJsonLd omits dateModified when unknown and validates explicit ISO 8601 datetime', () => {
+  const omitted = buildProfilePageJsonLd({
+    inLanguage: 'zh-TW',
+    url: 'https://joshwang.dev/zh-tw',
+    description: 'Software developer profile',
+    skillsData: { frontend: ['TypeScript'] },
+  });
+  expect('dateModified' in omitted).toBe(false);
+
+  const withMillisAndSpace = buildProfilePageJsonLd({
+    inLanguage: 'en',
+    url: 'https://joshwang.dev/en',
+    description: 'Software developer profile',
+    skillsData: { frontend: ['TypeScript'] },
+    dateModified: ' 2026-12-05T08:30:00.123Z ',
+  });
+  expect(withMillisAndSpace.dateModified).toBe('2026-12-05T08:30:00.123Z');
+
+  for (const invalid of [
+    '',
+    'bad',
+    '2026-12-05',
+    '2026-12-05T08:30:00',
+    '2026-02-30T00:00:00Z',
+    '2026-12-05T25:00:00Z',
+    '2026-12-05T08:30:00+24:00',
+  ]) {
+    expect(() =>
+      buildProfilePageJsonLd({
+        inLanguage: 'en',
+        url: 'https://joshwang.dev/en',
+        description: 'Software developer profile',
+        skillsData: { frontend: ['TypeScript'] },
+        dateModified: invalid,
+      }),
+    ).toThrow();
+  }
 });
