@@ -40,8 +40,21 @@ export function normalizeSkills(skillsData: Record<string, string[]>): string[] 
   return [...new Set(result)];
 }
 
+const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const ISO_DATETIME_WITH_TZ_PATTERN =
   /^(\d{4})-(\d{2})-(\d{2})T([01]\d|2[0-3]):([0-5]\d):([0-5]\d)(?:\.\d+)?(Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/;
+
+function assertValidCalendarDate(year: number, month: number, day: number, raw: string) {
+  const check = new Date(0);
+  check.setUTCFullYear(year, month - 1, day);
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day
+  ) {
+    throw new Error(`Invalid calendar date: ${JSON.stringify(raw)}`);
+  }
+}
 
 function validateIsoDateTime(value: string): string {
   const trimmed = value.trim();
@@ -49,18 +62,18 @@ function validateIsoDateTime(value: string): string {
   if (!match) {
     throw new Error(`Invalid ISO 8601 datetime with timezone: ${JSON.stringify(value)}`);
   }
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
-  const check = new Date(Date.UTC(year, month - 1, day));
-  if (
-    check.getUTCFullYear() !== year ||
-    check.getUTCMonth() !== month - 1 ||
-    check.getUTCDate() !== day
-  ) {
-    throw new Error(`Invalid calendar date in ISO 8601 datetime: ${JSON.stringify(value)}`);
-  }
+  assertValidCalendarDate(Number(match[1]), Number(match[2]), Number(match[3]), value);
   return trimmed;
+}
+
+export function toTaipeiIsoDateTime(value: string): string {
+  const trimmed = value.trim();
+  const dateOnly = DATE_ONLY_PATTERN.exec(trimmed);
+  if (dateOnly) {
+    assertValidCalendarDate(Number(dateOnly[1]), Number(dateOnly[2]), Number(dateOnly[3]), value);
+    return `${trimmed}T00:00:00+08:00`;
+  }
+  return validateIsoDateTime(trimmed);
 }
 
 export function buildProfilePageJsonLd({

@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { buildProfilePageJsonLd, normalizeSkills, PERSON_AUTHOR, PERSON_ID, PERSON_SAME_AS } from './schema.ts';
+import { buildProfilePageJsonLd, normalizeSkills, PERSON_AUTHOR, PERSON_ID, PERSON_SAME_AS, toTaipeiIsoDateTime } from './schema.ts';
 
 test('normalizeSkills rejoins parenthetical skill fragments and deduplicates', () => {
   const skills = normalizeSkills({
@@ -65,5 +65,18 @@ test('buildProfilePageJsonLd omits dateModified when unknown and validates expli
         dateModified: invalid,
       }),
     ).toThrow();
+  }
+});
+
+test('toTaipeiIsoDateTime expands date-only values to +08:00 midnight and validates inputs', () => {
+  expect(toTaipeiIsoDateTime('2026-11-03')).toBe('2026-11-03T00:00:00+08:00');
+  expect(toTaipeiIsoDateTime(' 2024-02-29 ')).toBe('2024-02-29T00:00:00+08:00');
+  expect(toTaipeiIsoDateTime('0099-01-01')).toBe('0099-01-01T00:00:00+08:00');
+  expect(toTaipeiIsoDateTime('0099-01-01T00:00:00Z')).toBe('0099-01-01T00:00:00Z');
+  expect(toTaipeiIsoDateTime('2026-11-03T10:15:00+08:00')).toBe('2026-11-03T10:15:00+08:00');
+  expect(toTaipeiIsoDateTime('2026-11-03T02:15:00Z')).toBe('2026-11-03T02:15:00Z');
+
+  for (const invalid of ['', 'bad', '0099-02-29', '2026-02-30', '2023-02-29', '2026-11-03T00:00:00', '2026-11-03T25:00:00+08:00']) {
+    expect(() => toTaipeiIsoDateTime(invalid)).toThrow();
   }
 });

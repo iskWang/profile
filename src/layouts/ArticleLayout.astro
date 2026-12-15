@@ -6,7 +6,7 @@ import Footer from '../components/Footer/Footer.jsx';
 import ShareImage from '../components/ShareImage.astro';
 import TitleText from '../components/TitleText.astro';
 import { shareImagePath } from '../constants/share-cards';
-import { PERSON_AUTHOR } from '../constants/schema';
+import { PERSON_AUTHOR, toTaipeiIsoDateTime } from '../constants/schema';
 
 interface Props { post: CollectionEntry<'blog'> }
 const { post } = Astro.props;
@@ -33,6 +33,8 @@ const sections = headings.filter(heading => heading.depth === 2);
 const formatDate = (date: string) => new Intl.DateTimeFormat(locale, {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
 }).format(new Date(date));
+const publishedDateTime = toTaipeiIsoDateTime(post.data.date);
+const modifiedDateTime = post.data.updated ? toTaipeiIsoDateTime(post.data.updated) : undefined;
 const labels = isZh ? {
   back: '回到文章列表', information: '文章資訊', published: '發表於', updated: '更新於',
   topics: '文章主題', notes: '文章說明', adapted: '改寫自', translation: '本文由機器輔助翻譯。',
@@ -62,8 +64,8 @@ const labels = isZh ? {
   <meta slot="head" property="og:title" content={post.data.title} />
   <meta slot="head" property="og:description" content={post.data.summary} />
   <ShareImage slot="head" url={image} title={post.data.title} />
-  <meta slot="head" property="article:published_time" content={post.data.date} />
-  {post.data.updated && <meta slot="head" property="article:modified_time" content={post.data.updated} />}
+  <meta slot="head" property="article:published_time" content={publishedDateTime} />
+  {modifiedDateTime && <meta slot="head" property="article:modified_time" content={modifiedDateTime} />}
   {post.data.topics.map(topic => <meta slot="head" property="article:tag" content={topic} />)}
   <meta slot="head" name="twitter:title" content={post.data.title} />
   <meta slot="head" name="twitter:description" content={post.data.summary} />
@@ -72,8 +74,8 @@ const labels = isZh ? {
     '@type': 'BlogPosting',
     headline: post.data.title,
     description: post.data.summary,
-    datePublished: post.data.date,
-    ...(post.data.updated ? { dateModified: post.data.updated } : {}),
+    datePublished: publishedDateTime,
+    ...(modifiedDateTime ? { dateModified: modifiedDateTime } : {}),
     inLanguage: locale,
     url: `https://joshwang.dev/${prefix}/blog/${slug}`,
     mainEntityOfPage: `https://joshwang.dev/${prefix}/blog/${slug}`,
