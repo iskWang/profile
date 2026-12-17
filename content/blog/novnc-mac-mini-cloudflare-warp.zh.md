@@ -43,7 +43,7 @@ origin: original
 - **Cloudflare Access 原生瀏覽器 VNC**：免架容器，但需要綁公開子網域，且與 macOS 的相容性較挑剔
 - **Apache Guacamole**：企業級老牌開源方案，支援 VNC、SSH 與 2FA
 
-但在做完一輪架構與資安審查後，我發現對單人自用加上既有 WARP 私網來說，Guacamole 反而過重，它強制要養一顆資料庫，還多一層獨立帳號密碼，如果為了防繞過再動到 macOS 底層防火牆去鎖 Port，日後又容易跟容器網段互相干擾
+但在做完一輪架構與資安審查後，我發現對單人自用加上既有 WARP 私網來說，Guacamole 反而過重，它多了一層獨立帳號密碼，若要用網頁管理與 2FA 通常還得再養一顆資料庫，如果為了防繞過再動到 macOS 底層防火牆去鎖 Port，日後又容易跟容器網段互相干擾
 
 最後收斂出來的架構，簡單到一眼就能審計完：
 
@@ -103,5 +103,5 @@ origin: original
 3. 驗證：
    - 確認容器內連 host.docker.internal:5900 能收到 macOS 的 RFB 握手回應
    - 確認 https://<LAN_IP>:6080/ 回傳含 vnc.html 跳轉的 HTML 且 /vnc.html 回傳 HTTP 200，純 HTTP 連線會被拒絕
-   - 完成後回報可直接在瀏覽器開啟的 https://<LAN_IP>:6080/ 網址，並提醒我首次開啟時在瀏覽器放行自簽憑證、遠端用完按 Control + Command + Q 鎖屏
+   - 完成後回報可直接在瀏覽器開啟的 https://<LAN_IP>:6080/ 網址，請我透過 WARP 實測登入與操作畫面（首次開啟需放行自簽憑證），並提醒我遠端用完按 Control + Command + Q 鎖屏
 ```

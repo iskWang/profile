@@ -44,7 +44,7 @@ Once I decided to rely on macOS built-in Screen Sharing (zero third-party remote
 - **Cloudflare Access browser-rendered VNC**: No container to run, but requires a public subdomain and can be finicky with Apple's VNC dialect.
 - **Apache Guacamole**: Battle-tested enterprise gateway supporting VNC, SSH, and 2FA.
 
-After an architecture and security review, Guacamole still felt heavy for a single-user setup already behind WARP. It requires maintaining a PostgreSQL database and an extra login layer, and locking down port 5900 with macOS `pf` firewall rules risks clashing with container networking later.
+After an architecture and security review, Guacamole still felt heavy for a single-user setup already behind WARP. It adds an extra web login layer, typically pairs with a database (such as PostgreSQL) for web UI management and 2FA, and locking down port 5900 with macOS `pf` firewall rules risks clashing with container networking later.
 
 What remained was simple enough to audit in a single glance:
 
@@ -104,5 +104,5 @@ Please set up a minimal, private-only browser remote desktop on this Mac mini (a
 3. Verification:
    - Confirm the container reaches host.docker.internal:5900 and receives the macOS RFB banner.
    - Confirm https://<LAN_IP>:6080/ returns the HTML redirect to vnc.html, /vnc.html returns HTTP 200, and plain HTTP is rejected.
-   - Report the https://<LAN_IP>:6080/ URL, and remind me to accept the self-signed certificate on first visit and press Control + Command + Q to lock the screen when finished.
+   - Report the https://<LAN_IP>:6080/ URL, ask me to verify an end-to-end browser login and desktop session over WARP (accepting the self-signed certificate on first visit), and remind me to press Control + Command + Q to lock the screen when finished.
 ```
