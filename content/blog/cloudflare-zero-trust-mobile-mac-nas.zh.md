@@ -251,7 +251,7 @@ Tunnel 顯示 `Healthy` 只代表主機連上 Cloudflare，還得決定哪些流
 4. **對齊 Split Tunnels**：前往 **Zero Trust > Team & Resources > Devices > Device profiles > General profiles > Configure > Split Tunnels > Manage**
    - 預設的 Exclude 模式會自動排除 `192.168.0.0/16`、`10.0.0.0/8` 等私有網段，不調整的話手機流量永遠進不了 Tunnel
    - 如果希望只有指定內網 IP 流量走 Tunnel、其他 IP 流量直連：改用 **Include 模式**並加入家中網段與必要 Zero Trust 網域（注意：**Split Tunnels 僅控制 IP 流量，DNS 查詢預設仍會經過 Cloudflare Gateway 並受 DNS 政策過濾**，除非另外設定 Local Domain Fallback）
-   - 如果維持 **Exclude 模式**（同時對外上網過濾）：請**先刪除**預設的 `192.168.0.0/16` 排除項目，再**重新加回扣除家中 `/24` 之後的其餘 CIDR 網段**，這樣既能讓家中網段進入 Tunnel，也不會影響外地飯店 Wi-Fi 或公司本機印表機
+   - 如果維持 **Exclude 模式**（同時對外上網過濾）：請**先刪除**預設的 `192.168.0.0/16` 排除項目，再**重新加回扣除家中 `/24` 之後的其餘 CIDR 網段**，這樣可降低與外地飯店 Wi-Fi 或公司本機印表機衝突的風險（若外地網路剛好與家中 `/24` 重疊，目的 IP 仍會被導入 Tunnel 而無法連到當地資源，建議家中盡量選用較不常見的私有子網）
 
 #### 方式 B：Published Application（綁定自己的網域）
 

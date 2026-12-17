@@ -248,7 +248,7 @@ A `Healthy` tunnel alone does not route traffic. Always configure access restric
 4. **Align Split Tunnels**: Go to **Zero Trust > Team & Resources > Devices > Device profiles > General profiles > Configure > Split Tunnels > Manage**.
    - Default **Exclude** mode excludes RFC1918 ranges like `192.168.0.0/16` and `10.0.0.0/8`.
    - For VPN-only IP routing, switch to **Include** mode and add your home CIDR plus required Zero Trust domains (note: **Split Tunnels only controls IP traffic; DNS queries still go through Cloudflare Gateway** unless configured in Local Domain Fallback).
-   - If staying in **Exclude** mode, **first delete** the default `192.168.0.0/16` exclude entry, then **re-add the remaining non-home CIDR ranges** (leaving out only your home `/24`), so your home LAN enters the tunnel without breaking hotel Wi-Fi or office printers.
+   - If staying in **Exclude** mode, **first delete** the default `192.168.0.0/16` exclude entry, then **re-add the remaining non-home CIDR ranges** (leaving out only your home `/24`). This reduces conflicts with other private networks such as hotel Wi-Fi or office printers, though if a remote network happens to overlap with your exact home `/24`, traffic to that subnet will still route into the tunnel (using a less common home subnet helps avoid overlap).
 
 #### Option B: Published Application (Custom Domain via Browser)
 
