@@ -6,7 +6,7 @@ This is the shared project guide. Root `AGENTS.md` and `CLAUDE.md` are regular t
 
 - Blog posts: `content/blog/<kebab-slug>.{zh,en}.md` (images under `public/blog/assets/<kebab-slug>/`)
 - Writing style (local-only): `.agent/personal-writing-style.md`
-- Resume sources: `content/resume.{zh,en}.md` → `bun scripts/resume-content.mjs` (updates `src/generated/content.js`, `public/resume.{zh,en}.md`, `public/llms.txt`)
+- Resume sources: `content/resume.{zh,en}.md` → `bun scripts/resume-content.mjs` (generates gitignored `src/generated/content.js`, `public/resume.{zh,en}.md`, `public/llms.txt` during `dev` / `build`)
 - Fast blog validation: `bun scripts/validate-blog-content.mjs`
 - Full tests & build: `bun test` and `bun run build`
 
@@ -22,7 +22,7 @@ This is the shared project guide. Root `AGENTS.md` and `CLAUDE.md` are regular t
 
 ## Content changes
 
-- Edit resume content in `content/resume.zh.md` and `content/resume.en.md`, then run `bun scripts/resume-content.mjs` (or `bun run generate-resume-content`). The generator owns `src/generated/content.js`, public Markdown resumes, and `public/llms.txt`.
+- Edit resume content in `content/resume.zh.md` and `content/resume.en.md`, then run `bun scripts/resume-content.mjs` (or `bun run generate-resume-content`). The generator owns `src/generated/content.js`, public Markdown resumes, and `public/llms.txt` (all gitignored and rebuilt automatically by `bun run dev` and `bun run build`).
 - For blog copyediting or tone rewrites on existing posts (`content/blog/<slug>.{zh,en}.md`), read `.agent/personal-writing-style.md` first; keep `summary` ≤ 200 characters, preserve frontmatter/wikilinks, and sync `.zh.md` and `.en.md` (`translation: machine-assisted` stays on `.en.md` only). Skip scanning unrelated posts or reading schema files unless needed.
 - For new blog posts, new markup patterns, or schema/validation changes, also read `content/blog/_TEMPLATE.md`, `src/content.config.ts`, and `scripts/blog-content-rules.mjs`.
 - For blog post images, store assets under `public/blog/assets/<kebab-slug>/`, preserve original source photos (e.g., `.jpg` / `.png`) in that directory, and reference resized `.webp` derivatives in article Markdown/HTML. Size `.webp` images to fit the rendered container at ~2x display density (e.g., `720×960` for 3:4 `.post-ig-card` carousel slides at `19.5rem` / `312px` width; `~700px` max width for `22rem` `.post-figure--portrait`; `~1344px` max width for `42rem` standard `.post-figure`), and set matching `width` and `height` attributes on `<img>`.
