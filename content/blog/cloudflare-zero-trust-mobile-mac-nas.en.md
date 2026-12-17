@@ -248,12 +248,12 @@ A `Healthy` tunnel alone does not route traffic. Always configure access restric
 4. **Align Split Tunnels**: Go to **Zero Trust > Team & Resources > Devices > Device profiles > General profiles > Configure > Split Tunnels > Manage**.
    - Default **Exclude** mode excludes RFC1918 ranges like `192.168.0.0/16` and `10.0.0.0/8`.
    - For VPN-only IP routing, switch to **Include** mode and add your home CIDR plus required Zero Trust domains (note: **Split Tunnels only controls IP traffic; DNS queries still go through Cloudflare Gateway** unless configured in Local Domain Fallback).
-   - If staying in **Exclude** mode, carve out only your specific `/24` home subnet rather than deleting all of `192.168.0.0/16`, avoiding conflicts with hotel Wi-Fi or office printers.
+   - If staying in **Exclude** mode, **first delete** the default `192.168.0.0/16` exclude entry, then **re-add the remaining non-home CIDR ranges** (leaving out only your home `/24`), so your home LAN enters the tunnel without breaking hotel Wi-Fi or office printers.
 
 #### Option B: Published Application (Custom Domain via Browser)
 
 1. **Create the Access Application First**: Under **Zero Trust > Access controls > Applications**, create a **Self-hosted** application for `nas.example.com` with a **Reusable Access Policy** allowing only your email.
-2. **Publish the Route Second**: Go to **Networking > Tunnels** > your tunnel > **Routes > Add route > Published application**, map `nas.example.com` to `http://192.168.1.10:5000`, enable **Protect with Access** where available, and optionally validate Cloudflare Access JWTs on the origin.
+2. **Publish the Route Second with Token Validation**: Go to **Networking > Tunnels** > your tunnel > **Routes > Add route > Published application**, map `nas.example.com` to `http://192.168.1.10:5000`, and **enable `Protect with Access`** (so `cloudflared` validates the Access token) or validate the Cloudflare Access JWT on your origin service—at least one of these is required to prevent misconfiguration from bypassing Access.
 
 ### End-to-End Verification
 
@@ -297,14 +297,14 @@ You are a senior network and security engineer. Guide me step-by-step through se
 4. **Cloudflare One invariants**:
    - Mobile client is **Cloudflare One Agent** (never legacy `1.1.1.1`).
    - Always use **Reusable Access Policies** (never legacy app-scoped policies).
-   - **Access before Publish**: for Published Applications, create the Self-hosted Access Application + Reusable Policy BEFORE adding the Published application route.
-   - **Policy before Route**: for Private Network CIDR, verify Gateway **Proxy (TCP/UDP)** and **Gateway with WARP (Traffic and DNS)** mode, create least-privilege **Gateway Network Policies** BEFORE creating the Tunnel CIDR route and Split Tunnels, and note that Split Tunnels controls IP traffic while DNS still routes through Gateway unless Local Domain Fallback is set.
+   - **Access before Publish + Token Validation**: for Published Applications, create the Self-hosted Access Application + Reusable Policy BEFORE adding the Published application route, and **require** either `Protect with Access` on the route or Cloudflare Access JWT validation on the origin (at least one is mandatory).
+   - **Policy before Route**: for Private Network CIDR, verify Gateway **Proxy (TCP/UDP)** and **Gateway with WARP (Traffic and DNS)** mode, create least-privilege **Gateway Network Policies** BEFORE creating the Tunnel CIDR route and Split Tunnels; in Exclude mode, first delete the default `192.168.0.0/16` entry and re-add the remaining non-home CIDRs, and note that Split Tunnels controls IP traffic while DNS still routes through Gateway unless Local Domain Fallback is set.
 
 ## 1. Phased Execution (Verify Each Phase Before Proceeding)
 - **Phase 1**: Zero Trust Free org + Team Name, One-time PIN IdP, Device enrollment permissions.
 - **Phase 2**: Mobile Cloudflare One Agent enrollment (iOS example + Android support), optional root CA from `Traffic controls > Traffic settings > Inspection certificates` (Available/In-Use) + device trust + `TLS decryption`, verify Devices list & DNS logs, add DNS threat-blocking policy.
 - **Phase 3**: Create Remotely-Managed Tunnel, deploy on Mac mini (`cloudflared` via Homebrew + single `&&` chain `read -rs`) and/or NAS (`cloudflare/cloudflared:latest` Docker Compose + `chmod 600 .env`), verify `Healthy`.
-- **Phase 4**: Private Network CIDR (Proxy/mode precheck → Gateway Network Policy → Tunnel CIDR route → Split Tunnels alignment) and/or Published Application (Self-hosted Access App + Reusable Policy → Published application route).
+- **Phase 4**: Private Network CIDR (Proxy/mode precheck → Gateway Network Policy → Tunnel CIDR route → Split Tunnels alignment, deleting `192.168.0.0/16` and re-adding remaining non-home CIDRs if in Exclude mode) and/or Published Application (Self-hosted Access App + Reusable Policy → Published application route with `Protect with Access` or origin JWT validation).
 - **Phase 5**: End-to-end test over cellular 4G/5G (Wi-Fi off) for both authorized access and unauthorized denial, plus troubleshooting summary.
 
 ## 2. Official Reference URLs

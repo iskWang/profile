@@ -251,14 +251,14 @@ Tunnel 顯示 `Healthy` 只代表主機連上 Cloudflare，還得決定哪些流
 4. **對齊 Split Tunnels**：前往 **Zero Trust > Team & Resources > Devices > Device profiles > General profiles > Configure > Split Tunnels > Manage**
    - 預設的 Exclude 模式會自動排除 `192.168.0.0/16`、`10.0.0.0/8` 等私有網段，不調整的話手機流量永遠進不了 Tunnel
    - 如果希望只有指定內網 IP 流量走 Tunnel、其他 IP 流量直連：改用 **Include 模式**並加入家中網段與必要 Zero Trust 網域（注意：**Split Tunnels 僅控制 IP 流量，DNS 查詢預設仍會經過 Cloudflare Gateway 並受 DNS 政策過濾**，除非另外設定 Local Domain Fallback）
-   - 如果維持 **Exclude 模式**（同時對外上網過濾）：請精準避開家中使用的 `/24` 子網，不要直接刪掉整個 `192.168.0.0/16`，以免影響外地飯店 Wi-Fi 或公司本機印表機
+   - 如果維持 **Exclude 模式**（同時對外上網過濾）：請**先刪除**預設的 `192.168.0.0/16` 排除項目，再**重新加回扣除家中 `/24` 之後的其餘 CIDR 網段**，這樣既能讓家中網段進入 Tunnel，也不會影響外地飯店 Wi-Fi 或公司本機印表機
 
 #### 方式 B：Published Application（綁定自己的網域）
 
 適合把 NAS 網頁版綁成 `https://nas.example.com`（前提是網域已託管在 Cloudflare DNS）：
 
 1. **先建立 Cloudflare Access 應用程式（先建門鎖再開門）**：Published Application 一旦發布即對外公開，請**先**到 **Zero Trust > Access controls > Applications** 新增 **Self-hosted** 應用程式保護 `nas.example.com`，並綁定 **Reusable Access Policy**（只允許自己的 Email 登入）
-2. **再發布 Tunnel 路由**：前往 **Networking > Tunnels** → 選取 Tunnel → **Routes > Add route > Published application**，填入子網域與內網 Service URL（像是 `http://192.168.1.10:5000`），若有 **Protect with Access** 選項建議一併啟用，進階環境也可在來源端驗證 Cloudflare Access JWT
+2. **再發布 Tunnel 路由並啟用 Token 驗證**：前往 **Networking > Tunnels** → 選取 Tunnel → **Routes > Add route > Published application**，填入子網域與內網 Service URL（像是 `http://192.168.1.10:5000`），**務必啟用 `Protect with Access`**（讓 `cloudflared` 自動驗證 Access token），或改由來源端服務自行驗證 Cloudflare Access JWT，兩者須至少落實其一，避免網路或 DNS 設定失誤時請求直接繞過 Access 抵達來源服務
 
 ### 端到端實測驗證
 
@@ -303,11 +303,11 @@ Tunnel 顯示 `Healthy` 只代表主機連上 Cloudflare，還得決定哪些流
 4. **Cloudflare One 必守規格**：
    - 手機端一律使用 **Cloudflare One Agent**（不可使用已淘汰的舊版 `1.1.1.1`）
    - Access 政策一律建立 **Reusable Policy**，不可使用 legacy app-scoped policy
-   - **先建 Access、再發布路由**：若使用 Published Application，**必須先完成 Self-hosted Access Application 與 Reusable Policy 設定，再新增 Published application route**（並視情況啟用 Protect with Access / 來源端驗證 JWT），絕不可在未設 Access 前就先公開服務
+   - **先建 Access、再發布路由並驗證 Token**：若使用 Published Application，**必須先完成 Self-hosted Access Application 與 Reusable Policy 設定，再新增 Published application route**，且**必須啟用 `Protect with Access` 或在來源端驗證 Cloudflare Access JWT**（兩者至少落實其一），絕不可在未設 Access 或無 token 驗證下公開服務
    - **Private Network CIDR 先設權限再開路由**：
      - 確認 Gateway **Proxy（TCP / UDP）** 已啟用，且 Device Profile 為 **Gateway with WARP（Traffic and DNS）** 模式
      - **先**建立 **Gateway Network Policy** 限制特定使用者／裝置才可存取目標 CIDR/Port（預設所有已註冊裝置皆可存取路由 CIDR），**再**建立 Tunnel CIDR 路由與開啟 Split Tunnels
-     - 對齊 **Split Tunnels**（純內網 IP 存取可用 Include 模式，並需說明 Split Tunnels 僅控制 IP 流量、DNS 查詢預設仍經 Gateway 過濾，若維持 Exclude 模式，應精準避開家中子網，避免直接刪掉整個 `192.168.0.0/16`）
+     - 對齊 **Split Tunnels**（純內網 IP 存取可用 Include 模式，並需說明 Split Tunnels 僅控制 IP 流量、DNS 查詢預設仍經 Gateway 過濾，若維持 Exclude 模式，須**先刪除**涵蓋家中子網的 `192.168.0.0/16` 排除項目，再**重新加回扣除家中子網的其餘 CIDR**）
 
 ## 1. 分階段執行流程（每完成一階段請驗收後再往下）
 
@@ -336,10 +336,10 @@ Tunnel 顯示 `Healthy` 只代表主機連上 Cloudflare，還得決定哪些流
   1. 確認 **Traffic controls > Traffic settings > Proxy**（TCP/UDP）已開啟，且 Device Profile 為 **Gateway with WARP（Traffic and DNS）** 模式
   2. **先**在 **Traffic controls > Firewall policies > Network** 建立最小權限的放行／封鎖規則，避免設定空窗期整個 CIDR 對全組織裝置無條件開放
   3. **再**到 **Networking > Routes** 建立 `Tunnel CIDR` 路由
-  4. 最後對齊 **Device profiles > Split Tunnels**（Include 模式僅讓指定 IP 流量進 Tunnel、DNS 仍經 Gateway，或精準調整 Exclude 網段）
+  4. 最後對齊 **Device profiles > Split Tunnels**（Include 模式僅讓指定 IP 流量進 Tunnel、DNS 仍經 Gateway，若維持 Exclude 模式則先刪除原 `192.168.0.0/16` 排除規則再重新加回扣除家中子網的其餘 CIDR）
 - **若選 Published Application**：
   1. **先**在 **Access controls > Applications** 建立 **Self-hosted Access Application** 並綁定 **Reusable Allow Policy**
-  2. **再**到 **Networking > Tunnels > Routes** 新增 Published application route（必要時啟用 Protect with Access 或在來源端驗證 JWT）
+  2. **再**到 **Networking > Tunnels > Routes** 新增 Published application route，並**務必啟用 `Protect with Access`** 或於來源端驗證 Cloudflare Access JWT（兩者至少落實其一）
 
 ### Phase 5：端到端實測與收尾清單
 - 引導我將手機 **關閉 Wi-Fi 改用 4G/5G**，實測存取 Mac mini / NAS 目標服務（並測試未授權帳號應被阻擋）
