@@ -44,6 +44,12 @@ node_modules/
 # Astro build cache
 .astro/
 
+# Generated content artifacts (rebuilt by bun run generate-resume-content / dev / build)
+src/generated/
+public/llms.txt
+public/resume.zh.md
+public/resume.en.md
+
 # Wrangler local dev state
 .wrangler/
 
