@@ -1,7 +1,7 @@
 ---
 schema: blog-post
 lang: zh
-title: 為什麼我不用 TailRemote，改用極簡 noVNC 與 Cloudflare WARP 連回 Mac mini
+title: 不用 TailRemote 用 noVNC + Cloudflare 也能安全連回家
 date: 2026-12-17
 summary: 看完爆紅的 TailRemote 後，考量資安成熟度與既有 Cloudflare WARP 私網環境，最後改用 macOS 內建螢幕共享搭配單一極簡 HTTPS noVNC 容器，整理選型取捨、踩坑與給 Agent 照做的 Prompt
 topics:

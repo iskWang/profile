@@ -1,7 +1,7 @@
 ---
 schema: blog-post
 lang: en
-title: Why I Skipped TailRemote for a Minimal noVNC Setup Over Cloudflare WARP on Mac mini
+title: "Skip TailRemote: Safe Home Mac mini Access with noVNC and Cloudflare"
 date: 2026-12-17
 summary: After evaluating TailRemote, I chose macOS built-in Screen Sharing with a single minimal HTTPS noVNC container over Cloudflare WARP for maturity and simplicity, plus an Agent prompt to reproduce it
 topics:
