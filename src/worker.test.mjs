@@ -1,12 +1,9 @@
-import { describe, expect, test, beforeAll } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 import worker from './worker.js';
 
-beforeAll(() => {
-  // Cloudflare Workers runtime provides `caches`; Bun's test runtime does not.
-  globalThis.caches = { default: { delete: async () => true } };
-});
-
 const LLMS_BODY = '# Josh Wang — Resume\n';
+const SITE_URL = 'https://joshwang.dev';
+const LEGACY_SITE_URL = 'https://profile.joshwang.dev';
 
 function makeAssets(routes) {
   const calls = [];
@@ -23,17 +20,35 @@ function makeAssets(routes) {
 }
 
 function makeEnv(routes = {}) {
-  return { SITE_URL: 'https://joshwang.dev', ASSETS: makeAssets(routes) };
+  return { SITE_URL, ASSETS: makeAssets(routes) };
 }
 
-const req = (path, headers = {}) => new Request(`https://joshwang.dev${path}`, { headers });
+const req = (path, headers = {}) => new Request(`${SITE_URL}${path}`, { headers });
 
 describe('worker routing', () => {
   test('redirects the legacy hostname to the canonical domain', async () => {
     const env = makeEnv();
-    const response = await worker.fetch(new Request('https://profile.joshwang.dev/blog/x?y=1'), env);
+    const response = await worker.fetch(new Request(`${LEGACY_SITE_URL}/blog/x?y=1`), env);
     expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe('https://joshwang.dev/blog/x?y=1');
+    expect(response.headers.get('Location')).toBe(`${SITE_URL}/blog/x?y=1`);
+  });
+
+  test('collapses legacy hostname + legacy path/query into a single 301 hop', async () => {
+    const env = makeEnv();
+    for (const [from, to] of [
+      ['/?lang=zh', '/zh-tw'],
+      ['/?lang=en', '/en'],
+      ['/?lang=fr', '/?lang=fr'],
+      ['/deck', '/slides'],
+      ['/deck/', '/slides'],
+      ['/deck/index.html', '/slides'],
+      ['/sitemap-index.xml', '/sitemap.xml'],
+      ['/sitemap-0.xml', '/sitemap.xml'],
+    ]) {
+      const response = await worker.fetch(new Request(`${LEGACY_SITE_URL}${from}`), env);
+      expect(response.status).toBe(301);
+      expect(response.headers.get('Location')).toBe(`${SITE_URL}${to}`);
+    }
   });
 
   test('serves llms.txt for Accept: text/markdown on / without redirecting first', async () => {
@@ -114,10 +129,17 @@ describe('worker routing', () => {
     expect(links).toContain('<https://joshwang.dev/.well-known/api-catalog>; rel="api-catalog"');
   });
 
-  test('adds charset=utf-8 to non-HTML text responses', async () => {
-    const env = makeEnv({ '/robots.txt': () => new Response('User-agent: *', { status: 200, headers: { 'Content-Type': 'text/plain' } }) });
-    const response = await worker.fetch(req('/robots.txt'), env);
-    expect(response.headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+  test('adds charset=utf-8 to text responses including HTML, /slides, and mixed-case media types', async () => {
+    const env = makeEnv({
+      '/robots.txt': () => new Response('User-agent: *', { status: 200, headers: { 'Content-Type': 'text/plain' } }),
+      '/zh-tw': () => new Response('<html></html>', { status: 200, headers: { 'Content-Type': 'text/html' } }),
+      '/en': () => new Response('<html></html>', { status: 200, headers: { 'Content-Type': 'text/html; CHARSET=UTF-8' } }),
+      '/slides': () => new Response('<html>deck</html>', { status: 200, headers: { 'Content-Type': 'Text/HTML' } }),
+    });
+    expect((await worker.fetch(req('/robots.txt'), env)).headers.get('Content-Type')).toBe('text/plain; charset=utf-8');
+    expect((await worker.fetch(req('/zh-tw'), env)).headers.get('Content-Type')).toBe('text/html; charset=utf-8');
+    expect((await worker.fetch(req('/en'), env)).headers.get('Content-Type')).toBe('text/html; CHARSET=UTF-8');
+    expect((await worker.fetch(req('/slides'), env)).headers.get('Content-Type')).toBe('Text/HTML; charset=utf-8');
   });
 
   test('honors Accept quality when choosing HTML or explicit Markdown', async () => {
@@ -139,7 +161,7 @@ describe('worker routing', () => {
       const response = await worker.fetch(req(path, accept ? { Accept: accept } : {}), env);
       expect(response.status).toBe(200);
       expect(await response.text()).toBe(markdown ? '# Post' : '<html>post</html>');
-      expect(response.headers.get('Content-Type')).toBe(markdown ? 'text/markdown; charset=utf-8' : 'text/html');
+      expect(response.headers.get('Content-Type')).toBe(markdown ? 'text/markdown; charset=utf-8' : 'text/html; charset=utf-8');
       expect(env.ASSETS.calls).toEqual([`https://joshwang.dev${path}${markdown ? '.md' : ''}`]);
     }
   });
@@ -158,7 +180,7 @@ describe('worker routing', () => {
           expect(await response.text()).toBe('# Markdown');
           expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
           expect(response.headers.get('Vary')).toBe('Accept-Encoding, Accept');
-          expect(response.headers.get('Cache-Control')).toBe('no-store');
+          expect(response.headers.get('Cache-Control')).toBe('private, no-cache');
           expect(response.headers.get('X-Asset')).toBe('preserved');
           expect(response.headers.get('Link')).toContain('rel="mcp-server-card"');
           expect(response.headers.get('Link')).toContain('rel="api-catalog"');
@@ -179,9 +201,9 @@ describe('worker routing', () => {
           }) });
           const response = await worker.fetch(req(path), env);
           expect(response.status).toBe(200);
-          expect(response.headers.get('Content-Type')).toBe('text/html');
+          expect(response.headers.get('Content-Type')).toBe('text/html; charset=utf-8');
           expect(response.headers.get('Vary')).toBe('Accept-Encoding, Accept');
-          expect(response.headers.get('Cache-Control')).toBe('no-store');
+          expect(response.headers.get('Cache-Control')).toBe('private, no-cache');
           const links = response.headers.get('Link');
           for (const relation of ['sitemap', 'api-catalog', 'describedby', 'mcp-server-card']) {
             expect(links).toContain(`rel="${relation}"`);
@@ -198,7 +220,7 @@ describe('worker routing', () => {
       const env = makeEnv({ '/llms.txt': () => new Response(LLMS_BODY) });
       const response = await worker.fetch(req(path, { Accept: 'text/markdown' }), env);
       expect(response.headers.get('Vary')).toBe('Accept');
-      expect(response.headers.get('Cache-Control')).toBe('no-store');
+      expect(response.headers.get('Cache-Control')).toBe('private, no-cache');
       for (const relation of ['sitemap', 'api-catalog', 'describedby', 'mcp-server-card']) {
         expect(response.headers.get('Link')).toContain(`rel="${relation}"`);
       }
@@ -218,7 +240,7 @@ describe('worker routing', () => {
     const html = await worker.fetch(req(path, { Accept: 'text/markdown' }), makeEnv({
       [path]: () => new Response('<html>fallback</html>', { headers: { 'Content-Type': 'text/html' } }),
     }));
-    expect(html.headers.get('Content-Type')).toBe('text/html');
+    expect(html.headers.get('Content-Type')).toBe('text/html; charset=utf-8');
     expect(await html.text()).toBe('<html>fallback</html>');
   });
 

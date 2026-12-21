@@ -32,11 +32,27 @@ function prefersMarkdown(header) {
   return markdown > 0 && markdown >= html;
 }
 
+function legacyRedirectPath(url) {
+  if (url.pathname === '/') {
+    const lang = url.searchParams.get('lang');
+    if (lang === 'zh') return '/zh-tw';
+    if (lang === 'en') return '/en';
+  }
+  if (url.pathname === '/sitemap-index.xml' || url.pathname === '/sitemap-0.xml') {
+    return '/sitemap.xml';
+  }
+  if (url.pathname === '/deck' || url.pathname === '/deck/' || url.pathname === '/deck/index.html') {
+    return '/slides';
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.hostname === 'profile.joshwang.dev') {
-      return Response.redirect(`${env.SITE_URL}${url.pathname}${url.search}`, 301);
+      const target = legacyRedirectPath(url) ?? `${url.pathname}${url.search}`;
+      return Response.redirect(`${env.SITE_URL}${target}`, 301);
     }
 
     if (url.pathname === '/api/token-usage.json') {
@@ -76,8 +92,7 @@ export default {
     const acceptLanguage = request.headers.get('Accept-Language') || '';
     if (!response && url.pathname === '/') {
       // Legacy ?lang=zh|en URLs are still indexed by Google: permanent redirect so they consolidate.
-      const lang = url.searchParams.get('lang');
-      const legacy = lang === 'zh' ? '/zh-tw' : lang === 'en' ? '/en' : null;
+      const legacy = legacyRedirectPath(url);
       if (legacy) return Response.redirect(`${url.origin}${legacy}`, 301);
       const target = prefersEnglish(acceptLanguage) ? '/en' : '/zh-tw';
       return new Response(null, {
@@ -95,20 +110,9 @@ export default {
       });
     }
 
-    if (url.pathname === '/sitemap-index.xml' || url.pathname === '/sitemap-0.xml') {
-      return Response.redirect(`${url.origin}/sitemap.xml`, 301);
-    }
-
-    if (url.pathname === '/deck' || url.pathname === '/deck/' || url.pathname === '/deck/index.html') {
-      return Response.redirect(`${url.origin}/slides`, 301);
-    }
-
-    if (url.pathname === '/slides') {
-      // Forward the request as-is: with html_handling "drop-trailing-slash", the canonical
-      // URL for a folder index is the folder path without a trailing slash (matches /folder
-      // in Cloudflare's routing table). Rewriting to /slides/index.html instead hits the
-      // /folder/index.html row, which 307-redirects back to /slides and loops forever.
-      return env.ASSETS.fetch(request);
+    const legacy = !response ? legacyRedirectPath(url) : null;
+    if (legacy) {
+      return Response.redirect(`${url.origin}${legacy}`, 301);
     }
 
     if (url.pathname === '/sitemap.xml' && request.method === 'GET') {
@@ -128,6 +132,8 @@ export default {
     }
 
     const negotiatedMarkdown = Boolean(response);
+    // Forward /slides and other static requests as-is: with html_handling "drop-trailing-slash",
+    // rewriting /slides to /slides/index.html would 307-redirect back to /slides in a loop.
     response ??= await env.ASSETS.fetch(request);
     // Upgrade Cloudflare Assets' 307 trailing-slash redirects to permanent 301 for SEO consolidation.
     if (response.status === 307 && (request.method === 'GET' || request.method === 'HEAD')) {
@@ -143,9 +149,10 @@ export default {
       }
     }
     const headers = new Headers(response.headers);
-    // Ensure charset=utf-8 on non-HTML text responses (.md, .txt, .xml, etc.).
+    // Ensure charset=utf-8 on text responses (.html, .md, .txt, .xml, etc.).
     const ct = headers.get('Content-Type') || '';
-    if (ct.startsWith('text/') && !ct.includes('text/html') && !ct.includes('charset')) {
+    const ctLower = ct.toLowerCase();
+    if (ctLower.startsWith('text/') && !ctLower.includes('charset')) {
       headers.set('Content-Type', `${ct}; charset=utf-8`);
     }
     if (negotiatedMarkdown) {
@@ -186,8 +193,7 @@ export default {
       if (!headers.get('Vary')?.split(',').some((value) => value.trim().toLowerCase() === 'accept')) {
         headers.append('Vary', 'Accept');
       }
-      headers.set('Cache-Control', 'no-store');
-      await caches.default.delete(new Request(request.url));
+      headers.set('Cache-Control', 'private, no-cache');
       return new Response(response.body, {
         status: response.status,
         statusText: response.statusText,
