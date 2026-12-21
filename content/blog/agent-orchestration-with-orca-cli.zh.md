@@ -3,7 +3,7 @@ schema: blog-post
 lang: zh
 title: 我喜歡叫 AI Agent 跳來跳去，怎麼樣？
 date: 2026-11-27
-summary: 用 Orca CLI 與 Markdown Skills 把指揮者跟實作者拆開，讓 Antigravity、Claude Code、Codex 都能接手同一套工作流，順手記錄跨工具載入規則的差異、類似工具的做法，以及實戰踩過的坑
+summary: 把指揮官跟寫程式的 AI 拆開後，Antigravity、Claude Code、Codex 都能接手同一套流程，用三張圖看懂原理、跨工具切換跟常見的四個坑
 topics:
   - orca
   - ai-coding
@@ -18,97 +18,74 @@ origin: original
   <figcaption>我喜歡叫 AI Agent 跳來跳去，怎麼樣？（圖片為 AI 生成）</figcaption>
 </figure>
 
-## 一個好奇的問題：主 Agent 是靠什麼遙控 Orca 的？
+## 一個好奇的問題：主 AI 是怎麼遙控 Orca 的？
 
-之前在[[omp-orca-mac-mini-notes|不用再手寫 handoff 文件：我怎麼用 Oh My Pi 跟 Orca 遠端寫程式]]裡，我記錄了怎麼把 [Orca](https://orca.dev/) 當成遠端盯場跟按確認的入口。後來工作流又往前推了一步：我不再自己手動開分頁、切分支、貼 prompt，而是直接請主 agent（目前常用 Antigravity / agy）幫我開獨立的 Git worktree、叫出 Orca terminal 分頁，再把實作跟獨立 code review 派給底下的 `omp-agent`
+之前在[[omp-orca-mac-mini-notes|不用再手寫 handoff 文件：我怎麼用 Oh My Pi 跟 Orca 遠端寫程式]]裡，我寫過怎麼用 [Orca](https://orca.dev/) 遠端盯場
 
-用順了之後突然想到兩個問題：
+後來我更懶了：直接叫一個「指揮官 AI」（目前常用 Antigravity）幫我開好獨立資料夾，把寫程式跟檢查程式分派給底下的 AI，用順了之後突然好奇兩件事：
 
-1. 主 agent 到底是用了什麼「魔法」在管 Orca？
-2. 如果今天把指揮官換成 Claude Code、Codex，或是另一個 Antigravity session，一樣做得到嗎？
+1. 主 AI 到底是靠什麼「魔法」控制 Orca 的？
+2. 換成 Claude Code、Codex，或再開一個 Antigravity，一樣做得到嗎？
 
-拆開來看之後發現，背後其實非常樸素，而且這套做法讓我能把不同 AI 工具當成可替換的元件來調度
+## 背後其實只有兩樣東西：遙控器 + 操作手冊
 
-## 背後其實只有兩樣東西：CLI 遙控器 + 操作手冊
+<figure class="post-figure">
+  <img src="/blog/assets/agent-orchestration-with-orca-cli/coordinator-architecture.webp" alt="架構示意圖：指揮官 AI 透過 orca CLI 與操作手冊控制 Orca 工作台，替每個任務開獨立資料夾並分開寫程式與檢查分頁" width="1344" height="896" loading="lazy" decoding="async" />
+  <figcaption>指揮官負責派工跟收尾，底下的 AI 在各自獨立的資料夾裡做事（圖片為 AI 生成）</figcaption>
+</figure>
 
-主 agent 能操控 Orca，靠的不是什麼隱藏 API 或某家 IDE 的專屬整合，而是兩件很單純的事：
+沒有什麼隱藏功能，靠的就兩件很單純的事：
 
-1. **`orca` 指令工具（CLI）**
-   Orca 桌面版直接內建了命令列工具（macOS 上在 `/Applications/Orca.app/Contents/Resources/bin/orca`）。它就像 Orca 的遙控器，只要 agent 有權限跑 shell 指令，就能透過 `orca` 建立獨立的 Git worktree、開 terminal 分頁、把指定模型和 prompt 送進去、讀取終端機輸出，或是任務結束後把分頁關掉
-2. **操作手冊（Skills 與 Rules）**
-   光有遙控器，agent 還是不知道什麼時候該按哪顆鍵。我的機器上掛了幾份說明檔：
-   - `orca-cli` skill：教 agent 怎麼用 `orca` 管 worktree、分頁和內嵌瀏覽器
-   - `orchestration` skill：教 agent 怎麼把工作派給其他 worker、等待結果並回收
-   - 全域派工規則（`AGENTS.md`）：寫清楚我的個人習慣，例如一律用獨立的 agent 帳號、實作跟審查分不同模型、每張票最多開兩個分頁避免越積越多
+- **文字遙控器（`orca` CLI）**：只要 AI 能在終端機下指令，就能幫每個任務開獨立資料夾、開分頁、指定模型做事，做完再關掉
+- **純文字操作手冊（Skills 與規則檔）**：寫清楚什麼時候該怎麼派工，以及我的個人習慣，像是寫程式跟檢查用不同模型、同一個任務最多開兩個分頁
 
-我實際在用的結構是**跨票分 worktree，同一張票內把實作跟審查拆成兩個分頁**（這樣 reviewer 直接在同一個 worktree 裡看最新變更，不用煩惱未提交程式碼的同步問題）：
+這樣拆開之後，**負責指揮的跟動手寫程式的完全不綁死，想換哪一邊都可以**
 
-```text
-主 Agent（Antigravity / Claude Code / Codex）
-   │ 讀 Skills + 規則檔，在終端機執行 orca CLI
-   ▼
-Orca Runtime（本機工作台）
-   ├─ Ticket #1 Worktree
-   │    ├─ Tab 1：實作 Worker（例如 Claude Sonnet）
-   │    └─ Tab 2：獨立審查 Worker（例如 GPT / Codex）
-   └─ Ticket #2 Worktree（跨票平行，檔案互不干擾）
-```
+## 換成別家 AI 工具當指揮官也行嗎？
 
-這種「用 CLI 當介面、用 Markdown skill 當說明書」的設計有一個很大的好處：**指揮官跟實作者解耦，可以各自替換**
+<figure class="post-figure">
+  <img src="/blog/assets/agent-orchestration-with-orca-cli/swap-coordinators.webp" alt="示意圖：Antigravity、Claude Code、Codex 三種工具都能接上同一套 orca CLI 與純文字操作手冊" width="1344" height="896" loading="lazy" decoding="async" />
+  <figcaption>三種工具共用同一套遙控器與手冊，差別只在各自怎麼讀規則跟開權限（圖片為 AI 生成）</figcaption>
+</figure>
 
-## Claude Code、Codex 或另一個 Antigravity 可以做到嗎？
+**都可以，只是換工具時要順手微調一下規則跟權限**：
 
-**都可以，但不是「掛上 skill 就完全零設定」。**
+- **Antigravity**：共用原本的規則與手冊，直接就能用
+- **Claude Code**：預設看自己的 `CLAUDE.md`，要把共用的手冊跟規則接進去
+- **Codex**：原生看得懂共用規則，但預設保護環境（沙盒）比較嚴格，呼叫 `orca` 時可能會被擋下來，遇到時通常只要單獨放行 `orca` 指令，不用把整個保護關掉
 
-`orca` CLI 跟 `SKILL.md` 本身可以共用，不過各家 Agent Harness（外層執行框架）的**規則載入方式**跟**權限設定**還是得個別處理：
+用了一陣子，我覺得這套做法最實用的點就是**不被綁死在單一家 AI**：
 
-- **另一個 Antigravity**：直接就能用，共用同一份全域規則跟 skill
-- **Claude Code**：把 `orca-cli` 與 `orchestration` 的 skill 掛進 `~/.claude/skills/`（用 symlink 指到共用的 `~/.agents/skills/`）就能呼叫 `orca`，但 Claude Code 預設讀的是 `CLAUDE.md`，如果想沿用 `AGENTS.md` 裡的派工規則，還需要另外設定匯入或同步
-- **Codex**：原生會讀 `~/.agents/skills/` 與 `AGENTS.md`，但預設跑在比較嚴格的沙盒環境裡
+- **看哪家額度剛重置**：例如 Gemini 額度剛滿，就讓它當指揮官拆任務，底下寫程式跟檢查照樣交給 Claude 或 Codex
+- **看當下順手程度**：規劃、長對話、寫程式各自挑順手的工具混搭
 
-講到沙盒，這是切換工具時最容易遇到的小坑：如果 agent 跑在隔離沙盒裡，執行 `orca` 去連本機 Orca runtime 時，可能會直接撞到 `runtime_access_denied`。這不是 `orca` 壞掉，而是沙盒擋住了本機 IPC 連線——**只要針對需要的 `orca` 指令單獨授權放行就好，不需要把整個沙盒關掉**
+不過老實說，這不是丟著就能去睡覺的全自動工廠，我還是會在旁邊看進度、碰到重要操作自己按確認，只是省掉以前最煩的開資料夾、切視窗跟複製貼上
 
-## 真正有用的點：把不同 AI 工具當成可替換元件
+## 其他工具怎麼解這個問題？
 
-用了一陣子之後，我覺得這套做法最有價值的其實不是 Orca 本身，而是**我不再被綁死在單一 AI 工具裡**
+市面上一堆主打「同時跑多個 AI」的工具，底層幾乎都靠 Git 的 [worktree](https://git-scm.com/docs/git-worktree) 功能——幫同一個專案切出好幾個獨立資料夾，避免不同任務的 AI 同時改檔案互踩，差別主要在操作介面：
 
-實際工作上，我常會根據當下的狀況挑指揮官：
-
-- **看剩餘 Token 額度**：例如某天 Gemini 的額度剛重置，我就讓 Antigravity 掛 Gemini 當指揮官來拆任務、盯進度，但底下真正寫程式或做 review 的 worker 還是可以照舊交給 Claude 或 Codex
-- **看模型專長與操作手感**：不同工具的互動體驗、長文脈絡處理能力不太一樣，拆開之後，指揮官跟實作者可以各自挑順手的組合
-
-另外也老實說，這不是那種「丟給 AI 就能去睡覺」的全自動流水線。我現在大部分時間還是會在旁邊看進度、隨時插話修正方向，或是在高風險步驟停下來確認——只是原本最煩的開分支、切終端、來回貼脈絡，終於可以交給主 agent 去處理
-
-## 查了一圈：不少工具都在解類似的問題
-
-順手查了一下最近幾款主打多 agent 開發的工具，發現它們在底層解法上走的方向很接近：**用 [Git worktree](https://git-scm.com/docs/git-worktree) 把不同任務的目錄與分支隔開，再往上疊一層終端機或工作台來管分頁與審查**
-
-原因很現實：只要同時在同一個資料夾裡跑兩個 agent，一個改程式、一個跑測試，檔案很快就會互相覆蓋、Git 狀態亂成一團。用 Git worktree 切出獨立目錄，就能在不重複 clone 整個 repo 的情況下避免彼此踩檔案
-
-幾款常見工具的切入點大致可以分成三類：
-
-| 路線 | 代表工具 | 核心做法 | 適合誰 |
+| 類型 | 代表工具 | 特色 | 適合誰 |
 | --- | --- | --- | --- |
-| **ADE 工作台（Worktree + Orchestration）** | **Orca**、**Paradev（原 Superset）** | 自動幫每個任務建 worktree、管理多個 CLI agent 分頁、提供 diff review 介面，並附帶 CLI 讓 agent 彼此派工 | 想保留原生 CLI 能力（Claude Code、Codex、omp），又不想手動管一堆分支跟終端機的人 |
-| **Chat 導向的桌面 App** | **Conductor** | 每個任務自動對應一個 worktree 與分支，介面偏向對話框與 PR 流程管理 | 偏好圖形化介面、想把 diff 與 CI 檢查收在同一個視窗的人 |
-| **終端機優先（Terminal-First）** | **cmux**、**tmux**（搭配 Claude Squad 或自寫腳本） | 把終端機多工當成核心，靠 socket API 或 shell script 自己組 worktree 與分格畫面 | 習慣全鍵盤操作、追求輕量或常在遠端伺服器跑流程的人 |
+| **多 AI 工作台** | **Orca**、**Paradev（原 Superset）** | 自動切資料夾、管多個分頁與差異檢查，AI 也能互相派工 | 想用原本文字版 AI 工具，但不想手動管視窗的人 |
+| **對話框桌面 App** | **Conductor** | 像聊天視窗，把任務資料夾、修改差異跟合併收在一起 | 喜歡圖形化介面的人 |
+| **純終端機派** | **cmux**、**tmux**（搭配腳本） | 把終端機切格子，自己用腳本串起多個 AI | 習慣全鍵盤操作或常連遠端電腦的人 |
 
-連單一工具（例如 Claude Code）也開始內建 `--worktree` 這類隔離選項。這不代表每個開發者都需要一次開五個 agent，但如果你剛好有「多張票同時推」或「實作跟審查分開跑」的需求，這幾類工具都蠻值得參考的
+## 同時放多個 AI 跑，最常踩的四個坑
 
-## 實際跑平行 Agent 時最常踩的幾個坑
+<figure class="post-figure">
+  <img src="/blog/assets/agent-orchestration-with-orca-cli/parallel-pitfalls.webp" alt="四格圖解：同時執行多個 AI 常見的四個坑，包含測試網站搶 port、裝套件互卡、改到同檔案衝突、共用帳號混淆" width="1344" height="896" loading="lazy" decoding="async" />
+  <figcaption>同時放多個 AI 開工時，這四個問題最常碰到（圖片為 AI 生成）</figcaption>
+</figure>
 
-工具再順手，把多個 agent 同時放出去跑還是會遇到幾個很實際的工程問題：
-
-- **本機 Port 撞車**：Agent A 跟 Agent B 同時在各自的 worktree 啟動開發伺服器（例如都搶 `localhost:3000`），其中一個就會起不來。解法通常是在每個 worktree 透過環境變數分配不同 port，或交給支援 port 偵測的工作台處理
-- **套件快取與鎖檔互搶**：同時在多個 worktree 跑安裝或編譯指令時，視套件管理工具本身的並行鎖定機制而定，偶爾還是會遇到共用快取互卡的狀況，必要時要調整快取設定或共享唯讀依賴
-- **分頁越開越多、任務切得不夠乾淨**：如果兩張票同時改到同一個核心檔案（例如路由設定或資料庫 schema），最後合併一樣得解衝突。我的做法是在規則裡限制每張票最多兩個分頁（實作 + 審查），修改跟複審直接沿用既有分頁，任務進 Done 就順手關掉，同時一開始就盡量把修改範圍切開
-- **Git / GitHub 帳號記得切開**：Git worktree 只是檔案與分支隔離，**並不是安全沙盒**——底層的 Git refs、部分 repo 設定，以及帳號、`.env` 密鑰與雲端環境都還是共用的。以前我也是讓 agent 直接沿用本尊的 GitHub 帳號，但只要多個 agent 在不同分支跳來跳去、開 PR、留 review，回頭看紀錄根本分不清哪筆是人寫的、哪筆是 AI 動的手。後來乾脆獨立出一個專門給 agent 用的 GitHub 帳號（透過 wrapper 切開 SSH key 跟 `gh` token），本尊跟 AI 的動作一拆開，追蹤紀錄清楚很多，高風險指令（例如 push、merge、deploy）也照樣保留人工確認點
+- **測試網站搶位子**：兩個任務同時開 `localhost:3000` 一定有一個起不來，幫每個任務分不同編號（port）就行
+- **裝套件偶爾互卡**：兩邊同時安裝套件有時會搶電腦共用的暫存資料夾，碰到時調整暫存設定或錯開即可
+- **改到同一個檔案**：兩張任務動到同份核心設定，最後合併一樣要解衝突，一開始就把修改範圍切開，每個任務也限制最多開兩個分頁（寫程式 + 檢查）沿用就好
+- **帳號一定要跟本尊分開**：切開資料夾**不等於安全隔離**，密碼設定檔跟帳號都還是共用的，我後來乾脆開一個專門給 AI 用的 GitHub 帳號，誰動的手一目了然，推送、合併、部署這些大事一樣留給人按確認
 
 ## 結語
 
-回頭看一開始的問題，我覺得這套做法最省心的地方在於可攜性：核心靠的是**標準的 CLI 介面（`orca` + `git worktree`）**，加上**純文字的操作手冊（`SKILL.md` + 規則檔）**
-
-雖然換不同工具時還是得處理各自的規則載入與沙盒權限，但至少整套派工邏輯不用重寫。今天想讓 Gemini 當指揮官、明天想換 Claude Code 或 Codex 接手，把規則接好、權限放行，這套工作流就能繼續往下跑
+這套做法最省心的地方就是「帶得走」：核心靠的只是 `orca` 遙控器加上純文字操作手冊，今天想讓 Gemini 指揮、明天換 Claude Code 或 Codex 接手，把規則接好就能繼續跑
 
 ## 參考資料
 
