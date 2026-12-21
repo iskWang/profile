@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text y=".9em" font-size="90">🐱</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Cat favicon">
+  <path d="M12 28 L10 10 L26 18 Q32 16 38 18 L54 10 L52 28 C55 34 55 44 48 51 C43 56 38 58 32 58 C26 58 21 56 16 51 C9 44 9 34 12 28 Z" fill="#F5B841" stroke="#1F2933" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M15 24 L14 15 L23 20 Z" fill="#F4A39A"/>
+  <path d="M49 24 L50 15 L41 20 Z" fill="#F4A39A"/>
+  <circle cx="23" cy="36" r="3.4" fill="#1F2933"/>
+  <circle cx="41" cy="36" r="3.4" fill="#1F2933"/>
+  <path d="M29 42 L35 42 L32 45.5 Z" fill="#1F2933"/>
+  <path d="M26 47 Q29 50 32 46.5 Q35 50 38 47" fill="none" stroke="#1F2933" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 39 L17 40 M6 45 L17 44" stroke="#1F2933" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M58 39 L47 40 M58 45 L47 44" stroke="#1F2933" stroke-width="2.4" stroke-linecap="round"/>
 </svg>
