@@ -3,6 +3,7 @@ schema: blog-post
 lang: en
 title: "Controlling Orca Bot on a Mac from Telegram: Pairing Agy, Claude, or Codex for a Taiwan Stock Helper"
 date: 2026-12-21
+updated: 2026-12-21
 summary: Notes on using desktop Agy, Claude, or Codex to wire up Orca Bot and Telegram on a Mac, pass Hello World, and build a weekday Taiwan stock closing digest.
 topics:
   - ai-agent
@@ -139,21 +140,22 @@ Once setup finishes, verify all three behaviors:
 
 ## Local vs. Cloud AI Agents: how they compare
 
-Besides running an agent locally on your own computer (**local agent**), major AI providers also offer **cloud AI agents** that run directly in a browser:
+Besides running an agent locally on your own computer (**local agent**), major AI providers now offer proactive personal **cloud AI agents** that run tasks in the background from a web browser or official app:
 
-- **Anthropic — Claude Code on the web**: runs tasks in an Anthropic cloud sandbox without keeping your own computer awake.
-- **OpenAI — Codex in the cloud**: dispatches tasks inside ChatGPT to a cloud environment, well suited for background repo work and research.
-- **Google — Jules**: an asynchronous cloud AI agent from Google that keeps running even after you close your laptop.
+- **Anthropic — [Claude Duet](https://claude.com/product/claude-duet)**: a proactive cloud AI agent for work that keeps tasks moving in a cloud environment while you are away and asks for approval before important actions.
+- **OpenAI — [ChatGPT dot](https://chatgpt.com/dots/)**: an always-on personal AI assistant built into ChatGPT with its own cloud environment, designed to follow up and move tasks forward across work and everyday life.
+- **Google — [Gemini agent](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)**: a proactive personal agent inside the Gemini app, tightly integrated with Google services like Gmail and Calendar to handle multi-step errands in one conversation.
+- **Meta — [Muse](https://muse.ai/)**: Meta's personal cloud AI agent that gives each user their own cloud computer to handle everyday tasks such as schedules, shopping, and personal errands.
 
 The tradeoff mostly comes down to whether your computer needs to stay on and how much control you want over data boundaries:
 
-| Comparison | Local Agent (Mac + Orca Bot) | Cloud AI Agent (Claude / Codex / Jules) |
+| Comparison | Local Agent (Mac + Orca Bot) | Cloud AI Agent (Claude Duet / dot / Gemini agent / Muse) |
 | --- | --- | --- |
 | **Computer must stay on?** | Yes—must stay powered on, online, and awake | No—runs even when your laptop is shut down |
-| **Access to local files & tools** | Can read and write folders and tools you expose locally | Runs in the vendor's cloud sandbox; cannot touch your local drive |
-| **Data flow & privacy boundary** | Files stay on your machine, and you can narrow access via each tool's folder/permission settings and review commands before execution (not full isolation by default, and prompts/file snippets sent for inference still go to the cloud model provider) | Execution environment and data live in the vendor's cloud; harder to observe per-file data access, though it also cannot reach other private files on your local disk |
+| **Access to local files & tools** | Can read and write folders and tools you expose locally | Runs primarily in the vendor's cloud environment; cannot touch your local drive by default |
+| **Data flow & privacy boundary** | Files stay on your machine, and you can narrow access via each tool's folder/permission settings and review commands before execution (not full isolation by default, and prompts/file snippets sent for inference still go to the cloud model provider) | Execution environment and data live in the vendor's cloud; harder to observe per-file data access, though by default (without granting local access) it also cannot reach other private files on your local disk |
 | **Personal chat integration** | Flexible—connects directly to Telegram, iMessage, or Slack | Mostly tied to each provider's own web or mobile app |
-| **Best fit for** | Remote-controlling your own Mac from a daily chat app with local files and recurring schedules | Hands-off cloud tasks when you do not want to leave a computer running |
+| **Best fit for** | Remote-controlling your own Mac from a daily chat app with local files and recurring schedules | Hands-off cloud tasks and everyday cross-app errands when you do not want to leave a computer running |
 
 If you want a private assistant inside Telegram that can read specific local files and push a daily digest, a local Mac with Orca Bot fits nicely. If you always shut down your computer when leaving home and do not need local file access, a cloud agent is less maintenance.
 
@@ -165,4 +167,7 @@ If you want a private assistant inside Telegram that can read specific local fil
 - [Google Antigravity (Agy)](https://antigravity.google/)
 - [Anthropic Claude Code](https://code.claude.com/)
 - [OpenAI Codex](https://openai.com/codex/)
-- [Google Jules](https://jules.google/)
+- [Anthropic Claude Duet](https://claude.com/product/claude-duet)
+- [OpenAI ChatGPT dot](https://chatgpt.com/dots/)
+- [Google Gemini agent Announcement](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
+- [Meta Muse](https://muse.ai/)
