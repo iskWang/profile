@@ -2,6 +2,8 @@ import { describe, expect, test } from 'bun:test';
 import worker from './worker.js';
 
 const LLMS_BODY = '# Josh Wang — Resume\n';
+const SITE_URL = 'https://joshwang.dev';
+const LEGACY_SITE_URL = 'https://profile.joshwang.dev';
 
 function makeAssets(routes) {
   const calls = [];
@@ -18,34 +20,34 @@ function makeAssets(routes) {
 }
 
 function makeEnv(routes = {}) {
-  return { SITE_URL: 'https://joshwang.dev', ASSETS: makeAssets(routes) };
+  return { SITE_URL, ASSETS: makeAssets(routes) };
 }
 
-const req = (path, headers = {}) => new Request(`https://joshwang.dev${path}`, { headers });
+const req = (path, headers = {}) => new Request(`${SITE_URL}${path}`, { headers });
 
 describe('worker routing', () => {
   test('redirects the legacy hostname to the canonical domain', async () => {
     const env = makeEnv();
-    const response = await worker.fetch(new Request('https://profile.joshwang.dev/blog/x?y=1'), env);
+    const response = await worker.fetch(new Request(`${LEGACY_SITE_URL}/blog/x?y=1`), env);
     expect(response.status).toBe(301);
-    expect(response.headers.get('Location')).toBe('https://joshwang.dev/blog/x?y=1');
+    expect(response.headers.get('Location')).toBe(`${SITE_URL}/blog/x?y=1`);
   });
 
   test('collapses legacy hostname + legacy path/query into a single 301 hop', async () => {
     const env = makeEnv();
     for (const [from, to] of [
-      ['https://profile.joshwang.dev/?lang=zh', 'https://joshwang.dev/zh-tw'],
-      ['https://profile.joshwang.dev/?lang=en', 'https://joshwang.dev/en'],
-      ['https://profile.joshwang.dev/?lang=fr', 'https://joshwang.dev/?lang=fr'],
-      ['https://profile.joshwang.dev/deck', 'https://joshwang.dev/slides'],
-      ['https://profile.joshwang.dev/deck/', 'https://joshwang.dev/slides'],
-      ['https://profile.joshwang.dev/deck/index.html', 'https://joshwang.dev/slides'],
-      ['https://profile.joshwang.dev/sitemap-index.xml', 'https://joshwang.dev/sitemap.xml'],
-      ['https://profile.joshwang.dev/sitemap-0.xml', 'https://joshwang.dev/sitemap.xml'],
+      ['/?lang=zh', '/zh-tw'],
+      ['/?lang=en', '/en'],
+      ['/?lang=fr', '/?lang=fr'],
+      ['/deck', '/slides'],
+      ['/deck/', '/slides'],
+      ['/deck/index.html', '/slides'],
+      ['/sitemap-index.xml', '/sitemap.xml'],
+      ['/sitemap-0.xml', '/sitemap.xml'],
     ]) {
-      const response = await worker.fetch(new Request(from), env);
+      const response = await worker.fetch(new Request(`${LEGACY_SITE_URL}${from}`), env);
       expect(response.status).toBe(301);
-      expect(response.headers.get('Location')).toBe(to);
+      expect(response.headers.get('Location')).toBe(`${SITE_URL}${to}`);
     }
   });
 
