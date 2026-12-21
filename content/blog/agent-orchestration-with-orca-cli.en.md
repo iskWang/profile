@@ -3,6 +3,7 @@ schema: blog-post
 lang: en
 title: "Orca CLI Multi-Agent Setup: Decoupling Workers"
 date: 2026-11-27
+updated: 2026-12-21
 summary: Splitting coordinator and coding AIs lets Antigravity, Claude Code, and Codex share one workflow—explained in three diagrams plus four common pitfalls
 topics:
   - orca

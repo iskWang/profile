@@ -3,6 +3,7 @@ schema: blog-post
 lang: zh
 title: 我喜歡叫 AI Agent 跳來跳去，怎麼樣？
 date: 2026-11-27
+updated: 2026-12-21
 summary: 把指揮官跟寫程式的 AI 拆開後，Antigravity、Claude Code、Codex 都能接手同一套流程，用三張圖看懂原理、跨工具切換跟常見的四個坑
 topics:
   - orca
