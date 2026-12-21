@@ -3,6 +3,7 @@ schema: blog-post
 lang: zh
 title: 用 Telegram 遙控 Mac 上的 Orca Bot：搭配 Agy、Claude、Codex 做出台股小幫手
 date: 2026-12-21
+updated: 2026-12-21
 summary: 紀錄怎麼用桌面版 Agy、Claude 或 Codex 帶你串起 Mac 上的 Orca Bot 與 Telegram，先跑通 Hello World，再接著做出一個會平日收盤自動推播的台股小幫手
 topics:
   - ai-agent
@@ -137,21 +138,22 @@ origin: original
 
 ## 補充：地端 Agent 與各家雲端 AI Agent 差在哪
 
-除了像這篇把 Agent 跑在自己電腦裡（**地端 Agent**），現在幾家主流廠商也都有直接開網頁就能跑的**雲端 AI Agent**：
+除了像這篇把 Agent 跑在自己電腦裡（**地端 Agent**），現在幾家主流廠商也都推出了主動式個人**雲端 AI Agent**，直接開網頁或官方 App 就能在背景替你跑任務：
 
-- **Anthropic — Claude Code 雲端版**：直接在瀏覽器開雲端沙箱跑任務，不用開著自己的電腦
-- **OpenAI — Codex 雲端版**：在 ChatGPT 網頁裡派任務到雲端環境執行，適合背景處理專案與研究
-- **Google — Jules**：Google 的雲端非同步 AI Agent，派完任務關掉電腦也會自己跑完
+- **Anthropic — [Claude Duet](https://claude.com/product/claude-duet)**：主動式工作型雲端 Agent，會在你離開時於雲端環境持續推進任務，碰到寄信、付款等重要動作前再請你確認
+- **OpenAI — [ChatGPT dot](https://chatgpt.com/zh-Hant/dots/)**：內建於 ChatGPT 的常駐型個人 AI 助理，擁有獨立雲端環境，能跨工作與日常排程主動跟進並回報
+- **Google — [Gemini agent](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)**：整合在 Gemini App 的主動式個人助理，深度串接 Gmail、日曆等 Google 生態系，能在同一對話串裡背景處理跨 App 任務
+- **Meta — [Muse](https://muse.ai/)**：Meta 的個人雲端 AI Agent，為每位使用者提供專屬雲端電腦，負責處理日常行程、消費比價與個人事務
 
 兩邊的取捨主要在「電腦要不要開著」跟「資料進出有多可控」：
 
-| 比較項目 | 地端 Agent（本篇的 Mac + Orca Bot） | 雲端 AI Agent（Claude / Codex / Jules 等） |
+| 比較項目 | 地端 Agent（本篇的 Mac + Orca Bot） | 雲端 AI Agent（Claude Duet / dot / Gemini agent / Muse 等） |
 | --- | --- | --- |
 | **電腦要不要開著** | 需要開機、連網、不能休眠 | 不用，關機或只用手機也能繼續跑 |
-| **讀取本機檔案與軟體** | 可以直接讀寫你開放的本機資料夾與工具 | 在廠商雲端沙箱裡執行，碰不到你電腦裡的檔案 |
-| **資料進出與隱私界線** | 檔案留在本機，可依各工具的資料夾與權限設定縮小存取範圍、在執行前確認指令（並非預設完整隔離，且推論時送出的對話與檔案內容仍會傳給雲端模型） | 執行環境與資料都在廠商雲端，較難逐檔觀測資料進出授權，但也相對碰不到你本機硬碟的其他檔案 |
+| **讀取本機檔案與軟體** | 可以直接讀寫你開放的本機資料夾與工具 | 主要在廠商雲端環境裡執行，預設碰不到你電腦裡的檔案 |
+| **資料進出與隱私界線** | 檔案留在本機，可依各工具的資料夾與權限設定縮小存取範圍、在執行前確認指令（並非預設完整隔離，且推論時送出的對話與檔案內容仍會傳給雲端模型） | 執行環境與資料都在廠商雲端，較難逐檔觀測資料進出授權，但在預設未授權本機連線的情況下，也碰不到你本機硬碟的其他檔案 |
 | **串接個人聊天軟體** | 自由度高，可直接接自己的 Telegram / iMessage / Slack | 多半綁定自家網頁或 App 介面 |
-| **適合什麼人** | 想用常用聊天軟體遙控電腦、整合本機檔案與日常排程 | 不想顧電腦開機、主要處理雲端專案或單純查資料 |
+| **適合什麼人** | 想用常用聊天軟體遙控電腦、整合本機檔案與日常排程 | 不想顧電腦開機、主要處理雲端服務或日常跨 App 事務 |
 
 如果你的需求是想在 Telegram 裡養一隻「能讀指定本機檔案、每天定時推播」的私人助理，地端配 Orca Bot 會很順手，若出門電腦一定關機、也不需要碰本機檔案，直接用各家的雲端 Agent 會更省心
 
@@ -163,4 +165,7 @@ origin: original
 - [Google Antigravity（Agy）官方網站](https://antigravity.google/)
 - [Anthropic Claude Code 官方網站](https://code.claude.com/)
 - [OpenAI Codex 官方網站](https://openai.com/codex/)
-- [Google Jules 官方網站](https://jules.google/)
+- [Anthropic Claude Duet 官方網站](https://claude.com/product/claude-duet)
+- [OpenAI ChatGPT dot 官方網站](https://chatgpt.com/zh-Hant/dots/)
+- [Google Gemini agent 官方介紹](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
+- [Meta Muse 官方網站](https://muse.ai/)
