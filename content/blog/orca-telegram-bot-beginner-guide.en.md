@@ -23,7 +23,7 @@ This post documents the setup I actually use, trimmed down so non-engineers can 
 - **Agy / Claude / Codex**: the AI doing the actual lookups, summaries, and scheduled tasks. Pick one to start; you can switch anytime later.
 
 <figure class="post-figure">
-  <img src="/blog/assets/orca-telegram-bot-beginner-guide/architecture-overview.webp" alt="Architecture overview diagram showing bidirectional communication between Telegram on a phone, Orca Bot on a Mac, and AI agents (Agy, Claude, Codex)" width="1344" height="757" loading="lazy" />
+  <img src="/blog/assets/orca-telegram-bot-beginner-guide/architecture-overview.en.webp" alt="Architecture overview diagram showing bidirectional communication between Telegram on a phone, Orca Bot on a Mac, and AI agents (Agy, Claude, Codex)" width="1344" height="757" loading="lazy" />
   <figcaption>Your phone only passes messages; the actual lookups and scheduled runs happen on your Mac.</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ Make sure you install a **desktop app or CLI that can actually operate your Mac*
 Once Orca and one desktop AI are installed, you do not need to memorize terminal commands. Open your desktop AI (Agy, Claude, or Codex) and paste the prompt below so it can inspect your Mac and walk you through pairing step by step.
 
 <figure class="post-figure">
-  <img src="/blog/assets/orca-telegram-bot-beginner-guide/desktop-ai-setup-flow.webp" alt="Three-step setup flowchart showing a desktop AI prompt guiding Orca and Agent CLI installation, chat bot pairing, and a Hello World test on mobile" width="1344" height="757" loading="lazy" />
+  <img src="/blog/assets/orca-telegram-bot-beginner-guide/desktop-ai-setup-flow.en.webp" alt="Three-step setup flowchart showing a desktop AI prompt guiding Orca and Agent CLI installation, chat bot pairing, and a Hello World test on mobile" width="1344" height="757" loading="lazy" />
   <figcaption>Let the desktop AI check your environment and guide pairing one step at a time instead of wrestling with configs yourself.</figcaption>
 </figure>
 
@@ -76,12 +76,12 @@ If you prefer following along manually, the main **Agy + Telegram** path comes d
 4. **Test on your phone**: open your new Telegram bot and send `Hello, which AI are you using right now?`. Once it replies, the round trip is working.
 
 <figure class="post-figure">
-  <img src="/blog/assets/orca-telegram-bot-beginner-guide/botfather-token-analogy.webp" alt="Diagram comparing a Telegram BotFather Token to a house key plugged into Orca Bot on a Mac, with a warning never to share the key" width="1344" height="756" loading="lazy" />
+  <img src="/blog/assets/orca-telegram-bot-beginner-guide/botfather-token-analogy.en.webp" alt="Diagram comparing a Telegram BotFather Token to a house key plugged into Orca Bot on a Mac, with a warning never to share the key" width="1344" height="757" loading="lazy" />
   <figcaption>Treat the Token like a house key: paste it only into your own Orca app. If it ever leaks, send /token to @BotFather to rotate it immediately.</figcaption>
 </figure>
 
 <figure class="post-figure">
-  <img src="/blog/assets/orca-telegram-bot-beginner-guide/botfather-setup-mockup.webp" alt="UI mockup showing BotFather issuing a masked Token on the left and Orca Bot settings highlighting default AI selection and Token paste field on the right" width="1344" height="756" loading="lazy" />
+  <img src="/blog/assets/orca-telegram-bot-beginner-guide/botfather-setup-mockup.en.webp" alt="UI mockup showing BotFather issuing a masked Token on the left and Orca Bot settings highlighting default AI selection and Token paste field on the right" width="1344" height="757" loading="lazy" />
   <figcaption>UI mockup: follow the red boxes in order—(1) copy the Token, (2) select the default AI, and (3) paste the key to pair (placeholder values only).</figcaption>
 </figure>
 
@@ -127,7 +127,7 @@ Once setup finishes, verify all three behaviors:
 - On the next trading day at 14:00, confirm the scheduled automation fires on its own and lands in your chat (a manual `orca automations run` only proves the delivery path; a live trading-day run confirms the schedule actually triggers, while Taiwan market holiday handling will need to be verified on an actual holiday).
 
 <figure class="post-figure">
-  <img src="/blog/assets/orca-telegram-bot-beginner-guide/telegram-stock-demo-mockup.webp" alt="Mobile Telegram UI mockup showing an on-demand 2330 query on the left and a 14:00 closing watchlist digest for 2330 and 0050 on the right" width="1344" height="756" loading="lazy" />
+  <img src="/blog/assets/orca-telegram-bot-beginner-guide/telegram-stock-demo-mockup.en.webp" alt="Mobile Telegram UI mockup showing an on-demand 2330 query on the left and a 14:00 closing watchlist digest for 2330 and 0050 on the right" width="1344" height="757" loading="lazy" />
   <figcaption>Chat mockup: on-demand stock lookup on the left, and the automated weekday 14:00 closing digest on the right (illustrative sample values only).</figcaption>
 </figure>
 
