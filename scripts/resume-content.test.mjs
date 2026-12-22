@@ -24,6 +24,7 @@ describe("resume Markdown source", () => {
     expect(llms).toContain("https://joshwang.dev/zh-tw/usage");
     expect(llms).toContain("https://joshwang.dev/en/usage");
     expect(llms).toContain("https://joshwang.dev/api/token-usage.json");
+    expect(llms).toContain("https://joshwang.dev/go-handbook");
     expect(llms).toContain("## Recent blog posts");
     expect(llms).not.toContain("vault_path");
     expect(llms).not.toContain("30_Resources/");
