@@ -39,6 +39,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      customPages: ['https://joshwang.dev/go-handbook'],
       filter: (page) => !['/', '/slides'].includes(new URL(page).pathname.replace(/\/$/, '') || '/'),
       i18n: {
         defaultLocale: 'zh-tw',

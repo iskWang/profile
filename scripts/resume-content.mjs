@@ -108,6 +108,7 @@ export function renderLlmsMarkdown(resumes) {
     `- [Token 用量](${site}/zh-tw/usage)`,
     `- [Token usage](${site}/en/usage)`,
     `- [Token usage data (JSON)](${site}/api/token-usage.json)`,
+    `- [Go 實戰手冊（給資深 JS/TS 工程師）](${site}/go-handbook)`,
   ].join("\n");
   const sections = ["en", "zh"].map((lang) => {
     const resume = resumes[lang];
