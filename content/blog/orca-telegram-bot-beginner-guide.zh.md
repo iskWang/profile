@@ -3,7 +3,7 @@ schema: blog-post
 lang: zh
 title: 用 Telegram 遙控 Mac 上的 Orca Bot：搭配 Agy、Claude、Codex 做出台股小幫手
 date: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-23
 summary: 紀錄怎麼用桌面版 Agy、Claude 或 Codex 帶你串起 Mac 上的 Orca Bot 與 Telegram，先跑通 Hello World，再接著做出一個會平日收盤自動推播的台股小幫手
 topics:
   - ai-agent
@@ -159,6 +159,7 @@ origin: original
 
 ## 參考資料
 
+- 進階續集：[[twstock-bot-fast-snapshot|幫台股小幫手加速：不降模型強度，把查價與新聞壓進 1 秒內]]
 - [Orca 官方網站](https://www.onorca.dev/)
 - [Orca GitHub 專案頁](https://github.com/stablyai/orca)
 - [Telegram Bots 官方說明（BotFather）](https://core.telegram.org/bots)

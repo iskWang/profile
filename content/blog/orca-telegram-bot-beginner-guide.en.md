@@ -3,7 +3,7 @@ schema: blog-post
 lang: en
 title: "Controlling Orca Bot on a Mac from Telegram: Pairing Agy, Claude, or Codex for a Taiwan Stock Helper"
 date: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-23
 summary: Notes on using desktop Agy, Claude, or Codex to wire up Orca Bot and Telegram on a Mac, pass Hello World, and build a weekday Taiwan stock closing digest.
 topics:
   - ai-agent
@@ -161,6 +161,7 @@ If you want a private assistant inside Telegram that can read specific local fil
 
 ## References
 
+- Follow-up: [[twstock-bot-fast-snapshot|Speeding Up My Taiwan Stock Bot Without Downgrading the Model]]
 - [Orca Official Website](https://www.onorca.dev/)
 - [Orca GitHub Repository](https://github.com/stablyai/orca)
 - [Telegram Bots Documentation (BotFather)](https://core.telegram.org/bots)
