@@ -36,9 +36,12 @@ describe('worker routing', () => {
   test('collapses legacy hostname + legacy path/query into a single 301 hop', async () => {
     const env = makeEnv();
     for (const [from, to] of [
+      ['/', '/zh-tw'],
       ['/?lang=zh', '/zh-tw'],
       ['/?lang=en', '/en'],
       ['/?lang=fr', '/?lang=fr'],
+      ['/?foo=bar', '/?foo=bar'],
+      ['/?lang=en&foo=bar', '/en'],
       ['/deck', '/slides'],
       ['/deck/', '/slides'],
       ['/deck/index.html', '/slides'],
@@ -53,10 +56,23 @@ describe('worker routing', () => {
 
   test('serves llms.txt for Accept: text/markdown on / without redirecting first', async () => {
     const env = makeEnv({ '/llms.txt': () => new Response(LLMS_BODY, { status: 200 }) });
-    const response = await worker.fetch(req('/', { Accept: 'text/markdown' }), env);
-    expect(response.status).toBe(200);
-    expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
-    expect(await response.text()).toBe(LLMS_BODY);
+    for (const path of ['/', '/?lang=zh', '/?lang=en']) {
+      const response = await worker.fetch(req(path, { Accept: 'text/markdown' }), env);
+      expect(response.status).toBe(200);
+      expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
+      expect(await response.text()).toBe(LLMS_BODY);
+    }
+  });
+
+  test('falls back to uncached 302 instead of 301 when /llms.txt fails for a Markdown request on /', async () => {
+    for (const status of [404, 503]) {
+      const env = makeEnv({ '/llms.txt': () => new Response('unavailable', { status }) });
+      const response = await worker.fetch(req('/', { Accept: 'text/markdown' }), env);
+      expect(response.status).toBe(302);
+      expect(response.headers.get('Location')).toBe('https://joshwang.dev/zh-tw');
+      expect(response.headers.get('Vary')).toBe('Accept');
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
+    }
   });
 
   test('serves llms.txt for Accept: text/markdown on the locale homepages too', async () => {
@@ -68,15 +84,19 @@ describe('worker routing', () => {
     }
   });
 
-  test('redirects / by Accept-Language when markdown is not requested', async () => {
+  test('permanently redirects / to /zh-tw regardless of Accept-Language when markdown is not requested', async () => {
     const env = makeEnv();
-    const en = await worker.fetch(req('/', { 'Accept-Language': 'en-US,en;q=0.9' }), env);
-    expect(en.status).toBe(302);
-    expect(en.headers.get('Location')).toBe('https://joshwang.dev/en');
-
-    const zh = await worker.fetch(req('/', { 'Accept-Language': 'zh-TW,zh;q=0.9' }), env);
-    expect(zh.status).toBe(302);
-    expect(zh.headers.get('Location')).toBe('https://joshwang.dev/zh-tw');
+    for (const headers of [
+      { 'Accept-Language': 'en-US,en;q=0.9' },
+      { 'Accept-Language': 'zh-TW,zh;q=0.9' },
+      {},
+    ]) {
+      const res = await worker.fetch(req('/', headers), env);
+      expect(res.status).toBe(301);
+      expect(res.headers.get('Location')).toBe('https://joshwang.dev/zh-tw');
+      expect(res.headers.get('Vary')).toBe('Accept');
+      expect(res.headers.get('Cache-Control')).toBe('private, no-cache');
+    }
   });
 
   test('301s legacy /?lang=zh|en to the locale homepage', async () => {
@@ -84,14 +104,18 @@ describe('worker routing', () => {
       const res = await worker.fetch(req(`/?lang=${q}`), makeEnv());
       expect(res.status).toBe(301);
       expect(res.headers.get('Location')).toBe(`https://joshwang.dev${to}`);
+      expect(res.headers.get('Vary')).toBe('Accept');
+      expect(res.headers.get('Cache-Control')).toBe('private, no-cache');
     }
   });
 
-  test('unknown ?lang values (incl. __proto__) fall through to the 302 Accept-Language redirect', async () => {
+  test('unknown ?lang values (incl. __proto__) permanently redirect to /zh-tw', async () => {
     for (const q of ['__proto__', 'constructor', 'fr', '']) {
-      const res = await worker.fetch(req(`/?lang=${q}`), makeEnv());
-      expect(res.status).toBe(302);
+      const res = await worker.fetch(req(`/?lang=${q}`, { 'Accept-Language': 'en-US' }), makeEnv());
+      expect(res.status).toBe(301);
       expect(res.headers.get('Location')).toBe('https://joshwang.dev/zh-tw');
+      expect(res.headers.get('Vary')).toBe('Accept');
+      expect(res.headers.get('Cache-Control')).toBe('private, no-cache');
     }
   });
 
@@ -304,10 +328,10 @@ describe('worker routing', () => {
     }
   });
 
-  test('sets Vary: Accept-Language on locale-negotiated 302 redirects', async () => {
+  test('sets Vary: Accept on root 301 and Vary: Accept-Language on /blog 302', async () => {
     const rootRes = await worker.fetch(req('/', { 'Accept-Language': 'en-US' }), makeEnv());
-    expect(rootRes.status).toBe(302);
-    expect(rootRes.headers.get('Vary')).toBe('Accept-Language, Accept');
+    expect(rootRes.status).toBe(301);
+    expect(rootRes.headers.get('Vary')).toBe('Accept');
 
     const blogRes = await worker.fetch(req('/blog', { 'Accept-Language': 'zh-TW' }), makeEnv());
     expect(blogRes.status).toBe(302);
