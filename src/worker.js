@@ -37,6 +37,7 @@ function legacyRedirectPath(url) {
     const lang = url.searchParams.get('lang');
     if (lang === 'zh') return '/zh-tw';
     if (lang === 'en') return '/en';
+    if (!url.search) return '/zh-tw';
   }
   if (url.pathname === '/sitemap-index.xml' || url.pathname === '/sitemap-0.xml') {
     return '/sitemap.xml';
@@ -78,7 +79,8 @@ export default {
     let response;
 
     // Negotiate before redirects so '/' can serve Markdown without a locale redirect.
-    if (markdownPath && prefersMarkdown(accept)) {
+    const wantsMarkdown = Boolean(markdownPath && prefersMarkdown(accept));
+    if (wantsMarkdown) {
       const mdRequest = new Request(new URL(markdownPath, url), {
         method: request.method,
         headers: request.headers,
@@ -89,17 +91,23 @@ export default {
       }
     }
 
-    const acceptLanguage = request.headers.get('Accept-Language') || '';
     if (!response && url.pathname === '/') {
-      // Legacy ?lang=zh|en URLs are still indexed by Google: permanent redirect so they consolidate.
-      const legacy = legacyRedirectPath(url);
-      if (legacy) return Response.redirect(`${url.origin}${legacy}`, 301);
-      const target = prefersEnglish(acceptLanguage) ? '/en' : '/zh-tw';
+      // Permanent redirect to default locale so crawlers consolidate root authority into /zh-tw
+      // instead of re-crawling a locale-negotiated 302. Preserve legacy ?lang=en consolidation.
+      // Keep out of shared caches because '/' negotiates Markdown on Accept, and avoid permanent
+      // caching if a Markdown request fell back due to a temporary /llms.txt failure.
+      const target = legacyRedirectPath(url) ?? '/zh-tw';
       return new Response(null, {
-        status: 302,
-        headers: { Location: `${url.origin}${target}`, Vary: 'Accept-Language, Accept' },
+        status: wantsMarkdown ? 302 : 301,
+        headers: {
+          Location: `${url.origin}${target}`,
+          Vary: 'Accept',
+          'Cache-Control': wantsMarkdown ? 'no-store' : 'private, no-cache',
+        },
       });
     }
+
+    const acceptLanguage = request.headers.get('Accept-Language') || '';
 
     if (url.pathname === '/blog' || (url.pathname.startsWith('/blog/') && !url.pathname.startsWith('/blog/assets/'))) {
       const locale = prefersEnglish(acceptLanguage) ? 'en' : 'zh-tw';
