@@ -259,10 +259,16 @@
   line-height: 1.55;
   text-align: center;
 }
-.post-body .post-figure img { width: min(100%, 42rem); margin: 0 auto; }
-.post-body .post-figure:not(.post-figure--portrait) img {
+.post-body .post-figure img,
+.post-body .post-figure video { width: min(100%, 42rem); margin: 0 auto; }
+.post-body .post-figure:not(.post-figure--portrait) img,
+.post-body .post-figure video {
   border: 1px solid var(--color-line);
   border-radius: var(--post-radius);
+}
+.post-body .post-figure video {
+  aspect-ratio: 16 / 9;
+  background: var(--color-paper-deep);
 }
 .post-body .post-figure--portrait img { width: min(100%, 22rem); border-radius: calc(var(--post-radius) - 0.3rem); }
 .post-body .post-figure--portrait {

@@ -6,7 +6,8 @@
     "SITE_URL": "https://joshwang.dev"
   },
   "r2_buckets": [
-    { "binding": "TOKEN_USAGE", "bucket_name": "token-usage" }
+    { "binding": "TOKEN_USAGE", "bucket_name": "token-usage" },
+    { "binding": "BLOG_MEDIA", "bucket_name": "blog-media" }
   ],
   "assets": {
     "directory": "./dist",
