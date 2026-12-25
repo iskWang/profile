@@ -43,7 +43,7 @@ The setup I eventually landed on is [Oh My Pi](https://omp.sh/docs) (omp for sho
 
 The biggest change after switching to omp is that **I no longer have to carry context around by hand**. I just talk to one main window. When a task calls for a different specialty, omp hands it off to a specialist AI helper (subagent) and brings the result right back to the main chat
 
-The setup is pretty simple. In `config.yml` under `modelRoles`, omp lets you pick which model powers common built-in roles. Right now I assign everyday coding (`task`) and code search (`scout`) to OpenAI Codex GPT-6 Luna, while planning (`plan`) and deeper thinking (`slow`) go to Claude Opus 5.5 (high)
+The setup is pretty simple. In `config.yml` under `modelRoles`, omp lets you pick models for general-purpose roles like `task` (everyday coding) and `scout` (code search). Right now I assign `task` to OpenAI Codex GPT-6 Luna, while planning (`plan`) and deeper thinking (`slow`) go to Claude Opus 5.5 (high)
 
 On top of that, I keep five custom Markdown role files under `~/.omp/agent/agents/` to split up checking architecture, writing risky changes, adjusting UI, and doing the final review across different models:
 

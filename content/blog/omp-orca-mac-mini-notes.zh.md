@@ -42,7 +42,7 @@ origin: original
 
 換成 omp 之後，最有感的改變就是**不用再自己搬運對話脈絡**，平常我只要跟同一個主視窗講話就好，遇到需要不同專長的工作，omp 會直接把任務派給對應的 AI 助手（subagent），等它跑完再把結果帶回主對話
 
-做法其實滿單純，omp 可以直接在設定檔（`config.yml` 裡的 `modelRoles`）指定幾個常用角色要配哪個模型，我目前把一般寫程式的 `task` 跟翻找檔案的 `scout` 交給 OpenAI Codex 的 GPT-6 Luna，需要規劃方向的 `plan` 和深度思考的 `slow` 則用 Claude Opus 5.5（high）
+做法其實滿單純，omp 可以直接在設定檔（`config.yml` 裡的 `modelRoles`）幫通用的 `task`（一般實作）和 `scout`（翻找檔案）指定模型，我目前把 `task` 交給 OpenAI Codex 的 GPT-6 Luna，需要規劃方向的 `plan` 和深度思考的 `slow` 則用 Claude Opus 5.5（high）
 
 除此之外，我還在 `~/.omp/agent/agents/` 底下放了五個自訂的 Markdown 角色檔，把「動工前看架構」、「動到重要底層的實作」、「調前端畫面」跟「最後把關檢查」拆給不同模型負責：
 
