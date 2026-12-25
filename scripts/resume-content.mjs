@@ -80,10 +80,50 @@ export function toWebContent(resume) {
       highlights: proj.bullets,
     };
   });
+  const experienceItems = [];
+  for (const job of data.jobs) {
+    const jobHighlights = job.groups.flatMap((group) => group.bullets);
+    if (job.webGroup) {
+      const prev = experienceItems[experienceItems.length - 1];
+      const subItems = job.groups.map((group, idx) => ({
+        title: idx === 0 ? `${job.company} — ${job.title}` : job.company,
+        ...(group.subhead ? { subtitle: group.subhead } : {}),
+        ...(idx === 0 ? { period: job.period } : {}),
+        ...(group.href ? { url: group.href } : {}),
+        highlights: group.bullets,
+      }));
+      if (prev && prev._webGroup === job.webGroup) {
+        prev.highlights.push(...jobHighlights);
+        prev.subProjects.push(...subItems);
+      } else {
+        experienceItems.push({
+          _webGroup: job.webGroup,
+          company: "",
+          role: job.webGroup,
+          period: "",
+          highlights: [...jobHighlights],
+          subProjects: subItems,
+        });
+      }
+      continue;
+    }
+    experienceItems.push({
+      company: job.company,
+      role: job.title,
+      period: job.period,
+      highlights: jobHighlights,
+      subProjects: job.groups.map((group) => ({
+        title: group.subhead ?? "",
+        ...(group.href ? { url: group.href } : {}),
+        highlights: group.bullets,
+      })),
+    });
+  }
+  const normalizedExperienceItems = experienceItems.map(({ _webGroup, ...item }) => item);
   return {
     nav: { about: labels.about, experience: labels.experience, projects: labels.projects, skills: labels.skills, contact: labels.contact },
     hero: { name: data.name, title: data.title, experience: data.summaryLines[0]?.match(/\d+\+ years|\d+\+ 年/)?.[0] ?? "", focus: "", location: data.location, welcome: isZh ? `您好，我是 ${data.name.split(" ")[0]}!` : `Hi, I'm ${data.name.split(" ")[0]}!`, description: data.heroDescription ?? data.summaryLines.join(" "), tags: [], resumeBtn: isZh ? "查看完整履歷 (PDF)" : "View Full Resume (PDF)", resumeUrl: isZh ? "/JoshWang_ZH_Resume.pdf" : "/JoshWang_EN_Resume.pdf" },
-    experience: { title: labels.experienceTitle, subtitle: "// Recent positions", earlyExperience: "", items: data.jobs.map(job => ({ company: job.company, role: job.title, period: job.period, highlights: job.groups.flatMap(group => group.bullets), subProjects: job.groups.map(group => ({ title: group.subhead ?? "", ...(group.href ? { url: group.href } : {}), highlights: group.bullets })) })) },
+    experience: { title: labels.experienceTitle, subtitle: "// Recent positions", earlyExperience: "", items: normalizedExperienceItems },
     skills: { title: labels.skillsTitle, subtitle: "// Tech stack overview", categories: { frontend: "Frontend", backend: "Back-End", ai: "AI Workflow", mobile: "Mobile", testing: "Architecture & Infra", testing_extra: "Testing" } },
     contact: { title: labels.contactTitle, subtitle: "// Feel free to contact me 🐱", quote: isZh ? "樂於參與討論分享觀點，通常不是會議中最安靜的那位" : "Passionate about sharing perspectives; rarely the quietest one in the room.", downloadBtn: isZh ? "下載完整履歷" : "Download Full Resume" },
     highlights: { title: labels.highlightsTitle, items: data.achievements.flatMap(([left, right], i) => [{ emoji: ["🚀", "🤖", "⚙️", "🔐"][i], title: left, description: right, color: ["cyan", "amber", "emerald", "cyan"][i] }]) },

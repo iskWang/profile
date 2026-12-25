@@ -31,10 +31,9 @@ Jan 2026 – Present
 
 ### Senior Engineer / Manager — 擁樂數據
 Nov 2025 – Jan 2026
-#### Release Workflow Optimization & Security Patching
-- Consolidated 5 fragmented development branches into 2 and restructured the Monorepo and CI/CD pipeline to cut release and maintenance overhead
-- Urgently patched the critical Next.js middleware bypass vulnerability (CVE-2025-29927) to protect production access security
-- Introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests, establishing automated acceptance checks for more reliable releases
+#### Release Workflow Optimization & Automated Acceptance Testing
+- Aligned the team to consolidate 5 fragmented development branches into 2 and restructured the Monorepo and CI/CD pipeline to reduce release and maintenance overhead
+- Introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests, a workflow that later evolved into the open-source project PickleScout
 
 ### Project Manager (technical individual contributor) — Sinyi Realty (信義房屋)
 May – Sep 2025
@@ -88,7 +87,7 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
 ## Skills
 - **Backend & Database:** Node.js / Fastify / Go / Ruby on Rails / RESTful API / GraphQL / SQL / PostgreSQL / SQLite / Cloudflare D1 / Redis / BullMQ
 - **Frontend:** TypeScript / React / Next.js / Vue 3 / Nuxt 3 / Pinia / Redux / Tailwind CSS
-- **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Tunnel / Access)
+- **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers, Tunnel, Access, DNS, CDN)
 - **AI Workflow:** Claude Code / MCP / Playwright MCP / Agent Workflow
 - **Testing:** Playwright / Jest / Cucumber / RSpec
 - **Mobile:** React Native / TestFlight
@@ -168,13 +167,13 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
       "title": "Senior Engineer / Manager",
       "company": "擁樂數據",
       "period": "Nov 2025 – Jan 2026",
+      "webGroup": "Recent Full-Time Roles",
       "groups": [
         {
-          "subhead": "Release Workflow Optimization & Security Patching",
+          "subhead": "Release Workflow Optimization & Automated Acceptance Testing",
           "bullets": [
-            "Consolidated 5 fragmented development branches into 2 and restructured the Monorepo and CI/CD pipeline to cut release and maintenance overhead",
-            "Urgently patched the critical Next.js middleware bypass vulnerability (CVE-2025-29927) to protect production access security",
-            "Introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests, establishing automated acceptance checks for more reliable releases"
+            "Aligned the team to consolidate 5 fragmented development branches into 2 and restructured the Monorepo and CI/CD pipeline to reduce release and maintenance overhead",
+            "Introduced Claude with Playwright MCP to auto-generate Gherkin acceptance tests, a workflow that later evolved into the open-source project PickleScout"
           ]
         }
       ]
@@ -183,6 +182,7 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
       "title": "Project Manager (technical individual contributor)",
       "company": "Sinyi Realty (信義房屋)",
       "period": "May – Sep 2025",
+      "webGroup": "Recent Full-Time Roles",
       "groups": [
         {
           "subhead": "Core Property Search System Evolution",
@@ -348,7 +348,7 @@ Wenzao Ursuline University of Languages — B.A. Digital Content Application and
     },
     {
       "cat": "Architecture & Infra",
-      "val": "Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Tunnel / Access)"
+      "val": "Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers, Tunnel, Access, DNS, CDN)"
     },
     {
       "cat": "AI Workflow",

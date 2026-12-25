@@ -31,10 +31,9 @@ Senior Software Engineer | 橫跨後端服務、全端系統架構、雲端維�
 
 ### 資深工程師／經理 — 擁樂數據
 2025/11 – 2026/01
-#### 發版流程優化與資安修補
-- 整併原本過度拆分的 5 條開發線為 2 條，重整 Monorepo 與 CI/CD 流程，降低團隊發版與維運負擔
-- 緊急修補 Next.js 中介層繞過重大資安漏洞（CVE-2025-29927），守住線上服務存取安全
-- 導入 Claude 搭配 Playwright MCP 自動產出 Gherkin 驗收測試，建立自動化驗收機制提升發版穩定度
+#### 發版流程優化與自動化驗收
+- 協調團隊將原本過度拆分的 5 條開發線整併為 2 條，重整 Monorepo 與 CI/CD 流程，降低發版與維運負擔
+- 導入 Claude 搭配 Playwright MCP 自動產出 Gherkin 驗收測試，這套實戰流程後續更延伸打造為個人開源專案 PickleScout
 
 ### 專案經理（技術職） — 信義房屋
 2025/05 – 2025/09
@@ -88,7 +87,7 @@ Senior Software Engineer | 橫跨後端服務、全端系統架構、雲端維�
 ## Skills
 - **Backend & Database:** Node.js / Fastify / Go / Ruby on Rails / RESTful API / GraphQL / SQL / PostgreSQL / SQLite / Cloudflare D1 / Redis / BullMQ
 - **Frontend:** TypeScript / React / Next.js / Vue 3 / Nuxt 3 / Pinia / Redux / Tailwind CSS
-- **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Tunnel / Access)
+- **Architecture & Infra:** Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers, Tunnel, Access, DNS, CDN)
 - **AI Workflow:** Claude Code / MCP / Playwright MCP / Agent Workflow
 - **Testing:** Playwright / Jest / Cucumber / RSpec
 - **Mobile:** React Native / TestFlight
@@ -168,13 +167,13 @@ Senior Software Engineer | 橫跨後端服務、全端系統架構、雲端維�
       "title": "資深工程師／經理",
       "company": "擁樂數據",
       "period": "2025/11 – 2026/01",
+      "webGroup": "近期正職經歷",
       "groups": [
         {
-          "subhead": "發版流程優化與資安修補",
+          "subhead": "發版流程優化與自動化驗收",
           "bullets": [
-            "整併原本過度拆分的 5 條開發線為 2 條，重整 Monorepo 與 CI/CD 流程，降低團隊發版與維運負擔",
-            "緊急修補 Next.js 中介層繞過重大資安漏洞（CVE-2025-29927），守住線上服務存取安全",
-            "導入 Claude 搭配 Playwright MCP 自動產出 Gherkin 驗收測試，建立自動化驗收機制提升發版穩定度"
+            "協調團隊將原本過度拆分的 5 條開發線整併為 2 條，重整 Monorepo 與 CI/CD 流程，降低發版與維運負擔",
+            "導入 Claude 搭配 Playwright MCP 自動產出 Gherkin 驗收測試，這套實戰流程後續更延伸打造為個人開源專案 PickleScout"
           ]
         }
       ]
@@ -183,6 +182,7 @@ Senior Software Engineer | 橫跨後端服務、全端系統架構、雲端維�
       "title": "專案經理（技術職）",
       "company": "信義房屋",
       "period": "2025/05 – 2025/09",
+      "webGroup": "近期正職經歷",
       "groups": [
         {
           "subhead": "核心找屋系統開發與翻新",
@@ -348,7 +348,7 @@ Senior Software Engineer | 橫跨後端服務、全端系統架構、雲端維�
     },
     {
       "cat": "Architecture & Infra",
-      "val": "Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers / Tunnel / Access)"
+      "val": "Monorepo / CI/CD / GitHub Actions / GitLab Runner / Docker / AWS / Cloudflare (Workers, Tunnel, Access, DNS, CDN)"
     },
     {
       "cat": "AI Workflow",

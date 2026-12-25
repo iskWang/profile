@@ -54,6 +54,45 @@ describe("resume Markdown source", () => {
     }
   });
 
+  test("groups recent full-time roles on the web card while keeping separate llms.txt entries and intact Cloudflare skill tag", () => {
+    const llms = renderLlmsMarkdown(resumes);
+    expect(llms).toContain("- **資深工程師／經理** — 擁樂數據 (2025/11 – 2026/01)");
+    expect(llms).toContain("- **專案經理（技術職）** — 信義房屋 (2025/05 – 2025/09)");
+    expect(llms).toContain("- **Senior Engineer / Manager** — 擁樂數據 (Nov 2025 – Jan 2026)");
+    expect(llms).toContain("- **Project Manager (technical individual contributor)** — Sinyi Realty (信義房屋) (May – Sep 2025)");
+
+    const zhCard = toWebContent(resumes.zh).experience.items[1];
+    expect(zhCard.role).toBe("近期正職經歷");
+    expect(zhCard.company).toBe("");
+    expect(zhCard.period).toBe("");
+    expect(zhCard.subProjects.map(({ title, subtitle, period }) => ({ title, subtitle, period }))).toEqual([
+      { title: "擁樂數據 — 資深工程師／經理", subtitle: "發版流程優化與自動化驗收", period: "2025/11 – 2026/01" },
+      { title: "信義房屋 — 專案經理（技術職）", subtitle: "核心找屋系統開發與翻新", period: "2025/05 – 2025/09" },
+    ]);
+
+    const enCard = toWebContent(resumes.en).experience.items[1];
+    expect(enCard.role).toBe("Recent Full-Time Roles");
+    expect(enCard.company).toBe("");
+    expect(enCard.period).toBe("");
+    expect(enCard.subProjects.map(({ title, subtitle, period }) => ({ title, subtitle, period }))).toEqual([
+      { title: "擁樂數據 — Senior Engineer / Manager", subtitle: "Release Workflow Optimization & Automated Acceptance Testing", period: "Nov 2025 – Jan 2026" },
+      { title: "Sinyi Realty (信義房屋) — Project Manager (technical individual contributor)", subtitle: "Core Property Search System Evolution", period: "May – Sep 2025" },
+    ]);
+
+    const synthetic = structuredClone(resumes.en);
+    synthetic.jobs[1].groups[0].href = "https://example.com/case-study";
+    const syntheticCard = toWebContent(synthetic).experience.items[1];
+    expect(syntheticCard.subProjects[0].url).toBe("https://example.com/case-study");
+    expect(syntheticCard.subProjects[0].subtitle).toBe("Release Workflow Optimization & Automated Acceptance Testing");
+
+    for (const lang of ["zh", "en"]) {
+      const devops = toWebContent(resumes[lang]).skillsData.devops;
+      expect(devops).toContain("Cloudflare (Workers, Tunnel, Access, DNS, CDN)");
+      expect(devops).not.toContain("Cloudflare (Workers");
+      expect(devops).not.toContain("Access)");
+    }
+  });
+
   test("rejects missing front matter", () => {
     expect(() => parseResumeMarkdown("no frontmatter")).toThrow("missing YAML front matter");
   });

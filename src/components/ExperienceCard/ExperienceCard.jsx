@@ -22,9 +22,11 @@ const ExperienceCard = ({
       )}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pr-20">
         <h3 className="text-xl font-semibold text-ink">{role}</h3>
-        <span className="text-sm text-ink-soft font-mono bg-paper-deep px-3 py-1 rounded">{period}</span>
+        {period && (
+          <span className="text-sm text-ink-soft font-mono bg-paper-deep px-3 py-1 rounded">{period}</span>
+        )}
       </div>
-      <p className="text-teal font-medium mb-2">{company}</p>
+      {company && <p className="text-teal font-medium mb-2">{company}</p>}
       {description && (
         <p className="text-ink-soft text-sm mb-3 italic">{description}</p>
       )}
@@ -34,7 +36,7 @@ const ExperienceCard = ({
           {subProjects.map((project, idx) => (
             <div key={idx} className="pl-2 border-l-2 border-line">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                {project.url ? (
+                {project.url && !project.subtitle ? (
                   <a
                     href={project.url}
                     target="_blank"
@@ -51,6 +53,23 @@ const ExperienceCard = ({
                   <span className="text-xs text-ink-soft font-mono">{project.period}</span>
                 )}
               </div>
+              {project.subtitle && (
+                <div className="mb-2">
+                  {project.url ? (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-teal font-medium spring-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal inline-flex items-center gap-1 group"
+                    >
+                      {project.subtitle}
+                      <span className="text-xs opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+                    </a>
+                  ) : (
+                    <span className="text-xs text-ink-soft font-medium">{project.subtitle}</span>
+                  )}
+                </div>
+              )}
               <ul className="space-y-2 pl-2">
                 {project.highlights.map((item, i) => (
                   <li key={i} className="text-ink text-sm flex items-start">
