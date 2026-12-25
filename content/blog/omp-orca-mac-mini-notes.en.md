@@ -3,7 +3,8 @@ schema: blog-post
 lang: en
 title: "Oh My Pi & Orca: Remote Coding, No Handoff Notes"
 date: 2026-10-30
-summary: I used to SSH into my Mac mini and write handoff notes between Claude Code and Codex. Oh My Pi and Orca keep multi-model work and mobile approvals in one flow
+updated: 2026-12-25
+summary: I used to connect to my Mac mini over SSH and copy handoff notes between Claude Code and Codex by hand. Oh My Pi and Orca bring multi-model work and phone approvals into one place
 topics:
   - omp
   - orca
@@ -14,59 +15,80 @@ translation: machine-assisted
 
 <aside class="post-callout post-callout--warning">
 
-**Warning:** Anthropic does not allow third-party tools to use login credentials from Claude subscription plans (Free, Pro, Max) to send requests, and does not allow third-party developers to collect, store, or intermediate Claude.ai credentials or session tokens. Sign-in must go through Anthropic's own flow. The official documentation is [Legal and compliance: Authentication and credential use](https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use). This is my personal usage log; check the terms for your own account and services before deciding whether to use it this way
+**Warning:** Anthropic does not allow third-party tools to use login credentials from Claude subscription plans (Free, Pro, Max) to send requests, and does not allow third-party developers to collect, store, or intermediate Claude.ai credentials or session tokens. Sign-in must go through Anthropic's own flow. The official documentation is [Legal and compliance: Authentication and credential use](https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use). This is just my personal usage log; please check the terms for your own account and services before deciding whether to use it this way
 
 </aside>
 
-## The original problem: handing work across CLIs by hand
+## Where I used to get stuck: playing messenger between two AIs
 
-I often use a laptop or phone to connect back to the Mac mini at home and code
+I often use a laptop or phone while away from home to connect back to my Mac mini and code
 
-My old setup was pretty basic: SSH home as usual and run Claude Code and Codex side by side in the terminal. I like assigning different stages to different models—for example, one looks at the architecture or writes the frontend while another implements or reviews—but the two tools don't share context. Whenever work had to change hands, I had to do two things:
+My old setup was straightforward: open a plain SSH session home and run Claude Code and Codex side by side in the terminal. I like letting different models handle different parts of the job—for example, one looks at the architecture or tweaks the frontend while another builds the feature or reviews the code
 
-1. Ask the first tool to summarize the progress and context in a handoff document saved in the project
-2. Switch to the other CLI, give it the document's path, and ask it to continue
+The problem is that the two tools are completely separate and have no idea what the other just talked about. Whenever work had to change hands, I had to do two things myself:
 
-Doing this once or twice was fine, but switching back and forth every day made me feel like a human message relay. What I actually needed wasn't a third CLI, but a tool that could host different models at once and keep handoffs within the same session. The answer I eventually found was [Oh My Pi](https://omp.sh/docs) (omp for short) paired with [Orca](https://www.onorca.dev/)
+1. Ask the first AI to write up the current progress and context in a handoff note saved inside the project
+2. Switch to the other window, paste the file path to the next AI, and tell it to pick up from there
 
-## Bringing multi-model handoffs into omp: separate who writes and who reviews in the config
+Once or twice is fine, but doing that back and forth every day made me feel like a human message relay. What I actually wanted wasn't yet another tool to juggle, but one single chat window that could call on different models and keep all handoffs in the same place
 
-The biggest change after switching to omp is that **I no longer have to move context around myself**. The main conversation stays in one place; when I need a model with a different specialty, I send the work to a subagent, and its result comes back to the main conversation
+The setup I eventually landed on is [Oh My Pi](https://omp.sh/docs) (omp for short) paired with [Orca](https://www.onorca.dev/)
 
-In omp, I can assign models to the general-purpose `task` (implementation) and `scout` (code search) roles in `config.yml` under `modelRoles`: I currently assign `task` to OpenAI Codex GPT-6 Luna, while `plan` for planning and `slow` for deeper reasoning use Claude Opus 5.5 (high)
+<figure class="post-figure">
+  <img src="/blog/assets/omp-orca-mac-mini-notes/before-after-handoff.webp" alt="Before and after comparison: left shows SSH to a Mac mini with manual handoff notes copied between Claude Code and Codex; right shows Orca connecting to one unified omp main chat that dispatches to both models automatically" width="1344" height="896" loading="lazy" decoding="async" />
+  <figcaption>Before: copying handoff notes between two terminals. Now: talking to one omp window over Orca</figcaption>
+</figure>
 
-I also keep five custom Markdown role files under `~/.omp/agent/agents/`, splitting up “reviewing the architecture,” “writing high-risk code,” “designing screens,” and “final review” across different models:
+## Coordinating models in omp: one main window, separate writer and reviewer
+
+The biggest change after switching to omp is that **I no longer have to carry context around by hand**. I just talk to one main window. When a task calls for a different specialty, omp hands it off to a specialist AI helper (subagent) and brings the result right back to the main chat
+
+The setup is pretty simple. In `config.yml` under `modelRoles`, omp lets you pick which model powers common built-in roles. Right now I assign everyday coding (`task`) and code search (`scout`) to OpenAI Codex GPT-6 Luna, while planning (`plan`) and deeper thinking (`slow`) go to Claude Opus 5.5 (high)
+
+On top of that, I keep five custom Markdown role files under `~/.omp/agent/agents/` to split up checking architecture, writing risky changes, adjusting UI, and doing the final review across different models:
 
 | Subagent | Responsibility | Model |
 | --- | --- | --- |
-| `codex-architect` | Read-only. Checks module boundaries and architectural risks before work starts; does not edit code | GPT-6 Astra (low) |
+| `codex-architect` | Read-only. Checks module boundaries and architectural risks before coding starts; does not edit code | GPT-6 Astra (low) |
 | `high-risk-implementer` | Implements high-risk changes involving public interfaces, shared state, or permissions | GPT-6 Astra (high) |
 | `high-risk-implementer-sonnet` | A comparison for the previous role, used only for model A/B comparisons | Claude Sonnet 5 |
 | `designer` | Frontend layout and UI changes | Claude Sonnet 5.5 |
 | `claude-reviewer` | Read-only. Performs an independent code review after implementation | Claude Opus 5.5 (high) |
 
-This split has two benefits:
+<figure class="post-figure">
+  <img src="/blog/assets/omp-orca-mac-mini-notes/omp-subagent-roles.webp" alt="omp multi-model workflow diagram: the main omp window routes work to everyday coding, architecture review, UI tweaks, and an approval-gated high-risk implementer, then sends finished changes to a read-only claude-reviewer" width="1344" height="896" loading="lazy" decoding="async" />
+  <figcaption>Keeping everyday coding, a high-risk pause point, and independent review separate inside one omp window</figcaption>
+</figure>
 
-- **The writer and reviewer aren't the same model**: I can send Codex's work to Claude Opus for review, or the other way around. That is much less likely to miss blind spots than asking a model to check its own work
-- **High-risk changes have a clear brake point**: `task` handles ordinary small changes directly, but the rules require me to be asked first when a change touches a low-level interface or permissions. Only after I agree does the work go to `high-risk-implementer`
+Splitting roles this way gives me two practical benefits:
 
-## Switching the remote entry point to Orca: checking progress and approving from my phone
+- **The writer and the reviewer are never the same model**: sending Codex's work to Claude Opus for review (or the other way around) catches far more blind spots than asking a model to check its own output
+- **High-risk changes have a clear brake**: everyday small edits go straight to `task`, but anything touching low-level interfaces or permissions forces a pause to ask me first. Only after I say yes does it go to `high-risk-implementer`
 
-With model handoffs sorted out, the other problem was how to keep an eye on the terminal when I'm away from the computer
+## Switching remote access to Orca: checking progress and the mobile approval trap
 
-SSH is enough if all I need is to connect to the Mac mini. I switched the remote entry point to Orca so I can see what omp is doing from my phone or another computer, add an instruction at any time, or approve a permission request when omp stops to wait
+Once model handoffs were sorted out, the other question was how to keep an eye on the session when I'm away from my desk
 
-For commands with external effects, such as `git push`, I have omp show a confirmation prompt instead of allowing everything automatically. At the computer, I can approve it with a keypress, but I ran into a practical issue when using Orca from my phone:
+Plain SSH works if you only need to log into the Mac mini, but I switched my remote entry point to Orca because it feels much smoother on a phone or a travel laptop. I can glance at where omp is at, drop in a quick follow-up note, or approve a prompt when it pauses to wait
 
-**When a confirmation prompt appears, do not type `approve` into the input box and send it.** In omp, text sent to the input box is treated as a user interruption, so it interrupts and rejects the command instead of approving it. On a phone, I have to send the corresponding shortcut to approve the prompt—I currently use `Ctrl+Q` or `Ctrl+Enter`
+For commands with external side effects like `git push`, I don't let the AI run them automatically—omp stops and pops up a confirmation prompt. At a keyboard that's one keypress, but when using Orca on my phone I ran into a very real trap:
 
-I also have a rule against asking the model to rewrite `git push` as a variation like `git -C ... push` just to avoid pressing a confirmation key or get around rule matching. I accidentally bypassed the rule once, then realized that doing this is like taking down the safety rail I had put in place. I'd rather use the shortcut as intended
+**When a confirmation prompt appears, do not type `approve` into the input box and send it**
+
+In omp, sending text through the input box counts as interrupting the agent, so instead of approving the command, it cancels and rejects it. To approve a prompt from your phone, you have to send the actual shortcut key—I always use `Ctrl+Q` or `Ctrl+Enter`
+
+<figure class="post-figure">
+  <img src="/blog/assets/omp-orca-mac-mini-notes/orca-mobile-approval.webp" alt="Orca mobile approval diagram: when omp pauses on a git push prompt, typing approve is treated as an interrupt and cancels the command, while sending Ctrl+Q or Ctrl+Enter approves and runs it" width="1344" height="896" loading="lazy" decoding="async" />
+  <figcaption>On a phone, don't type a reply to a confirmation prompt—send Ctrl+Q or Ctrl+Enter to approve</figcaption>
+</figure>
+
+I also set a rule for myself: don't ask the AI to rewrite `git push` into something like `git -C ... push` just to dodge the rule check and save a keypress. I accidentally bypassed it once, then realized that's basically tearing down my own safety rail. I'd rather just press the shortcut
 
 ## How it feels after the switch
 
-In this setup, omp handles **coordinating Claude and Codex in the same terminal**, while Orca handles **keeping an eye on things and approving prompts from my phone**
+With everything running together, the division of labor is clear: omp **coordinates Claude and Codex inside one window**, and Orca **lets me watch progress and approve prompts from my phone**
 
-If, like me, you prefer to tune the rule files (`AGENTS.md`, global rules, and subagent roles) locally on the Mac mini before connecting from elsewhere, the most noticeable difference from replacing “SSH + hand-written handoff documents” with this setup is that I no longer have to relay messages between two AIs
+If you also like tuning your rule files (`AGENTS.md`, global rules, and helper roles) locally on your Mac mini before connecting from elsewhere, replacing "SSH plus hand-written handoff notes" with this combo has one immediate payoff: I finally stopped being the messenger between two AIs
 
 ## References
 
