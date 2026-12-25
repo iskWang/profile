@@ -32,6 +32,36 @@ function prefersMarkdown(header) {
   return markdown > 0 && markdown >= html;
 }
 
+function parseMediaKey(pathname) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname.slice('/media/'.length));
+  } catch {
+    return null;
+  }
+  if (!decoded || decoded.startsWith('/') || decoded.includes('\\') || decoded.split('/').some((part) => !part || part === '.' || part === '..')) {
+    return null;
+  }
+  return decoded;
+}
+
+function parseByteRange(header) {
+  const match = header.trim().match(/^bytes=(\d*)-(\d*)$/);
+  if (!match) return null;
+  const [, startText, endText] = match;
+  if (!startText && !endText) return null;
+  if (!startText) {
+    const suffix = Number(endText);
+    return Number.isSafeInteger(suffix) && suffix > 0 ? { suffix } : null;
+  }
+  const start = Number(startText);
+  if (!Number.isSafeInteger(start) || start < 0) return null;
+  if (!endText) return { offset: start };
+  const end = Number(endText);
+  if (!Number.isSafeInteger(end) || end < start) return null;
+  return { offset: start, length: end - start + 1 };
+}
+
 function legacyRedirectPath(url) {
   if (url.pathname === '/') {
     const lang = url.searchParams.get('lang');
@@ -54,6 +84,89 @@ export default {
     if (url.hostname === 'profile.joshwang.dev') {
       const target = legacyRedirectPath(url) ?? `${url.pathname}${url.search}`;
       return Response.redirect(`${env.SITE_URL}${target}`, 301);
+    }
+
+    if (url.pathname.startsWith('/media/')) {
+      const head = request.method === 'HEAD';
+      if (!head && request.method !== 'GET') {
+        return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+      }
+      const key = parseMediaKey(url.pathname);
+      if (!key) {
+        return new Response('Bad Request', { status: 400 });
+      }
+      const bucket = env.BLOG_MEDIA;
+      if (!bucket) {
+        return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+      }
+      const makeMediaHeaders = (obj) => {
+        const h = new Headers();
+        h.set('Content-Type', obj.httpMetadata?.contentType || 'application/octet-stream');
+        h.set('Accept-Ranges', 'bytes');
+        h.set('Cache-Control', 'public, max-age=3600');
+        if (obj.httpEtag) h.set('ETag', obj.httpEtag);
+        return h;
+      };
+      if (head) {
+        const meta = await bucket.head(key);
+        if (!meta) return new Response('Not Found', { status: 404 });
+        const headers = makeMediaHeaders(meta);
+        if (typeof meta.size === 'number') headers.set('Content-Length', String(meta.size));
+        return new Response(null, { status: 200, headers });
+      }
+      const rangeHeader = request.headers.get('Range');
+      if (rangeHeader) {
+        const meta = await bucket.head(key);
+        if (!meta) return new Response('Not Found', { status: 404 });
+        const ifRange = request.headers.get('If-Range')?.trim();
+        const ifRangeMismatch = Boolean(
+          ifRange && (ifRange.startsWith('W/') || !meta.httpEtag || ifRange !== meta.httpEtag),
+        );
+        if (!ifRangeMismatch) {
+          const parsedRange = parseByteRange(rangeHeader);
+          const size = meta.size;
+          if (!parsedRange || size === 0) {
+            return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+          }
+          let start;
+          let end;
+          if ('suffix' in parsedRange) {
+            start = Math.max(0, size - parsedRange.suffix);
+            end = size - 1;
+          } else {
+            start = parsedRange.offset;
+            if (start >= size) {
+              return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+            }
+            end = parsedRange.length !== undefined ? Math.min(start + parsedRange.length - 1, size - 1) : size - 1;
+          }
+          const length = end - start + 1;
+          const getOptions = meta.etag
+            ? { range: { offset: start, length }, onlyIf: { etagMatches: meta.etag } }
+            : { range: { offset: start, length } };
+          const object = await bucket.get(key, getOptions);
+          if (!object) return new Response('Not Found', { status: 404 });
+          const sameVersion = Boolean(
+            object.body
+            && object.size === size
+            && (!meta.httpEtag || object.httpEtag === meta.httpEtag),
+          );
+          if (sameVersion) {
+            const headers = makeMediaHeaders(object);
+            headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+            headers.set('Content-Length', String(length));
+            return new Response(object.body, { status: 206, headers });
+          }
+          await object.body?.cancel?.();
+        }
+      }
+      const object = await bucket.get(key);
+      if (!object) {
+        return new Response('Not Found', { status: 404 });
+      }
+      const headers = makeMediaHeaders(object);
+      if (typeof object.size === 'number') headers.set('Content-Length', String(object.size));
+      return new Response(object.body, { status: 200, headers });
     }
 
     if (url.pathname === '/api/token-usage.json') {

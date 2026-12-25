@@ -473,3 +473,150 @@ describe('public token usage', () => {
     expect(redirect.headers.get('Location')).toBe(`https://joshwang.dev${path}?x=1`);
   });
 });
+
+describe('blog media R2 proxy (/media/*)', () => {
+  const bytes = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  const makeMediaBucket = (store = { 'trip/teaser.mp4': { bytes, contentType: 'video/mp4', etag: '"v1"' } }) => {
+    const getCalls = [];
+    const headCalls = [];
+    return {
+      getCalls,
+      headCalls,
+      head: async (key) => {
+        headCalls.push(key);
+        const item = store[key];
+        if (!item) return null;
+        return { size: item.bytes.length, etag: item.rawEtag ?? 'v1', httpEtag: item.etag, httpMetadata: { contentType: item.contentType } };
+      },
+      get: async (key, options) => {
+        getCalls.push({ key, options });
+        const item = store[key];
+        if (!item) return null;
+        const rawEtag = item.rawEtag ?? 'v1';
+        if (options?.onlyIf?.etagMatches && options.onlyIf.etagMatches !== rawEtag) {
+          return { size: item.bytes.length, etag: rawEtag, httpEtag: item.etag, httpMetadata: { contentType: item.contentType } };
+        }
+        let slice = item.bytes;
+        const r = options?.range;
+        if (r && 'offset' in r) {
+          if (r.offset >= item.bytes.length) throw new Error('real R2 range out of bounds');
+          slice = r.length !== undefined
+            ? item.bytes.slice(r.offset, r.offset + r.length)
+            : item.bytes.slice(r.offset);
+        }
+        return {
+          size: item.bytes.length,
+          etag: rawEtag,
+          httpEtag: item.etag,
+          httpMetadata: { contentType: item.contentType },
+          body: new Response(slice).body,
+        };
+      },
+    };
+  };
+
+  test('serves full GET and HEAD responses with cache and range headers', async () => {
+    const env = { ...makeEnv(), BLOG_MEDIA: makeMediaBucket() };
+    const getRes = await worker.fetch(req('/media/trip/teaser.mp4'), env);
+    expect(getRes.status).toBe(200);
+    expect(getRes.headers.get('Content-Type')).toBe('video/mp4');
+    expect(getRes.headers.get('Accept-Ranges')).toBe('bytes');
+    expect(getRes.headers.get('Content-Length')).toBe('10');
+    expect(getRes.headers.get('ETag')).toBe('"v1"');
+    expect(getRes.headers.get('Cache-Control')).toBe('public, max-age=3600');
+    expect(new Uint8Array(await getRes.arrayBuffer())).toEqual(bytes);
+
+    const headRes = await worker.fetch(new Request(req('/media/trip/teaser.mp4'), { method: 'HEAD' }), env);
+    expect(headRes.status).toBe(200);
+    expect(headRes.headers.get('Content-Length')).toBe('10');
+    expect(await headRes.text()).toBe('');
+  });
+
+  test('serves 206 Partial Content for bounded, open-ended, suffix, and matching If-Range requests', async () => {
+    const env = { ...makeEnv(), BLOG_MEDIA: makeMediaBucket() };
+
+    const bounded = await worker.fetch(req('/media/trip/teaser.mp4', { Range: 'bytes=2-5', 'If-Range': '"v1"' }), env);
+    expect(bounded.status).toBe(206);
+    expect(bounded.headers.get('Content-Range')).toBe('bytes 2-5/10');
+    expect(bounded.headers.get('Content-Length')).toBe('4');
+    expect(new Uint8Array(await bounded.arrayBuffer())).toEqual(new Uint8Array([2, 3, 4, 5]));
+
+    const open = await worker.fetch(req('/media/trip/teaser.mp4', { Range: 'bytes=7-' }), env);
+    expect(open.status).toBe(206);
+    expect(open.headers.get('Content-Range')).toBe('bytes 7-9/10');
+    expect(open.headers.get('Content-Length')).toBe('3');
+    expect(new Uint8Array(await open.arrayBuffer())).toEqual(new Uint8Array([7, 8, 9]));
+
+    const suffix = await worker.fetch(req('/media/trip/teaser.mp4', { Range: 'bytes=-3' }), env);
+    expect(suffix.status).toBe(206);
+    expect(suffix.headers.get('Content-Range')).toBe('bytes 7-9/10');
+    expect(new Uint8Array(await suffix.arrayBuffer())).toEqual(new Uint8Array([7, 8, 9]));
+  });
+
+  test('falls back to full 200 when If-Range mismatches or is a weak ETag', async () => {
+    const env = { ...makeEnv(), BLOG_MEDIA: makeMediaBucket() };
+
+    for (const ifRange of ['"stale"', 'W/"v1"']) {
+      const res = await worker.fetch(req('/media/trip/teaser.mp4', { Range: 'bytes=2-5', 'If-Range': ifRange }), env);
+      expect(res.status).toBe(200);
+      expect(res.headers.get('Content-Range')).toBeNull();
+      expect(res.headers.get('Content-Length')).toBe('10');
+      expect(new Uint8Array(await res.arrayBuffer())).toEqual(bytes);
+    }
+  });
+
+  test('falls back to full 200 if object is replaced between head and ranged get', async () => {
+    const v2Bytes = new Uint8Array([9, 8, 7, 6]);
+    const store = { 'trip/teaser.mp4': { bytes, rawEtag: 'v1', contentType: 'video/mp4', etag: '"v1"' } };
+    const baseBucket = makeMediaBucket(store);
+    const racingBucket = {
+      ...baseBucket,
+      head: async (key) => {
+        const meta = await baseBucket.head(key);
+        store[key] = { bytes: v2Bytes, rawEtag: 'v2', contentType: 'video/mp4', etag: '"v2"' };
+        return meta;
+      },
+    };
+    const env = { ...makeEnv(), BLOG_MEDIA: racingBucket };
+    const res = await worker.fetch(req('/media/trip/teaser.mp4', { Range: 'bytes=0-4', 'If-Range': '"v1"' }), env);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Content-Range')).toBeNull();
+    expect(res.headers.get('ETag')).toBe('"v2"');
+    expect(res.headers.get('Content-Length')).toBe('4');
+    expect(new Uint8Array(await res.arrayBuffer())).toEqual(v2Bytes);
+  });
+
+  test('validates ranges via head before get (416), blocks traversal without touching R2, and rejects writes', async () => {
+    const bucket = makeMediaBucket();
+    const env = { ...makeEnv(), BLOG_MEDIA: bucket };
+
+    const outOfRange = await worker.fetch(req('/media/trip/teaser.mp4', { Range: 'bytes=99-' }), env);
+    expect(outOfRange.status).toBe(416);
+    expect(outOfRange.headers.get('Content-Range')).toBe('bytes */10');
+    expect(bucket.getCalls).toHaveLength(0);
+
+    const badRange = await worker.fetch(req('/media/trip/teaser.mp4', { Range: 'bytes=5-2' }), env);
+    expect(badRange.status).toBe(416);
+    expect(bucket.getCalls).toHaveLength(0);
+
+    const missing = await worker.fetch(req('/media/trip/missing.mp4'), env);
+    expect(missing.status).toBe(404);
+
+    for (const badPath of ['/media/', '/media/trip%2F..%2Fsecret', '/media/a%5Cb']) {
+      const bad = await worker.fetch(req(badPath), env);
+      expect(bad.status).toBe(400);
+    }
+
+    const normalizedEscape = await worker.fetch(req('/media/../secret'), env);
+    expect(normalizedEscape.status).toBe(404);
+    expect(bucket.headCalls).not.toContain('secret');
+    expect(bucket.headCalls).not.toContain('../secret');
+
+    const write = await worker.fetch(new Request(req('/media/trip/teaser.mp4'), { method: 'POST' }), env);
+    expect(write.status).toBe(405);
+    expect(write.headers.get('Allow')).toBe('GET, HEAD');
+
+    const unavailable = await worker.fetch(req('/media/trip/teaser.mp4'), makeEnv());
+    expect(unavailable.status).toBe(503);
+  });
+});
